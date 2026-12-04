@@ -1,0 +1,25 @@
+extends RichTextLabel
+
+@export var parent_control: Control = self
+var was_shown: bool = false
+var was_hidden: bool = false
+
+func _ready() -> void:
+	parent_control.hide()
+	G.terrain.ore_mined.connect(_show)
+	G.picked_up.connect(_hide)
+
+func _show() -> void:
+	if not was_shown:
+		was_shown = true
+		parent_control.modulate.a = 0
+		parent_control.show()
+		Tweens.create_simple(parent_control, "modulate:a", 1, 0.5)
+
+func _hide() -> void:
+	if not was_hidden:
+		was_hidden = true
+		text += "[img]res://gui/textures/check_mark.png[/img]"
+		await Tweens.create_simple(parent_control, "modulate:a", 0, 0.7, 10, 1, 0.4).finished
+		parent_control.hide()
+		G.tutorial = false

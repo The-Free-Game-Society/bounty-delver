@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://caue41eds8pkb"]
+
+[ext_resource type="Script" uid="uid://cks1vkhy2divf" path="res://scripts/effect.gd" id="1_vrt4b"]
+
+[sub_resource type="Curve" id="Curve_vrt4b"]
+_data = [Vector2(0, 0.50663006), 0.0, 0.0, 0, 0, Vector2(0.59677416, 0.7562871), 0.0, 0.0, 0, 0, Vector2(1, 0.25102878), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_qagpo"]
+offsets = PackedFloat32Array(0.5314465, 1)
+colors = PackedColorArray(0.34901962, 0.20392157, 0.20392157, 1, 0.34901962, 0.20392157, 0.20392157, 0)
+
+[sub_resource type="Gradient" id="Gradient_e2dub"]
+offsets = PackedFloat32Array(0.5408805, 1)
+colors = PackedColorArray(0.3529412, 0.36078432, 0.37254903, 1, 0.3529412, 0.36078432, 0.37254903, 0)
+
+[sub_resource type="Gradient" id="Gradient_ruoay"]
+offsets = PackedFloat32Array(0.5849057, 1)
+colors = PackedColorArray(0.22745098, 0.26666668, 0.4, 1, 0.22745098, 0.26666668, 0.4, 0)
+
+[node name="RotExplosion" type="Node2D" unique_id=2000526626 node_paths=PackedStringArray("particles")]
+script = ExtResource("1_vrt4b")
+particles = {
+NodePath("CPUParticles2D"): 0.0,
+NodePath("CPUParticles2D2"): 0.0,
+NodePath("CPUParticles2D3"): 0.0
+}
+metadata/_custom_type_script = "uid://cks1vkhy2divf"
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1034816419]
+emitting = false
+amount = 4
+lifetime = 0.5
+one_shot = true
+speed_scale = 2.0
+explosiveness = 1.0
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 150.0
+angular_velocity_min = 1.0
+angular_velocity_max = 1.0
+orbit_velocity_min = 0.1
+orbit_velocity_max = 0.1
+tangential_accel_min = 100.0
+tangential_accel_max = 100.0
+angle_max = 360.0
+scale_amount_min = 17.0
+scale_amount_max = 25.0
+scale_amount_curve = SubResource("Curve_vrt4b")
+color_ramp = SubResource("Gradient_qagpo")
+anim_speed_min = 32.16
+anim_speed_max = 100.99
+
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="." unique_id=2057674353]
+emitting = false
+amount = 3
+lifetime = 0.5
+one_shot = true
+speed_scale = 2.0
+explosiveness = 1.0
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 150.0
+angular_velocity_min = 1.0
+angular_velocity_max = 1.0
+orbit_velocity_min = 0.1
+orbit_velocity_max = 0.1
+tangential_accel_min = 100.0
+tangential_accel_max = 100.0
+angle_max = 360.0
+scale_amount_min = 17.0
+scale_amount_max = 25.0
+scale_amount_curve = SubResource("Curve_vrt4b")
+color_ramp = SubResource("Gradient_e2dub")
+anim_speed_min = 32.16
+anim_speed_max = 100.99
+
+[node name="CPUParticles2D3" type="CPUParticles2D" parent="." unique_id=346024274]
+emitting = false
+amount = 3
+lifetime = 0.6
+one_shot = true
+speed_scale = 2.0
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 20.0
+initial_velocity_min = 200.0
+initial_velocity_max = 300.0
+angular_velocity_min = 1.0
+angular_velocity_max = 1.0
+tangential_accel_min = 100.0
+tangential_accel_max = 100.0
+angle_max = 360.0
+scale_amount_min = 10.0
+scale_amount_max = 15.0
+color_ramp = SubResource("Gradient_ruoay")
+anim_speed_min = 32.16
+anim_speed_max = 100.99

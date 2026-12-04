@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://dnwwxlbcdl3o7"]
+
+[ext_resource type="Script" uid="uid://ou0ch8i1m72e" path="res://parts/sticky_wheel.gd" id="1_ba5mh"]
+[ext_resource type="Texture2D" uid="uid://dcbfo1leu3mhp" path="res://art/sticky_wheel_base.png" id="2_5q2k4"]
+[ext_resource type="Texture2D" uid="uid://dvdfh2tqauoue" path="res://art/sticky_wheel_spinning_part.png" id="3_5q2k4"]
+[ext_resource type="Script" uid="uid://dj5mk22en6t1a" path="res://vfx/visible_shape.gd" id="3_aesiy"]
+[ext_resource type="Script" uid="uid://cisgm3setwiaq" path="res://gui/button/drag_button.gd" id="3_go3ep"]
+[ext_resource type="Texture2D" uid="uid://7ftsa81ym05o" path="res://gui/textures/triangle.png" id="4_aesiy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ahx1"]
+size = Vector2(40, 10)
+
+[node name="StickyWheel" type="CollisionShape2D" unique_id=2141115405 node_paths=PackedStringArray("spinning_part", "raycast", "arrow1", "arrow2", "hint", "button")]
+script = ExtResource("1_ba5mh")
+spinning_part = NodePath("Spinning")
+wheel_radius = 52.8
+raycast = NodePath("Area2D")
+arrow1 = NodePath("Area2D/CollisionShape2D/Triangle")
+arrow2 = NodePath("Area2D/CollisionShape2D/Triangle2")
+id = &"sticky_wheel"
+velocity = Vector2(400, 0)
+mass = 2.0
+fuel_coeff = 20.0
+is_toggleable = true
+hint = NodePath("Area2D/CollisionShape2D")
+button = NodePath("DragButton")
+metadata/_custom_type_script = "uid://bvs7pumidcoam"
+
+[node name="Base" type="Sprite2D" parent="." unique_id=2084014432]
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("2_5q2k4")
+
+[node name="Spinning" type="Sprite2D" parent="." unique_id=2066455055]
+position = Vector2(0, 3)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("3_5q2k4")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=245233638]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1124665733]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(0, 25)
+shape = SubResource("RectangleShape2D_5ahx1")
+script = ExtResource("3_aesiy")
+color = Color(0.8666667, 0, 0.58431375, 0.7058824)
+
+[node name="Triangle" type="Sprite2D" parent="Area2D/CollisionShape2D" unique_id=48014102]
+self_modulate = Color(0.8666667, 0, 0.58431375, 0.49803922)
+position = Vector2(25, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_aesiy")
+
+[node name="Triangle2" type="Sprite2D" parent="Area2D/CollisionShape2D" unique_id=434559003]
+visible = false
+self_modulate = Color(0.8666667, 0, 0.58431375, 0.49803922)
+position = Vector2(-25, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_aesiy")
+flip_h = true
+
+[node name="DragButton" type="BaseButton" parent="." unique_id=1146595630 node_paths=PackedStringArray("_panel")]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 2
+auto_translate_mode = 0
+editor_description = ""
+visible = true
+modulate = Color(1, 1, 1, 1)
+self_modulate = Color(1, 1, 1, 1)
+show_behind_parent = false
+top_level = false
+clip_children = 0
+light_mask = 1
+visibility_layer = 1
+z_index = 0
+z_as_relative = true
+y_sort_enabled = false
+texture_filter = 0
+texture_repeat = 0
+material = null
+use_parent_material = false
+clip_contents = false
+custom_minimum_size = Vector2(0, 0)
+layout_direction = 0
+layout_mode = 3
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 40.0
+offset_bottom = 40.0
+grow_horizontal = 1
+grow_vertical = 1
+rotation = 0.0
+scale = Vector2(1, 1)
+pivot_offset = Vector2(0, 0)
+pivot_offset_ratio = Vector2(0, 0)
+size_flags_horizontal = 1
+size_flags_vertical = 1
+size_flags_stretch_ratio = 1.0
+localize_numeral_system = true
+tooltip_text = ""
+tooltip_auto_translate_mode = 0
+focus_neighbor_left = NodePath("")
+focus_neighbor_top = NodePath("")
+focus_neighbor_right = NodePath("")
+focus_neighbor_bottom = NodePath("")
+focus_next = NodePath("")
+focus_previous = NodePath("")
+focus_mode = 2
+focus_behavior_recursive = 0
+mouse_filter = 0
+mouse_behavior_recursive = 0
+mouse_force_pass_scroll_events = true
+mouse_default_cursor_shape = 0
+accessibility_name = ""
+accessibility_description = ""
+accessibility_live = 0
+accessibility_controls_nodes = Array[NodePath]([])
+accessibility_described_by_nodes = Array[NodePath]([])
+accessibility_labeled_by_nodes = Array[NodePath]([])
+accessibility_flow_to_nodes = Array[NodePath]([])
+theme = null
+theme_type_variation = &""
+disabled = false
+toggle_mode = false
+button_pressed = false
+action_mode = 1
+button_mask = 1
+keep_pressed_outside = false
+button_group = null
+shortcut = null
+shortcut_feedback = true
+shortcut_in_tooltip = true
+script = ExtResource("3_go3ep")
+_panel = NodePath("../Base")
+metadata/_custom_type_script = "uid://cisgm3setwiaq"

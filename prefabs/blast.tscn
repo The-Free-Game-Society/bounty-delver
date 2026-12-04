@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bywve3wke0lso"]
+
+[ext_resource type="Script" uid="uid://cks1vkhy2divf" path="res://scripts/effect.gd" id="1_ku4m7"]
+
+[sub_resource type="Gradient" id="Gradient_lmglk"]
+offsets = PackedFloat32Array(0.69207317, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_wly0t"]
+offsets = PackedFloat32Array(0.23170732, 0.38109756, 0.83536583)
+colors = PackedColorArray(0.91795635, 0.3203251, 0.004640382, 1, 0.2112996, 0.21050581, 0.20834285, 1, 0.98810667, 0.7389337, 0.42353356, 1)
+
+[node name="Blast" type="Node2D" unique_id=2000526626 node_paths=PackedStringArray("particles")]
+script = ExtResource("1_ku4m7")
+particles = {
+NodePath("CPUParticles2D"): 0.0
+}
+metadata/_custom_type_script = "uid://cks1vkhy2divf"
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1286324104]
+emitting = false
+amount = 10
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+emission_shape = 1
+emission_sphere_radius = 19.82
+direction = Vector2(1, 0.11)
+spread = 10.0
+initial_velocity_min = 700.0
+initial_velocity_max = 1000.0
+orbit_velocity_min = -0.2
+orbit_velocity_max = 0.2
+linear_accel_min = 10.0
+linear_accel_max = 10.0
+angle_min = -360.0
+angle_max = 360.0
+scale_amount_min = 10.0
+scale_amount_max = 20.0
+color_ramp = SubResource("Gradient_lmglk")
+color_initial_ramp = SubResource("Gradient_wly0t")

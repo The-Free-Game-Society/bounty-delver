@@ -1,0 +1,24 @@
+extends RichTextLabel
+
+@export var parent_control: Control = self
+var was_shown: bool = false
+var was_hidden: bool = false
+
+func _ready() -> void:
+	parent_control.hide()
+	Editor.current_grid.grabbed.connect(_show)
+	Editor.current_grid.rotated.connect(_hide)
+
+func _show() -> void:
+	if not was_shown:
+		was_shown = true
+		parent_control.modulate.a = 0
+		parent_control.show()
+		Tweens.create_simple(parent_control, "modulate:a", 1, 1, 10, 1, 0.7)
+
+func _hide() -> void:
+	if not was_hidden:
+		was_hidden = true
+		text += "[img]res://gui/textures/check_mark.png[/img]"
+		await Tweens.create_simple(parent_control, "modulate:a", 0, 0.7, 10, 1, 0.4).finished
+		parent_control.hide()

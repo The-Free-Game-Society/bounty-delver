@@ -1,0 +1,157 @@
+[gd_scene format=3 uid="uid://dupsnhw1b5ed7"]
+
+[ext_resource type="Script" uid="uid://t7878bfttlvb" path="res://parts/drill.gd" id="1_eo0uh"]
+[ext_resource type="Script" uid="uid://dcwikf81d5k1j" path="res://scripts/breaker.gd" id="3_b5b5d"]
+[ext_resource type="Script" uid="uid://dj5mk22en6t1a" path="res://vfx/visible_shape.gd" id="4_m6kq8"]
+[ext_resource type="Shader" uid="uid://25oa18ql6sww" path="res://vfx/shaders/drill.gdshader" id="5_b5b5d"]
+[ext_resource type="Texture2D" uid="uid://bvjip61unjeqy" path="res://art/drill_t2.png" id="5_eo0uh"]
+[ext_resource type="Script" uid="uid://cisgm3setwiaq" path="res://gui/button/drag_button.gd" id="5_g6d4k"]
+[ext_resource type="Texture2D" uid="uid://bcjtjnxioxgvv" path="res://art/drill_bit.png" id="6_m6kq8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wyb4q"]
+size = Vector2(50, 150)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5mnbk"]
+shader = ExtResource("5_b5b5d")
+shader_parameter/scroll_offset = 0.0
+shader_parameter/axis_angle = 0.0
+shader_parameter/cone_sharpness = 0.800000038
+
+[node name="WideDrill" type="CollisionShape2D" unique_id=27168161 node_paths=PackedStringArray("breaker", "drilling_bit", "hint", "button")]
+script = ExtResource("1_eo0uh")
+breaker = NodePath("Break")
+drilling_bit = NodePath("Node2D/Drill2")
+id = &"wide_drill"
+size = Vector2i(2, 1)
+mass = 3.5
+fuel_coeff = 7.0
+is_toggleable = true
+hint = NodePath("Break/CollisionShape2D2")
+button = NodePath("DragButton")
+metadata/_custom_type_script = "uid://bvs7pumidcoam"
+
+[node name="Break" type="Area2D" parent="." unique_id=753737040]
+position = Vector2(72, 0)
+script = ExtResource("3_b5b5d")
+size = Vector2i(1, 3)
+anchor = Vector2i(0, 1)
+cooldown = 0.5
+damage = 35.0
+effect_prefab = "pickaxing"
+metadata/_custom_type_script = "uid://dcwikf81d5k1j"
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Break" unique_id=1346012662]
+modulate = Color(1, 1, 1, 0)
+shape = SubResource("RectangleShape2D_wyb4q")
+script = ExtResource("4_m6kq8")
+color = Color(0.7922645, 0.32591507, 0.21134222, 1)
+
+[node name="DragButton" type="BaseButton" parent="." unique_id=1912405302 node_paths=PackedStringArray("_panel")]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 2
+auto_translate_mode = 0
+editor_description = ""
+visible = true
+modulate = Color(1, 1, 1, 1)
+self_modulate = Color(1, 1, 1, 1)
+show_behind_parent = false
+top_level = false
+clip_children = 0
+oversampling_with_scale = 0
+light_mask = 1
+visibility_layer = 1
+z_index = 0
+z_as_relative = true
+y_sort_enabled = false
+texture_filter = 0
+texture_repeat = 0
+material = null
+use_parent_material = false
+custom_minimum_size = Vector2(0, 0)
+custom_maximum_size = Vector2(-1, -1)
+propagate_maximum_size = false
+clip_contents = false
+layout_mode = 3
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 40.0
+offset_bottom = 40.0
+grow_horizontal = 1
+grow_vertical = 1
+rotation = 0.0
+scale = Vector2(1, 1)
+pivot_offset = Vector2(0, 0)
+pivot_offset_ratio = Vector2(0, 0)
+size_flags_horizontal = 1
+size_flags_vertical = 1
+size_flags_stretch_ratio = 1.0
+offset_transform_enabled = false
+offset_transform_position = Vector2(0, 0)
+offset_transform_position_ratio = Vector2(0, 0)
+offset_transform_scale = Vector2(1, 1)
+offset_transform_rotation = 0.0
+offset_transform_pivot = Vector2(0, 0)
+offset_transform_pivot_ratio = Vector2(0.5, 0.5)
+offset_transform_visual_only = true
+localize_numeral_system = true
+layout_direction = 0
+translation_context = &""
+tooltip_text = ""
+tooltip_auto_translate_mode = 0
+focus_neighbor_left = NodePath("")
+focus_neighbor_top = NodePath("")
+focus_neighbor_right = NodePath("")
+focus_neighbor_bottom = NodePath("")
+focus_next = NodePath("")
+focus_previous = NodePath("")
+focus_mode = 2
+focus_behavior_recursive = 0
+mouse_filter = 0
+mouse_behavior_recursive = 0
+mouse_force_pass_scroll_events = true
+mouse_default_cursor_shape = 0
+accessibility_name = ""
+accessibility_description = ""
+accessibility_live = 0
+accessibility_controls_nodes = Array[NodePath]([])
+accessibility_described_by_nodes = Array[NodePath]([])
+accessibility_labeled_by_nodes = Array[NodePath]([])
+accessibility_flow_to_nodes = Array[NodePath]([])
+theme = null
+theme_type_variation = &""
+disabled = false
+toggle_mode = false
+button_pressed = false
+action_mode = 1
+button_mask = 1
+keep_pressed_outside = false
+button_group = null
+shortcut = null
+shortcut_feedback = true
+shortcut_in_tooltip = true
+script = ExtResource("5_g6d4k")
+_panel = NodePath("../Node2D")
+metadata/_custom_type_script = "uid://cisgm3setwiaq"
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1204059131]
+
+[node name="Drill" type="Sprite2D" parent="Node2D" unique_id=1602558512]
+rotation = -1.5707964
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("5_eo0uh")
+
+[node name="Drill2" type="Sprite2D" parent="Node2D" unique_id=480700873]
+material = SubResource("ShaderMaterial_5mnbk")
+position = Vector2(18.200003, -5.684342e-14)
+rotation = -1.5707964
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("6_m6kq8")
