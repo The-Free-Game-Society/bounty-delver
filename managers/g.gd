@@ -118,18 +118,18 @@ func _setup() -> void:
 	if _load():
 		_apply_save()
 		buy_success.emit()
-	#else:
+	else:
 		inventory.add_item("wheel", 2)
 		inventory.add_item("drill", 2)
 		inventory.add_item("structure", 5)
-		inventory.add_item("magnet", 11)
-		inventory.add_item("construction", 33)
-		inventory.add_item("piston", 33)
-		inventory.add_item("sticky_wheel", 33)
-		inventory.add_item("wide_drill", 33)
-		inventory.add_item("big_drill", 33)
-		inventory.add_item("fuel_tank_t1", 33)
-		inventory.add_item("fuel_tank_t2", 33)
+		#inventory.add_item("magnet", 11)
+		#inventory.add_item("construction", 33)
+		#inventory.add_item("piston", 33)
+		#inventory.add_item("sticky_wheel", 33)
+		#inventory.add_item("wide_drill", 33)
+		#inventory.add_item("big_drill", 33)
+		#inventory.add_item("fuel_tank_t1", 33)
+		#inventory.add_item("fuel_tank_t2", 33)
 		
 		#inventory.add_item("cannon", 10)
 		#inventory.add_item("engine", 3)
