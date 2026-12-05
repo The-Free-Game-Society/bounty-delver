@@ -1,3 +1,7 @@
+# Origin
+
+This Repository was forked from https://github.com/The-Free-Game-Society/bounty-delver by [@tohyney](https://github.com/tohyney) and then detached for practically with the original owner's permission. 
+
 # Bounty Delver
 [itch.io page](https://tohyney.itch.io/bounty-delver)
 ## Licensing Notice
