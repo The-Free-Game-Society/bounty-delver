@@ -30,6 +30,7 @@ G="*uid://yjyu8wwu0lo0"
 Audio="*uid://d1jkyrpvtqgvp"
 Editor="*res://managers/editor/Editor.tscn"
 GlowController="*uid://br5i4pjs82bu4"
+GameData="*uid://bk6ei38p4v26m"
 
 [display]
 
