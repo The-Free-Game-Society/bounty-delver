@@ -1,0 +1,19 @@
+{
+  "column_properties": {
+    "res://data/ores/": {
+      "metadata/_custom_type_script": {
+        "visibility": 0
+      },
+      "resource_local_to_scene": {
+        "visibility": 0
+      },
+      "resource_name": {
+        "visibility": 0
+      }
+    }
+  },
+  "recent_paths": [
+    "res://data/ores/"
+  ],
+  "table_functions": {}
+}
