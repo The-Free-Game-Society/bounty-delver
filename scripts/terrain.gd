@@ -106,39 +106,6 @@ const BLOCK_HEALTH: Dictionary[Block, float] = {
 
 @onready var ore_layer: TileMapLayer = $Ores
 
-const ORE_ATLAS: Dictionary[StringName, Vector2i] = {
-	"coal": Vector2i(12, 0),
-	"iron": Vector2i(0, 0),
-	"copper": Vector2i(0, 1),
-	"gold": Vector2i(0, 2),
-	"platinum": Vector2i(0, 3),
-	"silver": Vector2i(0, 4),
-	"titanium": Vector2i(0, 5),
-	"zinc": Vector2i(0, 6),
-	"uranium": Vector2i(0, 7),
-	"emerald": Vector2i(0, 8),
-	"sapphire": Vector2i(0, 9),
-	"ruby": Vector2i(0, 10),
-	"amethyst": Vector2i(0, 11),
-	# "fossil": Vector2i(0, 12)
-}
-const ORE_HEALTH: Dictionary[StringName, float] = {
-	"coal": 20,
-	"zinc": 25,
-	"copper": 30,
-	"iron": 50,
-	"silver": 65,
-	"gold": 80,
-	"platinum": 110,
-	"titanium": 120,
-	"uranium": 160,
-	"amethyst": 85,
-	"sapphire": 85,
-	"emerald": 130,
-	"ruby": 120,
-	# "fossil": 90,
-}
-
 @export_category("Generation")
 
 const ZONE_ENDS: Dictionary[Block, int] = {
@@ -171,60 +138,6 @@ const ZONE_ENDS: Dictionary[Block, int] = {
 @export var _scatter_noise: FastNoiseLite = FastNoiseLite.new()
 @export var _ore_noise: FastNoiseLite = FastNoiseLite.new()
 
-var _ore_noise_offsets: Dictionary[StringName, Vector2i] = {
-	"gold": Vector2i.ZERO,
-	"coal": Vector2i(0, 13),
-	"iron": Vector2i(0, 26),
-	"copper": Vector2i(0, 39),
-	"platinum": Vector2i(0, 52),
-	"silver": Vector2i(0, 65),
-	"titanium": Vector2i(0, 78),
-	"zinc": Vector2i(0, 91),
-	"uranium": Vector2i(0, 104),
-	"emerald": Vector2i(0, 117),
-	"sapphire": Vector2i(0, 130),
-	"ruby": Vector2i(0, 143),
-	"amethyst": Vector2i(0, 156),
-	# "fossil": Vector2i(0, 169),
-}
-
-const ORE_DEPTH: Dictionary[StringName, Vector2i] = {
-	"coal": Vector2i(0, 900),
-	"zinc": Vector2i(10, 200),
-	"copper": Vector2i(20, 280),
-
-	"iron": Vector2i(180, 500),
-	"silver": Vector2i(250, 550),
-
-	"sapphire": Vector2i(320, 650),
-	"amethyst": Vector2i(350, 700),
-	"gold": Vector2i(400, 750),
-
-	"platinum": Vector2i(600, 900),
-	"ruby": Vector2i(650, 950),
-
-	"titanium": Vector2i(750, 1400),
-	"emerald": Vector2i(850, 1400),
-	"uranium": Vector2i(1000, 1400),
-
-	# "fossil": Vector2i(100, 900),
-}
-const ORE_THRESHOLD: Dictionary[StringName, float] = {
-	"coal": 0.65,
-	"zinc": 0.68,
-	"copper": 0.73,
-	"iron": 0.75,
-	"silver": 0.77,
-	"gold": 0.79,
-	"sapphire": 0.80,
-	"amethyst": 0.80,
-	"platinum": 0.82,
-	"titanium": 0.83,
-	"ruby": 0.83,
-	"emerald": 0.84,
-	"uranium": 0.87,
-	# "fossil": 0.86,
-}
 const CHAR_TO_ATLAS: Dictionary[StringName, Vector2i] = {
 	"#": UNDESTRUCTIBLE,
 	".": Vector2i(-1, -1),
@@ -313,19 +226,18 @@ func _pick_block(x: int, y: int) -> Block:
 	return Block.MAGMA
 
 
-func _pick_ore(x: int, y: int) -> StringName:
-	for ore in ORE_DEPTH:
-		var depth_range: Vector2i = ORE_DEPTH[ore]
+func _pick_ore(x: int, y: int) -> Ore:
+	for ore in GameData.ores:
+		var depth_range: Vector2i = ore.depth
 		var min_x: int = depth_range.x + safe_spot.end.x
 		var max_x: int = depth_range.y + safe_spot.end.x
 		if x < min_x or x > max_x:
 			continue
-		var off: Vector2i = _ore_noise_offsets[ore]
+		var off: Vector2i = ore.noise_offset
 		var n: float = (_ore_noise.get_noise_2d(x + off.x, y + off.y) + 1.0) * 0.5
-		if n > ORE_THRESHOLD[ore]:
+		if n > ore.threshold:
 			return ore
-	@warning_ignore("int_as_enum_without_match", "int_as_enum_without_cast")
-	return ""
+	return null
 
 
 func _stamp_structure(origin: Vector2i, grid: Array[String]) -> void:
@@ -365,11 +277,11 @@ func _load_chunk(chunk_col: int) -> void:
 								cracks_layer.set_cell(pos, 0, CRACKS[threshold])
 								break
 					if not (pos in _broken_ores):
-						var ore: StringName = _pick_ore(x, y)
-						if ore != "":
-							ore_layer.set_cell(pos, 0, ORE_ATLAS[ore])
+						var ore := _pick_ore(x, y)
+						if ore:
+							ore_layer.set_cell(pos, 0, ore.atlas_coords)
 							if pos in _damaged_ores:
-								var health_ratio: float = _damaged_ores[pos] / ORE_HEALTH[ore]
+								var health_ratio: float = _damaged_ores[pos] / ore.health
 								for threshold in CRACK_THRESHOLDS:
 									if health_ratio <= threshold:
 										cracks_layer.set_cell(pos, 0, CRACKS[threshold])
@@ -402,11 +314,10 @@ signal block_broken
 func hit(cell: Vector2i, damage: float) -> bool:
 	var ore_atlas: Vector2i = ore_layer.get_cell_atlas_coords(cell)
 	if not ore_atlas == Vector2i(-1, -1):
-		var ore_key: Variant = ORE_ATLAS.find_key(ore_atlas)
-		if ore_key == null:
+		var ore: Ore = GameData.get_ore_from_atlas_coords(ore_atlas)
+		if not ore:
 			return false
-		var ore: StringName = ore_key
-		var max_health: float = ORE_HEALTH[ore]
+		var max_health: float = ore.health
 		if cell not in _damaged_ores:
 			_damaged_ores[cell] = max_health
 		_damaged_ores[cell] -= damage
@@ -492,16 +403,16 @@ signal ore_mined
 const PROP: PackedScene = preload("res://prefabs/light_03.tscn")
 
 
-func _spawn_ore_prop(cell: Vector2i, ore: StringName) -> void:
+func _spawn_ore_prop(cell: Vector2i, ore: Ore) -> void:
 	ore_mined.emit()
 	var prop: Prop = PROP.instantiate()
-	prop.id = ore
+	prop.ore = ore
 	prop.global_position = to_global(map_to_local(cell))
 	prop.pushable = false
 	prop.bouncy = false
 	G.level.add_child(prop)
 	#prop.sprite.texture = _get_tile_texture(ore_layer, ORE_ATLAS[ore])
-	prop.sprite.texture = G.RESOURCE_TEXTURE[ore]
+	prop.sprite.texture = ore.resource_texture
 	prop.sprite.scale = scale
 	prop.shape.size = Vector2(40, 40)
 	prop.button.size = Vector2(70, 70)

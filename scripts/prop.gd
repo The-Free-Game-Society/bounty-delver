@@ -21,7 +21,7 @@ var base_velocity: Vector2 = Vector2.ZERO
 @export var push_mass: float = 1
 @export var push_cap: float = 1000
 @export_category("Attractable settings")
-@export var id: StringName = ""
+@export var ore: Ore
 
 @export var target: Node2D = null:
 	set(v):
@@ -80,7 +80,7 @@ func _physics_process(delta: float) -> void:
 			var to_target: Vector2 = target.global_position - global_position
 			var distance: float = to_target.length()
 			if distance < pickup_distance:
-				picked_up(id)
+				_picked_up()
 				queue_free()
 				return
 			var target_angle: float = to_target.angle()
@@ -136,5 +136,7 @@ func target_mouse() -> void:
 	repel_timer = 0.1
 
 
-func picked_up(i) -> void:
-	G.add_resource(i)
+# TODO verify that this is correct now, formerly this function expected a parameter and was public
+# for some reason
+func _picked_up() -> void:
+	G.add_resource(ore)

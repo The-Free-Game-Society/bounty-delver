@@ -17,45 +17,12 @@ var report: Report = null
 
 func start_reporting() -> void:
 	report.clear()
-	for i in round_resources:
-		report.add_item(i, round_resources[i], round_sell_values[i])
-		money += round_sell_values[i]
+	for ore: Ore in round_resources.keys():
+		report.add_item(ore, round_resources[ore], round_sell_values[ore])
+		money += round_sell_values[ore]
 	round_resources.clear()
 	round_sell_values.clear()
 
-
-const RESOURCE_TEXTURE: Dictionary[StringName, Texture2D] = {
-	"coal": preload("res://art/coal.png"),
-	"zinc": preload("res://art/zinc.png"),
-	"copper": preload("res://art/copper.png"),
-	"iron": preload("res://art/iron.png"),
-	"silver": preload("res://art/silver.png"),
-	"gold": preload("res://art/gold.png"),
-	"platinum": preload("res://art/platinum.png"),
-	"titanium": preload("res://art/titanium.png"),
-	"uranium": preload("res://art/uranium.png"),
-	"amethyst": preload("res://art/amethyst.png"),
-	"sapphire": preload("res://art/sapphire.png"),
-	"emerald": preload("res://art/emerald.png"),
-	"ruby": preload("res://art/ruby.png"),
-	# "fossil": preload("res://art/fossil.png"),
-}
-const BASE_PRICE: Dictionary[StringName, int] = {
-	"coal": 30,
-	"zinc": 40,
-	"copper": 50,
-	"iron": 60,
-	"silver": 80,
-	"gold": 100,
-	"platinum": 120,
-	"titanium": 150,
-	"uranium": 280,
-	"amethyst": 110,
-	"sapphire": 120,
-	"emerald": 175,
-	"ruby": 160,
-	# "fossil": 220,
-}
 
 #upgrades
 #var drill_power_percentage: int = 100
@@ -71,9 +38,10 @@ const BASE_PRICE: Dictionary[StringName, int] = {
 #var wheel_fuel_percentage: int = 100
 #var wheel_speed_percentage: int = 100
 
+
 var money: int = 0
-var round_resources: Dictionary[StringName, int]
-var round_sell_values: Dictionary[StringName, int]
+var round_resources: Dictionary[Ore, int]
+var round_sell_values: Dictionary[Ore, int]
 
 signal tutorial_changed
 
@@ -85,25 +53,27 @@ var tutorial: bool = true:
 
 signal picked_up
 
-var coal_restore_fuel: int = 100
+var resource_restore_fuel: int = 100
 
 
-func add_resource(id: StringName) -> void:
+func add_resource(ore: Ore) -> void:
 	picked_up.emit()
-	if coal_restore_fuel > 0 and id == "coal":
+	# TODO check if this is the intended behavior, assuming we set
+	# can_restore_fuel to true for coal resource and default is false
+	if resource_restore_fuel > 0 and ore.can_restore_fuel:
 		Editor.current_grid.fuel = clampf(
-			Editor.current_grid.fuel + coal_restore_fuel,
+			Editor.current_grid.fuel + resource_restore_fuel,
 			0,
 			Editor.current_grid.max_fuel,
 		)
 		if not Editor.current_grid.toggled_in_round:
 			Editor.current_grid.toggle_parts_in_round(false)
 	Audio.sound.pop.play()
-	if id in round_resources:
-		round_resources[id] += 1
+	if round_resources.has(ore):
+		round_resources[ore] += 1
 	else:
-		round_resources[id] = 1
-	round_sell_values[id] = roundi(round_resources[id] * BASE_PRICE[id])
+		round_resources[ore] = 1
+	round_sell_values[ore] = roundi(round_resources[ore] * ore.base_price)
 
 
 signal buy_success

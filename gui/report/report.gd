@@ -23,11 +23,11 @@ func clear() -> void:
 		i.queue_free()
 
 
-func add_item(id: StringName, amount: int, value: int) -> void:
+func add_item(ore: Ore, amount: int, value: int) -> void:
 	var new_item: ReportItem = ITEM_SCENE.instantiate()
-	new_item.icon = G.RESOURCE_TEXTURE[id]
+	new_item.icon = ore.resource_texture
 	new_item.amount = amount
-	new_item.title = id
+	new_item.title = ore.name
 	new_item.value = value
 	total_value += value
 	total_value_label.text = G.compact(total_value)
