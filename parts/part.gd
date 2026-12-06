@@ -16,12 +16,13 @@ extends CollisionShape2D
 
 const TOGGLE_LED_COLOR_1: Color = Color("ff4600")
 const TOGGLE_LED_COLOR_2: Color = Color("6b1800")
-
 const USE_LED_COLOR_1: Color = Color("00ff3c")
 const USE_LED_COLOR_2: Color = Color("004d0a")
 
 var _hint_shown: bool = false
+
 signal being_built_changed
+
 var being_built: bool = true:
 	set(val):
 		if val != being_built:
@@ -42,25 +43,32 @@ var grid: Grid = null
 var _init_offset: Vector2 = Vector2.ZERO
 var offset: Vector2 = Vector2.ZERO
 var occupied_cells: Array[Vector2i] = []
+
 signal removing
+
 var being_removed: bool = false
 
 @export var button: DragButton = null
+
 var grabbed: bool = false
 var before_dragging_position: Vector2 = Vector2.ZERO
 var target_position: Vector2 = Vector2.ZERO
 var before_dragging_rotation: float = 0
+
 var target_rotation: float = 0:
 	set(val):
 		var steps = int(round(val / (PI / 2))) % 4
 		steps = wrapi(steps, 0, 4)
 		target_rotation = steps * (PI / 2)
 		offset = _init_offset.rotated(target_rotation)
+
 @export var _smoothing_speed: float = 0.2
+
 var block_size: float = 50
 var block_size_v: Vector2 = Vector2(block_size, block_size)
 
 # @export var hitbox_collider: CollisionShape2D = null
+
 
 func _ready() -> void:
 	disabled = true
@@ -91,11 +99,16 @@ func _ready() -> void:
 	#modulate.a = 0
 	#Tweens.create_simple(self, "modulate:a", 1, 0.1, 5, 0)
 
+
 func _setup() -> void:
 	#_parent = get_parent()
 	if auto_place:
-		if not grid.place_part(self, Vector2i((position - offset).snapped(block_size_v) / block_size)) and occupied_cells.is_empty():
+		if not grid.place_part(
+			self,
+			Vector2i((position - offset).snapped(block_size_v) / block_size),
+		) and occupied_cells.is_empty():
 			remove()
+
 
 func _process(delta: float) -> void:
 	if grabbed:
@@ -108,6 +121,7 @@ func _process(delta: float) -> void:
 		if grid.fuel <= 0:
 			grid.fuel = 0
 			toggle(false)
+
 
 func _input(event: InputEvent) -> void:
 	if grabbed:
@@ -131,6 +145,7 @@ func _input(event: InputEvent) -> void:
 				Tweens.create_simple(hint, "modulate:a", 0.35, 0.2)
 				_hint_shown = true
 
+
 func _on_button_pressed() -> void:
 	if being_built:
 		if not grabbed:
@@ -145,9 +160,13 @@ func _on_button_pressed() -> void:
 		grid.on_part_triggered()
 		toggle()
 
+
 var toggled: bool = false
+
+
 func toggle(toggle_on: bool = not toggled) -> void:
 	toggled = toggle_on
+
 
 func remove() -> bool:
 	if not is_removable or being_removed:
@@ -161,12 +180,14 @@ func remove() -> bool:
 	queue_free()
 	return true
 
+
 func add_group(i: int) -> void:
 	if grid.groups.has(i):
 		if not grid.groups[i].has(self):
 			grid.groups[i].push_back(self)
 	else:
 		grid.groups[i] = [self]
+
 
 func remove_group(i: int) -> void:
 	if not grid.groups.has(i):
@@ -176,6 +197,7 @@ func remove_group(i: int) -> void:
 	grid.groups[i].erase(self)
 	if grid.groups[i].is_empty():
 		grid.groups.erase(i)
+
 
 func get_adjacent_parts() -> Array[Part]:
 	var result: Array[Part] = []
@@ -189,6 +211,7 @@ func get_adjacent_parts() -> Array[Part]:
 				result.push_back(neighbour_part)
 	return result
 
+
 func get_local_grid(cell: Vector2i) -> Array[Vector2i]:
 	var cells: Array[Vector2i] = []
 	for x in range(size.x):
@@ -198,6 +221,7 @@ func get_local_grid(cell: Vector2i) -> Array[Vector2i]:
 			cells.push_back(cell + rotated_relative)
 	return cells
 
+
 func _drain_fuel(test: bool = false, coeff_b: float = 1) -> bool:
 	if grid.fuel - (fuel_coeff * coeff_b) >= 0:
 		if not test:
@@ -205,6 +229,7 @@ func _drain_fuel(test: bool = false, coeff_b: float = 1) -> bool:
 		return true
 	toggle(false)
 	return false
+
 
 func _rotate_vector2i(v: Vector2i, angle: float) -> Vector2i:
 	var steps = int(round(angle / (PI / 2))) % 4

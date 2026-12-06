@@ -3,11 +3,12 @@ extends CharacterBody2D
 
 @export var rect: Rect2i = Rect2i(Vector2i.ONE, Vector2i(4, 4))
 @export var draw_debug: bool = true
-
 @export var groups: Dictionary[int, Array] = {}
 
 var placed_parts: Dictionary[Vector2i, Part]
+
 signal parts_updated
+
 var parts: Array[Part] = []
 
 signal grabbed
@@ -17,13 +18,17 @@ var currently_grabbed: Part = null:
 		if v != currently_grabbed:
 			currently_grabbed = v
 			grabbed.emit()
+
 @export var block_size: float = 50
+
 @onready var block_size_v: Vector2 = Vector2(block_size, block_size)
 
 const CELL_TEXTURE_SIZE: int = 80
 
 var terrain: Terrain = null
+
 @export var cells_hint: Sprite2D = null
+
 
 func _ready() -> void:
 	child_entered_tree.connect(_set_up_child)
@@ -33,17 +38,21 @@ func _ready() -> void:
 		Editor.set_current_grid(self)
 	_setup.call_deferred()
 
+
 func _setup() -> void:
 	terrain = G.terrain
+
 
 func _set_up_child(node: Node) -> void:
 	if node is Part:
 		node.grid = self
 
+
 func clear() -> void:
 	for i in get_children():
 		if i is Part:
 			i.remove()
+
 
 func offset_parts(offset: Vector2i) -> void:
 	if offset == Vector2i.ZERO:
@@ -59,7 +68,10 @@ func offset_parts(offset: Vector2i) -> void:
 				part.occupied_cells[i] += offset
 			part.target_position += Vector2(offset) * block_size
 
+
 var _is_fighting: bool = false
+
+
 func toggle_parts(toggle_on: bool) -> void:
 	_is_fighting = not toggle_on
 	offset_parts(Vector2i(0, -int(round((-25 - global_position.y) / block_size))))
@@ -76,7 +88,10 @@ func toggle_parts(toggle_on: bool) -> void:
 	fuel = max_fuel
 	queue_redraw()
 
+
 var toggled_in_round: bool = false
+
+
 func toggle_parts_in_round(toggle_on: bool) -> void:
 	toggled_in_round = toggle_on
 	for i in get_children():
@@ -84,8 +99,10 @@ func toggle_parts_in_round(toggle_on: bool) -> void:
 			if i.toggle_on_built:
 				i.toggle(not toggle_on)
 
+
 func _get_selected_cell_position() -> Vector2i:
 	return Vector2i(get_local_mouse_position().snapped(block_size_v) / block_size)
+
 
 func world_rect() -> Rect2:
 	return Rect2(
@@ -93,7 +110,10 @@ func world_rect() -> Rect2:
 		Vector2(rect.size) * block_size
 	)
 
+
 signal part_placed(part_rotation: float)
+
+
 func place_part(part: Part, new_block_cell: Vector2i = _get_selected_cell_position()) -> bool:
 	var new_block_grid: Array[Vector2i] = part.get_local_grid(new_block_cell)
 	if not _check_placement(new_block_grid, part):
@@ -115,6 +135,7 @@ func place_part(part: Part, new_block_cell: Vector2i = _get_selected_cell_positi
 	part_placed.emit(part.target_rotation)
 	return true
 
+
 func _check_placement(block_grid: Array[Vector2i], part: Part) -> bool:
 	for cell_pos in block_grid:
 		if not rect.intersects(Rect2i(cell_pos, Vector2i.ONE)):
@@ -125,11 +146,13 @@ func _check_placement(block_grid: Array[Vector2i], part: Part) -> bool:
 			return false
 	return true
 
+
 func _is_cell_free(cell_pos: Vector2i, part: Part) -> bool:
 	var block_occupant: Part = placed_parts.get(cell_pos)
 	if block_occupant and block_occupant != part:
 		return false
 	return true
+
 
 func _clean(part: Part, notify: bool = true) -> void:
 	for cell in part.occupied_cells:
@@ -140,6 +163,7 @@ func _clean(part: Part, notify: bool = true) -> void:
 		parts_updated.emit()
 	queue_redraw()
 	recalculate_mass()
+
 
 func is_fully_connected() -> bool:
 	var all_cells: Dictionary[Vector2i, bool] = {}
@@ -160,6 +184,7 @@ func is_fully_connected() -> bool:
 				queue.push_back(neighbour)
 	return visited.size() == all_cells.size()
 
+
 func get_pushable_parts(source_part: Part, direction: Vector2i) -> Array[Part]:
 	var pushable: Array[Part] = []
 	var visited: Dictionary[Part, bool] = { source_part: true }
@@ -178,17 +203,25 @@ func get_pushable_parts(source_part: Part, direction: Vector2i) -> Array[Part]:
 	_last_push_direction = direction
 	queue_redraw()
 	return pushable
+
+
 var _last_pushable_parts: Array[Part] = []
 var _last_push_direction: Vector2i = Vector2i.ZERO
 
 signal rotated
+
+
 func on_part_rotated() -> void:
 	Audio.sound.select.play()
 	rotated.emit()
 
+
 signal triggered
+
+
 func on_part_triggered() -> void:
 	triggered.emit()
+
 
 func _draw() -> void:
 	if draw_debug:
@@ -207,10 +240,14 @@ func _draw() -> void:
 					var tip: Vector2 = center + Vector2(_last_push_direction) * block_size * 0.4
 					draw_line(center, tip, Color.YELLOW, 2.0)
 
+
 var fuel: float = 0
+
 @export var max_fuel: float = 1000
 
 var total_mass: float = 1
+
+
 func recalculate_mass() -> void:
 	total_mass = 0
 	for part in get_children():
@@ -219,9 +256,12 @@ func recalculate_mass() -> void:
 	if total_mass == 0:
 		total_mass = 1
 
+
 var sticky_counter: int = 0
 var base_velocity: Vector2 = Vector2.ZERO
 var _grav_velocity: Vector2 = Vector2.ZERO
+
+
 func _physics_process(delta: float) -> void:
 	if _is_fighting:
 		if not is_on_floor() and sticky_counter == 0:

@@ -6,6 +6,7 @@ extends AnimationPlayer
 
 var last_dir: int = 1
 
+
 func _physics_process(_delta: float) -> void:
 	if is_animation_active() and current_animation.begins_with("flip"):
 		return
@@ -27,6 +28,7 @@ func _physics_process(_delta: float) -> void:
 			_switch_to("idle-r")
 		else:
 			_switch_to("idle-l")
+
 
 func _switch_to(anim_name: String) -> void:
 	if current_animation == anim_name:

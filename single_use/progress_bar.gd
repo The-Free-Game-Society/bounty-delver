@@ -4,13 +4,16 @@ extends ProgressBar
 @export var target: Node = null
 @export var max_value_var: StringName = ""
 @export var current_value_var: StringName = ""
+
 @onready var label: Label = $Label
+
 
 func _ready() -> void:
 	assert(target)
 	assert(max_value_var in target)
 	assert(current_value_var in target)
 	Editor.show_in(parent_container, [Editor.Mode.RUNNING])
+
 
 func _physics_process(_delta: float) -> void:
 	var max_val: float = target.get(max_value_var)

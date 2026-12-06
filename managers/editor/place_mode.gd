@@ -1,7 +1,9 @@
 extends EditorMode
 
+
 func _init() -> void:
 	is_editing = true
+
 
 func enter() -> void:
 	Audio.music.building.play()

@@ -2,13 +2,13 @@ extends Part
 
 @export var area: Area2D = null
 @export var collider: CollisionShape2D = null
-var _props: Array[Prop] = []
-
 @export var radius: int = 3
 @export var fuel_percentage: int = 100
 
+var _props: Array[Prop] = []
 var _orig_r: int = 0
 var _orig_fuel: float = 0
+
 
 func _ready() -> void:
 	super()
@@ -22,6 +22,7 @@ func _ready() -> void:
 	area.body_entered.connect(_on_body_entered)
 	area.body_exited.connect(_on_body_exited)
 
+
 func _on_body_entered(body: Node2D) -> void:
 	if body is Prop and body.attractable:
 		_props.push_back(body)
@@ -29,10 +30,12 @@ func _on_body_entered(body: Node2D) -> void:
 			body.tree_exiting.connect(_cleanup.bind(body))
 		_attract()
 
+
 func _on_body_exited(body: Node2D) -> void:
 	if body is Prop and body in _props:
 		body.tree_exiting.disconnect(_cleanup)
 		_props.erase(body)
+
 
 func _attract() -> void:
 	if not _drain_fuel():
@@ -43,8 +46,10 @@ func _attract() -> void:
 			i.make_ghost()
 	_props.clear()
 
+
 func _cleanup(prop: Prop) -> void:
 	_props.erase(prop)
+
 
 func toggle(toggle_on: bool = not toggled) -> void:
 	super(toggle_on)

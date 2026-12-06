@@ -12,24 +12,31 @@ enum Mode {
 
 var current_grid: Grid = null
 var grids: Array[Grid] = []
+
 const CELL_TEXTURE_SIZE: int = 80
+
 var cells_hint: Sprite2D = null
 
 @export var _modes: Dictionary[Mode, EditorMode] = {}
+
 var editor_mode: EditorMode = null
+
 
 func _ready() -> void:
 	editor_mode = _modes[current_mode]
 	_setup.call_deferred()
 
+
 func _setup() -> void:
 	_enter_mode(false)
 	entered.emit(current_mode)
+
 
 signal started_building
 signal finished_building
 signal entered(mode: Mode)
 signal exited(mode: Mode)
+
 var current_mode: Mode = Mode.PLACING_PARTS:
 	set(v):
 		if v != current_mode:
@@ -40,6 +47,7 @@ var current_mode: Mode = Mode.PLACING_PARTS:
 			editor_mode = _modes[v]
 			_enter_mode(was_editing)
 			entered.emit(current_mode)
+
 
 func _enter_mode(was_editing: bool) -> void:
 	if editor_mode.is_editing != was_editing:
@@ -55,10 +63,14 @@ func _enter_mode(was_editing: bool) -> void:
 	editor_mode.enter()
 	update_gui()
 
+
 func is_editing() -> bool:
 	return editor_mode.is_editing
 
+
 signal failed_fighting
+
+
 func start_run() -> void:
 	if current_mode != Mode.PLACING_PARTS and current_mode != Mode.CONNECTING_GROUPS:
 		return
@@ -67,14 +79,18 @@ func start_run() -> void:
 		return
 	current_mode = Mode.RUNNING
 
+
 func finish_run() -> void:
 	current_mode = Mode.REPORTING
+
 
 func back_to_building() -> void:
 	current_mode = Mode.PLACING_PARTS
 
+
 func open_upgrades() -> void:
 	current_mode = Mode.UPGRADING
+
 
 func edit_groups_toggle() -> void:
 	match current_mode:
@@ -83,8 +99,10 @@ func edit_groups_toggle() -> void:
 		Mode.CONNECTING_GROUPS:
 			current_mode = Mode.PLACING_PARTS
 
+
 func on_part_pressed(part: Part) -> void:
 	editor_mode.on_part_pressed(part)
+
 
 func show_level() -> void:
 	G.skill_tree_camera.enabled = false
@@ -92,13 +110,17 @@ func show_level() -> void:
 	G.level.show()
 	G.level_camera.enabled = true
 
+
 func show_skill_tree() -> void:
 	G.level_camera.enabled = false
 	G.level.hide()
 	G.skill_tree_layer.show()
 	G.skill_tree_camera.enabled = true
 
+
 @export var pick_grid_by_camera: bool = false
+
+
 func _process(_delta: float) -> void:
 	if not pick_grid_by_camera:
 		return
@@ -106,9 +128,11 @@ func _process(_delta: float) -> void:
 		return
 	_pick_current_grid()
 
+
 const MIN_VISIBILITY: float = 0.5 # threshold either coverage measure must pass
 const CENTER_WEIGHT: float = 0.25 # tiebreaker strength between qualifying grids
 const HYSTERESIS: float = 0.01 # stickiness of the current grid (only for camera micromovements bugging system out)
+
 
 func _pick_current_grid() -> void:
 	var view: Rect2 = _camera_view_rect()
@@ -141,9 +165,11 @@ func _pick_current_grid() -> void:
 			best = grid
 	set_current_grid(best)
 
+
 func _camera_view_rect() -> Rect2:
 	var size: Vector2 = get_viewport_rect().size / G.level_camera.zoom
 	return Rect2(G.level_camera.get_screen_center_position() - size * 0.5, size)
+
 
 func set_current_grid(g: Grid) -> void:
 	if g == current_grid:
@@ -152,37 +178,52 @@ func set_current_grid(g: Grid) -> void:
 	update()
 	update_gui()
 
+
 func update() -> void:
 	if current_grid and cells_hint:
 		cells_hint.scale = current_grid.block_size_v / CELL_TEXTURE_SIZE
 		cells_hint.global_position = current_grid.global_position + (current_grid.block_size_v * Vector2(current_grid.rect.size) / 2 + current_grid.block_size_v * Vector2(current_grid.rect.position) - current_grid.block_size_v / 2)
-		cells_hint.region_rect = Rect2(Vector2.ZERO, current_grid.block_size_v * Vector2(current_grid.rect.size) * (CELL_TEXTURE_SIZE / current_grid.block_size))
+		cells_hint.region_rect = Rect2(
+			Vector2.ZERO,
+			current_grid.block_size_v * Vector2(current_grid.rect.size) * (CELL_TEXTURE_SIZE / current_grid.block_size),
+		)
+
 
 var _gui_modes: Dictionary[CanvasItem, Array] = {}
 var _gui_conditions: Dictionary[CanvasItem, Callable] = {}
 var _gui_shown: Dictionary[CanvasItem, bool] = {}
 
-func show_in(node: CanvasItem, modes: Array[Editor.Mode], additional_condition: Callable = Callable()) -> void:
+
+func show_in(
+	node: CanvasItem,
+	modes: Array[Editor.Mode],
+	additional_condition: Callable = Callable(),
+) -> void:
 	_gui_modes[node] = modes
 	_gui_conditions[node] = additional_condition
 	_gui_shown[node] = false
 	node.tree_exiting.connect(_forget_gui.bind(node))
 	node.hide()
 
+
 func _forget_gui(node: CanvasItem) -> void:
 	_gui_modes.erase(node)
 	_gui_conditions.erase(node)
 	_gui_shown.erase(node)
 
+
 func has_grid() -> bool:
 	return current_grid != null
+
 
 func has_parts() -> bool:
 	return current_grid != null and not current_grid.parts.is_empty()
 
+
 func update_gui() -> void:
 	for i in _gui_modes:
 		_update_gui_node(i)
+
 
 func _update_gui_node(node: CanvasItem) -> void:
 	var wanted: bool = _gui_modes[node].has(current_mode)

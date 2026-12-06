@@ -5,10 +5,12 @@ extends UIButton
 @export var time_coeff: float = 10
 @export var x_coeff: float = 2
 @export var y_coeff: float = 0
+
 var _origin_x: float = 0.0
 var _origin_y: float = 0.0
 var _hovered: bool = false
 var _time: float = 0
+
 
 func _ready() -> void:
 	super()
@@ -21,6 +23,7 @@ func _ready() -> void:
 		_origin_x = _panel.position.x
 		_origin_y = _panel.position.y
 
+
 func _process(delta: float) -> void:
 	if not _hovered or not _panel:
 		return
@@ -30,9 +33,11 @@ func _process(delta: float) -> void:
 	if y_coeff:
 		_panel.position.y = _origin_y + sin(_time) * y_coeff
 
+
 func _on_mouse_entered() -> void:
 	_hovered = true
 	modulate = Color.WHITE
+
 
 func _on_mouse_exited() -> void:
 	_time = 0

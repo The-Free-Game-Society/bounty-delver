@@ -3,7 +3,9 @@ extends Node
 
 @export var min_pitch: float = 1.0
 @export var max_pitch: float = 1.0
+
 @onready var _players: Array[Node] = get_children()
+
 
 func play() -> void:
 	var player: AudioStreamPlayer = _players.pick_random() as AudioStreamPlayer

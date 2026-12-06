@@ -1,6 +1,7 @@
 class_name OccluderPolygon
 extends LightOccluder2D
 
+
 func _ready() -> void:
 	#occluder_light_mask = 2
 	var parent: Variant = get_parent()
@@ -22,6 +23,7 @@ func _ready() -> void:
 				occluder.polygon = shape.segments
 	else:
 		occluder = null
+
 
 func _get_capsule_points(height: float, radius: float) -> PackedVector2Array:
 	var points: PackedVector2Array
@@ -48,12 +50,14 @@ func _get_capsule_points(height: float, radius: float) -> PackedVector2Array:
 			)
 	return points
 
+
 func _get_circle_points(radius: float) -> PackedVector2Array:
 	var points: PackedVector2Array
 	var turn_step: float = TAU / 24.0
 	for i in range(24):
 		points.push_back(Vector2(cos(i * turn_step), sin(i * turn_step)) * radius)
 	return points
+
 
 func _get_rectangle_points(size: Vector2) -> PackedVector2Array:
 	var points: PackedVector2Array

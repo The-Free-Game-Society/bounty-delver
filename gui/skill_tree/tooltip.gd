@@ -13,8 +13,10 @@ extends PanelContainer
 @onready var price_label: Label = %Price
 @onready var maxed_label: Label = %Maxed
 
+
 func _ready() -> void:
 	update()
+
 
 func update() -> void:
 	title_label.text = title

@@ -2,9 +2,9 @@
 extends Sprite2D
 
 @export_tool_button("Export", "ActionCut") var export_png = _bake_texture
-
 @export var output_path: String = "res://baked_textures/"
 @export var file_name: String = "baked_texture.png"
+
 
 func _bake_texture():
 	if texture == null:

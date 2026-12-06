@@ -3,8 +3,11 @@ extends BaseButton
 
 @export var _panel: CanvasItem = self
 @export var override_pivot: bool = false
+
 @onready var _orig_scale: Vector2 = _panel.scale
+
 @export var scale_coeff: float = 1.1
+
 @export var do_disable: bool = false:
 	set(v):
 		do_disable = v
@@ -12,6 +15,7 @@ extends BaseButton
 			disable()
 		else:
 			enable()
+
 
 func _ready() -> void:
 	pivot_offset_ratio = Vector2(0.5, 0.5)
@@ -24,8 +28,10 @@ func _ready() -> void:
 	if disabled:
 		do_disable = true
 
+
 func _toggled(toggled_on: bool) -> void:
 	toggled(toggled_on)
+
 
 func toggled(toggled_on: bool) -> void:
 	if toggled_on:
@@ -33,18 +39,22 @@ func toggled(toggled_on: bool) -> void:
 	else:
 		Tweens.create_simple(_panel, "modulate", Color(1, 1, 1, 1), 0.3)
 
+
 func _pressed() -> void:
 	Audio.sound.click.play()
 	Tweens.create_backing(_panel, "scale", _orig_scale * scale_coeff, 0.3 * 0.33, 0.3)
+
 
 func press() -> void:
 	if not disabled:
 		_pressed()
 		pressed.emit()
 
+
 func disable() -> void:
 	disabled = true
 	Tweens.create_simple(_panel, "modulate:a", 0.5, 0.3)
+
 
 func enable() -> void:
 	disabled = false

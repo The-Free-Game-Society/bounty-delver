@@ -1,13 +1,10 @@
 extends Node
 
 @onready var tree: SceneTree = get_tree()
-
 @onready var level: CanvasLayer = tree.current_scene.get_node("level")
 @onready var level_camera: MapCamera2D = tree.current_scene.get_node("utils/camera")
-
 @onready var skill_tree_layer: CanvasLayer = tree.current_scene.get_node("skill_tree")
 @onready var skill_tree_camera: MapCamera2D = skill_tree_layer.get_node("camera")
-
 @onready var utils: CanvasLayer = tree.current_scene.get_node("utils")
 
 var inventory: Inventory = null
@@ -15,8 +12,9 @@ var terrain: Terrain = null
 var mouse: Node2D = null
 var camera: Camera2D = null
 var skill_tree: SkillTree = null
-
 var report: Report = null
+
+
 func start_reporting() -> void:
 	report.clear()
 	for i in round_resources:
@@ -24,6 +22,7 @@ func start_reporting() -> void:
 		money += round_sell_values[i]
 	round_resources.clear()
 	round_sell_values.clear()
+
 
 const RESOURCE_TEXTURE: Dictionary[StringName, Texture2D] = {
 	"coal": preload("res://art/coal.png"),
@@ -77,6 +76,7 @@ var round_resources: Dictionary[StringName, int]
 var round_sell_values: Dictionary[StringName, int]
 
 signal tutorial_changed
+
 var tutorial: bool = true:
 	set(v):
 		if v != tutorial:
@@ -84,11 +84,18 @@ var tutorial: bool = true:
 			tutorial_changed.emit()
 
 signal picked_up
+
 var coal_restore_fuel: int = 100
+
+
 func add_resource(id: StringName) -> void:
 	picked_up.emit()
 	if coal_restore_fuel > 0 and id == "coal":
-		Editor.current_grid.fuel = clampf(Editor.current_grid.fuel + coal_restore_fuel, 0, Editor.current_grid.max_fuel)
+		Editor.current_grid.fuel = clampf(
+			Editor.current_grid.fuel + coal_restore_fuel,
+			0,
+			Editor.current_grid.max_fuel,
+		)
 		if not Editor.current_grid.toggled_in_round:
 			Editor.current_grid.toggle_parts_in_round(false)
 	Audio.sound.pop.play()
@@ -98,8 +105,11 @@ func add_resource(id: StringName) -> void:
 		round_resources[id] = 1
 	round_sell_values[id] = roundi(round_resources[id] * BASE_PRICE[id])
 
+
 signal buy_success
 signal buy_failed
+
+
 func try_spend_money(amount: int = 0) -> bool:
 	if money >= amount:
 		money -= amount
@@ -109,10 +119,12 @@ func try_spend_money(amount: int = 0) -> bool:
 		buy_failed.emit()
 		return false
 
+
 func _ready() -> void:
 	Timers.create_timer("autosave", 120, fast_save, true)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_setup.call_deferred()
+
 
 func _setup() -> void:
 	if _load():
@@ -134,7 +146,9 @@ func _setup() -> void:
 		#inventory.add_item("cannon", 10)
 		#inventory.add_item("engine", 3)
 
+
 const SAVE_PATH: String = "user://save.data"
+
 var save: Dictionary[StringName, Variant] = {
 	"money": 0,
 	"tutorial": true,
@@ -142,6 +156,7 @@ var save: Dictionary[StringName, Variant] = {
 	"inventory": {},
 	"contraption": [],
 }
+
 
 func _save() -> bool:
 	var file: FileAccess = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
@@ -152,6 +167,7 @@ func _save() -> bool:
 	file.close()
 	return true
 
+
 func _load() -> bool:
 	if not FileAccess.file_exists(SAVE_PATH):
 		return false
@@ -161,6 +177,7 @@ func _load() -> bool:
 		return false
 	save = file.get_var()
 	return true
+
 
 func _build_save() -> void:
 	save["money"] = money
@@ -183,6 +200,7 @@ func _build_save() -> void:
 				new_part["pos"] = Editor.current_grid.to_local(i.global_position)
 			parts_to_store.append(new_part)
 	save["contraption"] = parts_to_store
+
 
 func _apply_save() -> void:
 	money = save["money"]
@@ -210,14 +228,19 @@ func _apply_save() -> void:
 		Editor.current_grid.add_child.call_deferred(new_part, true)
 		new_part.removing.connect(inventory.add_item.bind(new_id))
 
+
 signal fast_saved
+
+
 func fast_save() -> void:
 	_build_save()
 	if _save():
 		fast_saved.emit()
 
+
 func text_shake(original_text: String) -> String:
 	return "[right][color=#ff3b3b][shake rate=25 level=20]%s[/shake][/color][/right]" % original_text
+
 
 const THRESHOLDS: Dictionary[int, String] = {
 	1_000_000_000_000: "T",
@@ -225,6 +248,7 @@ const THRESHOLDS: Dictionary[int, String] = {
 	1_000_000: "M",
 	1_000: "K",
 }
+
 
 func compact(number: int, symbol_limit: int = 4) -> String:
 	if str(number).length() <= symbol_limit:
@@ -246,6 +270,7 @@ func compact(number: int, symbol_limit: int = 4) -> String:
 				return formatted
 	return str(number).left(symbol_limit)
 
+
 func with_separators(number: int, separator: String = ",") -> String:
 	var digits: String = str(number)
 	var result: String = ""
@@ -258,6 +283,7 @@ func with_separators(number: int, separator: String = ",") -> String:
 		count += 1
 
 	return result
+
 
 const SPAWN_RECT: Rect2 = Rect2(
 	Vector2(960, 95),
@@ -278,15 +304,28 @@ const PREFABS: Dictionary[StringName, PackedScene] = {
 	"blast": preload("res://prefabs/blast.tscn"),
 }
 
-func spawn1(scene: PackedScene, new_position: Vector2 = random_rect_point(), new_rotation: float = 0, parent: Node = level) -> Node2D:
+
+func spawn1(
+	scene: PackedScene,
+	new_position: Vector2 = random_rect_point(),
+	new_rotation: float = 0,
+	parent: Node = level,
+) -> Node2D:
 	var instance: Node2D = scene.instantiate()
 	instance.global_position = new_position
 	instance.global_rotation = new_rotation
 	parent.add_child.call_deferred(instance, true)
 	return instance
 
-func spawn(prefab: StringName, new_position: Vector2 = random_rect_point(), new_rotation: float = 0, parent: Node = level) -> Node2D:
+
+func spawn(
+	prefab: StringName,
+	new_position: Vector2 = random_rect_point(),
+	new_rotation: float = 0,
+	parent: Node = level,
+) -> Node2D:
 	return spawn1(PREFABS[prefab], new_position, new_rotation, parent)
+
 
 func is_in_any_group(node: Node, groups: Array[StringName]) -> bool:
 	if node == null:
@@ -298,7 +337,12 @@ func is_in_any_group(node: Node, groups: Array[StringName]) -> bool:
 			return true
 	return false
 
-func random_circle_point(radius: float = DIAGONAL, max_radius: float = radius, position: Vector2 = CENTER) -> Vector2:
+
+func random_circle_point(
+	radius: float = DIAGONAL,
+	max_radius: float = radius,
+	position: Vector2 = CENTER,
+) -> Vector2:
 	var angle: float = randf_range(0.0, TAU)
 	var distance: float = sqrt(randf_range(
 		radius * radius,
@@ -308,6 +352,7 @@ func random_circle_point(radius: float = DIAGONAL, max_radius: float = radius, p
 		cos(angle) * distance,
 		sin(angle) * distance
 	)
+
 
 func random_rect_point(rect: Rect2 = SCREEN, position = Vector2.ZERO) -> Vector2:
 	return position + Vector2(

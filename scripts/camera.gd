@@ -1,6 +1,8 @@
 class_name MapCamera2D
 extends Camera2D
 
+signal moved_first_time
+
 @export_range(0.1, 10.0) var zoom_factor: float = 1.25
 @export_range(0.01, 100.0) var zoom_min: float = 0.1
 @export_range(0.01, 100.0) var zoom_max: float = 10.0
@@ -8,7 +10,6 @@ extends Camera2D
 @export var zoom_keyboard: bool = true
 @export_range(0.0, 10_000.0) var pan_speed: float = 400.0
 @export var pan_keyboard: bool = true
-
 @export_category("Anchor borders")
 @export var anchor: Node2D = null
 @export var anchor_limit_width: bool = true
@@ -17,7 +18,6 @@ extends Camera2D
 @export var top_border: float = 0.0
 @export var right_border: float = 0.0
 @export var bottom_border: float = 0.0
-
 @export_category("Global limits")
 @export var global_limit_width: bool = false
 @export var global_limit_height: bool = false
@@ -28,6 +28,8 @@ var _base_zoom: Vector2 = Vector2.ZERO
 var _anchor_offset: Vector2 = Vector2.ZERO
 var _is_dragging: bool = false
 var _viewport_size: Vector2 = Vector2.ONE
+var fist_move: bool = false
+
 
 func _ready() -> void:
 	_viewport_size = get_viewport_rect().size
@@ -37,8 +39,7 @@ func _ready() -> void:
 	if anchor:
 		_anchor_offset = anchor.global_position - global_position
 
-var fist_move: bool = false
-signal moved_first_time
+
 func _process(delta: float) -> void:
 	if not enabled:
 		return
@@ -64,9 +65,17 @@ func _process(delta: float) -> void:
 		pan_range = pan_range.max(Vector2.ZERO)
 
 		if anchor_limit_width:
-			_target_pos.x = clamp(_target_pos.x, anchor_world.x - pan_range.x - left_border, anchor_world.x + pan_range.x + right_border)
+			_target_pos.x = clamp(
+				_target_pos.x,
+				anchor_world.x - pan_range.x - left_border,
+				anchor_world.x + pan_range.x + right_border,
+			)
 		if anchor_limit_height:
-			_target_pos.y = clamp(_target_pos.y, anchor_world.y - pan_range.y - top_border, anchor_world.y + pan_range.y + bottom_border)
+			_target_pos.y = clamp(
+				_target_pos.y,
+				anchor_world.y - pan_range.y - top_border,
+				anchor_world.y + pan_range.y + bottom_border,
+			)
 
 	if global_limit_width:
 		_target_pos.x = clamp(_target_pos.x, limit_left + vp_half.x, limit_right - vp_half.x)
@@ -75,6 +84,7 @@ func _process(delta: float) -> void:
 
 	zoom = _target_zoom
 	global_position = _target_pos
+
 
 func _input(event: InputEvent) -> void:
 	if not enabled:
@@ -90,6 +100,7 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventKey:
 		_handle_key(event)
 
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		match event.button_index:
@@ -97,6 +108,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				_apply_zoom(zoom_factor)
 			MOUSE_BUTTON_WHEEL_DOWN:
 				_apply_zoom(1.0 / zoom_factor)
+
 
 func _handle_key(event: InputEventKey) -> void:
 	if event.echo:
@@ -108,6 +120,7 @@ func _handle_key(event: InputEventKey) -> void:
 				_apply_zoom(zoom_factor if zoom_factor > 1.0 else 1.0 / zoom_factor)
 			KEY_MINUS:
 				_apply_zoom(zoom_factor if zoom_factor < 1.0 else 1.0 / zoom_factor)
+
 
 func _apply_zoom(factor: float) -> void:
 	var new_zoom: Vector2 = (_target_zoom * factor).clamp(Vector2.ONE * zoom_min, Vector2.ONE * zoom_max)

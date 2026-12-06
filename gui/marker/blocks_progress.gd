@@ -4,8 +4,10 @@ extends HBoxContainer
 @export var textures: Dictionary[Terrain.Block, Control] = {}
 @export_tool_button("Update", "AnimationAutoFit") var update_button: Callable = _update
 
+
 func _ready() -> void:
 	_update()
+
 
 func _update() -> void:
 	for i in textures:

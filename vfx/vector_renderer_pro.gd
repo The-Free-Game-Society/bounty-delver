@@ -136,8 +136,6 @@ enum ShapeType {
 var particle_positions: PackedVector2Array = []
 var polygon_vertex_indices: PackedInt32Array = []
 
-func update():
-	generate_shape()
 
 func _draw() -> void:
 	if not enable_vector_rendering:
@@ -172,13 +170,21 @@ func _draw() -> void:
 			if enable_fill:
 				draw_circle(particle_position, particle_radius, fill_color)
 			if enable_stroke:
-				var circle_points: PackedVector2Array = generate_circle_points(particle_position, particle_radius + stroke_offset)
+				var circle_points: PackedVector2Array = generate_circle_points(
+					particle_position,
+					particle_radius + stroke_offset,
+				)
 				draw_polyline(
 					circle_points,
 					stroke_color,
 					stroke_width,
 					enable_antialiasing
 				)
+
+
+func update():
+	generate_shape()
+
 
 func trim_stroke_by_angle(points: PackedVector2Array) -> PackedVector2Array:
 	if points.size() < 3 or (stroke_start_angle == 0.0 and stroke_end_angle == TAU):
@@ -209,7 +215,12 @@ func trim_stroke_by_angle(points: PackedVector2Array) -> PackedVector2Array:
 			if trimmed_points.size() == 0 and normalized_angle > start_angle:
 				var prev_index = (i - 1 + points.size()) % points.size()
 				var prev_point: Vector2 = points[prev_index]
-				var intersection: Vector2 = find_angle_intersection(prev_point, point, center, start_angle)
+				var intersection: Vector2 = find_angle_intersection(
+					prev_point,
+					point,
+					center,
+					start_angle,
+				)
 				if intersection != Vector2.INF:
 					trimmed_points.push_back(intersection)
 
@@ -225,13 +236,24 @@ func trim_stroke_by_angle(points: PackedVector2Array) -> PackedVector2Array:
 					next_normalized_angle += TAU
 
 				if next_normalized_angle > end_angle:
-					var intersection: Vector2 = find_angle_intersection(point, next_point, center, end_angle)
+					var intersection: Vector2 = find_angle_intersection(
+						point,
+						next_point,
+						center,
+						end_angle,
+					)
 					if intersection != Vector2.INF:
 						trimmed_points.push_back(intersection)
 
 	return trimmed_points
 
-func find_angle_intersection(point1: Vector2, point2: Vector2, center: Vector2, angle_rad: float) -> Vector2:
+
+func find_angle_intersection(
+	point1: Vector2,
+	point2: Vector2,
+	center: Vector2,
+	angle_rad: float,
+) -> Vector2:
 	var ray_direction: Vector2 = Vector2(cos(angle_rad), sin(angle_rad))
 	var ray_origin: Vector2 = center
 
@@ -249,6 +271,7 @@ func find_angle_intersection(point1: Vector2, point2: Vector2, center: Vector2, 
 
 	return Vector2.INF
 
+
 func generate_shape() -> void:
 	particle_positions.clear()
 	polygon_vertex_indices.clear()
@@ -262,6 +285,7 @@ func generate_shape() -> void:
 	apply_shape_deformation_from_curves()
 
 	queue_redraw()
+
 
 func generate_rectangle_shape() -> void:
 	var half_size: Vector2 = size / 2
@@ -288,6 +312,7 @@ func generate_rectangle_shape() -> void:
 		particle_positions.push_back(point)
 		polygon_vertex_indices.push_back(point_index)
 
+
 func generate_circle_shape() -> void:
 	var point_count: int = max(side_count, 3)
 	var angle_step: float = TAU / point_count
@@ -297,6 +322,7 @@ func generate_circle_shape() -> void:
 		var particle_position: Vector2 = Vector2(cos(angle) * size.x / 2, sin(angle) * size.y / 2)
 		particle_positions.push_back(particle_position)
 		polygon_vertex_indices.push_back(point_index)
+
 
 func apply_shape_deformation_from_curves() -> void:
 	if width_curve == null and height_curve == null:
@@ -335,11 +361,16 @@ func apply_shape_deformation_from_curves() -> void:
 
 		particle_positions[point_index] = center_point + relative_position
 
+
 func generate_stroke_points(polygon_vertices: PackedVector2Array) -> PackedVector2Array:
 	var stroke_points: PackedVector2Array = PackedVector2Array()
 
 	if enable_curved_corners:
-		stroke_points = generate_curved_stroke_points(polygon_vertices, corner_curve_length, stroke_offset)
+		stroke_points = generate_curved_stroke_points(
+			polygon_vertices,
+			corner_curve_length,
+			stroke_offset,
+		)
 	else:
 		if stroke_offset == 0.0:
 			stroke_points = polygon_vertices
@@ -363,6 +394,7 @@ func generate_stroke_points(polygon_vertices: PackedVector2Array) -> PackedVecto
 
 	return stroke_points
 
+
 func generate_circle_points(center_position: Vector2, radius: float) -> PackedVector2Array:
 	var circle_points: PackedVector2Array = PackedVector2Array()
 	var point_count: int = 120
@@ -375,7 +407,12 @@ func generate_circle_points(center_position: Vector2, radius: float) -> PackedVe
 	circle_points.push_back(circle_points[0])
 	return circle_points
 
-func generate_curved_stroke_points(polygon_vertices: PackedVector2Array, curve_amount: float, margin: float = 0.0) -> PackedVector2Array:
+
+func generate_curved_stroke_points(
+	polygon_vertices: PackedVector2Array,
+	curve_amount: float,
+	margin: float = 0.0,
+) -> PackedVector2Array:
 	var curved_points: PackedVector2Array = PackedVector2Array()
 	var vertex_count: int = polygon_vertices.size()
 
@@ -414,7 +451,13 @@ func generate_curved_stroke_points(polygon_vertices: PackedVector2Array, curve_a
 
 			var interpolated_outbound: Vector2 = current_point + outbound_vector * interpolation_factor
 			var interpolated_inbound: Vector2 = next_point + inbound_vector * (1.0 - interpolation_factor)
-			var curved_point: Vector2 = current_point.lerp(interpolated_outbound, interpolation_factor).lerp(interpolated_inbound.lerp(next_point, interpolation_factor), interpolation_factor)
+			var curved_point: Vector2 = current_point.lerp(
+				interpolated_outbound,
+				interpolation_factor,
+			).lerp(
+				interpolated_inbound.lerp(next_point, interpolation_factor),
+				interpolation_factor,
+			)
 
 			curved_points.push_back(curved_point)
 

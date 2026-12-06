@@ -1,6 +1,8 @@
 class_name Breaker
 extends Area2D
 
+signal request_used
+
 @export var size: Vector2i = Vector2i.ONE
 @export var anchor: Vector2i = Vector2i.ZERO
 @export var cooldown: float = 1
@@ -8,9 +10,10 @@ extends Area2D
 @export var can_use: bool = false
 @export var needs_approval: bool = true
 @export var effect_prefab: String = ""
+
 var _elapsed: float = 0
 var _tilemaps: Array[Terrain] = []
-signal request_used
+
 
 func _ready() -> void:
 	monitorable = true
@@ -19,6 +22,7 @@ func _ready() -> void:
 	collision_mask = 2
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+
 
 func _physics_process(delta: float) -> void:
 	_elapsed += delta
@@ -30,17 +34,21 @@ func _physics_process(delta: float) -> void:
 		else:
 			use()
 
+
 func _on_body_entered(body: Node2D) -> void:
 	if body is Terrain:
 		_tilemaps.push_back(body)
+
 
 func _on_body_exited(body: Node2D) -> void:
 	if body is Terrain and body in _tilemaps:
 		_tilemaps.erase(body)
 
+
 func use() -> void:
 	_elapsed = 0
 	_hit()
+
 
 func _hit() -> void:
 	for tilemap in _tilemaps:
@@ -53,6 +61,7 @@ func _hit() -> void:
 			G.spawn(effect_prefab, global_position, global_rotation)
 			Audio.sound.pickaxing.play()
 
+
 func get_local_grid(cell: Vector2i) -> Array[Vector2i]:
 	var cells: Array[Vector2i] = []
 	for x in range(size.x):
@@ -61,6 +70,7 @@ func get_local_grid(cell: Vector2i) -> Array[Vector2i]:
 			var rotated_relative: Vector2i = _rotate_vector2i(relative_cell, global_rotation)
 			cells.push_back(cell + rotated_relative)
 	return cells
+
 
 func _rotate_vector2i(v: Vector2i, angle: float) -> Vector2i:
 	var steps = int(round(angle / (PI / 2))) % 4
@@ -71,6 +81,7 @@ func _rotate_vector2i(v: Vector2i, angle: float) -> Vector2i:
 		2: return Vector2i(-v.x, -v.y)
 		3: return Vector2i(v.y, -v.x)
 	return v
+
 
 func toggle(toggle_on: bool = not can_use) -> void:
 	can_use = toggle_on

@@ -11,8 +11,10 @@ extends HBoxContainer
 @onready var title_label: Label = %Title
 @onready var value_label: Label = %Value
 
+
 func _ready() -> void:
 	_update()
+
 
 func _update() -> void:
 	icon_sprite.texture = icon

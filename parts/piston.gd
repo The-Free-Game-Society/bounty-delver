@@ -1,16 +1,22 @@
 extends Part
 
+const PUSH_DIST: int = 1
+
 @export var push_direction_local: Vector2i = Vector2i.DOWN
 @export var extendable: Sprite2D = null
-const PUSH_DIST: int = 1
+
 var _extended: bool = false
 var _pushed_parts: Array[Part] = []
+
+
 #var _extended_cells: Array[Vector2i] = []
+
 
 func _ready() -> void:
 	super()
 	being_built_changed.connect(_reset)
 	extendable.position.y = -20
+
 
 func _reset() -> void:
 	#if _extended:
@@ -27,6 +33,7 @@ func _reset() -> void:
 	#sprite2.hide()
 	extendable.position.y = -20
 
+
 func toggle(toggle_on: bool = not toggled) -> void:
 	super(toggle_on)
 	if toggle_on and not _extended:
@@ -34,8 +41,10 @@ func toggle(toggle_on: bool = not toggled) -> void:
 	elif not toggle_on and _extended:
 		_retract()
 
+
 func _get_world_push_dir() -> Vector2i:
 	return _rotate_vector2i(push_direction_local, target_rotation)
+
 
 func _extend() -> void:
 	if not _drain_fuel():
@@ -77,6 +86,7 @@ func _extend() -> void:
 	extendable.position.y = -20
 	Tweens.create_simple(extendable, "position:y", 20, 0.3, 2, 1)
 	grid.queue_redraw()
+
 
 func _retract() -> void:
 	var dir: Vector2i = _get_world_push_dir()

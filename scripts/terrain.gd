@@ -2,6 +2,7 @@ class_name Terrain
 extends TileMapLayer
 
 @onready var cracks_layer: TileMapLayer = $Cracks
+
 const CRACK_THRESHOLDS: Array[float] = [0.2, 0.4, 0.6, 0.8]
 const CRACKS: Dictionary[float, Vector2i] = {
 	0.8: Vector2i(0, 1),
@@ -16,6 +17,7 @@ const CRACKS: Dictionary[float, Vector2i] = {
 @export var chunk_width: int = 12
 @export var view_chunks: int = 1
 @export var wall_thickness: int = 1
+
 var _loaded_chunks: Dictionary[int, bool] = {}
 var _tile_w: int
 
@@ -74,9 +76,7 @@ const BLOCK_ATLAS: Dictionary[Block, Vector2i] = {
 
 	Block.MAGMA: Vector2i(3, 3),
 }
-
 const UNDESTRUCTIBLE: Vector2i = Vector2i(4, 3)
-
 const BLOCK_HEALTH: Dictionary[Block, float] = {
 	Block.SOIL: 25,
 	Block.SOIL2: 32,
@@ -105,6 +105,7 @@ const BLOCK_HEALTH: Dictionary[Block, float] = {
 }
 
 @onready var ore_layer: TileMapLayer = $Ores
+
 const ORE_ATLAS: Dictionary[StringName, Vector2i] = {
 	"coal": Vector2i(12, 0),
 	"iron": Vector2i(0, 0),
@@ -139,6 +140,7 @@ const ORE_HEALTH: Dictionary[StringName, float] = {
 }
 
 @export_category("Generation")
+
 const ZONE_ENDS: Dictionary[Block, int] = {
 	Block.SOIL: 5,
 	Block.SOIL2: 25,
@@ -163,11 +165,12 @@ const ZONE_ENDS: Dictionary[Block, int] = {
 	Block.DEEPSLATE6: 1300,
 	Block.DEEPSLATE7: 1400,
 }
+
 @export var blend_width: int = 37
 @export var _boundary_noise: FastNoiseLite = FastNoiseLite.new()
 @export var _scatter_noise: FastNoiseLite = FastNoiseLite.new()
-
 @export var _ore_noise: FastNoiseLite = FastNoiseLite.new()
+
 var _ore_noise_offsets: Dictionary[StringName, Vector2i] = {
 	"gold": Vector2i.ZERO,
 	"coal": Vector2i(0, 13),
@@ -184,6 +187,7 @@ var _ore_noise_offsets: Dictionary[StringName, Vector2i] = {
 	"amethyst": Vector2i(0, 156),
 	# "fossil": Vector2i(0, 169),
 }
+
 const ORE_DEPTH: Dictionary[StringName, Vector2i] = {
 	"coal": Vector2i(0, 900),
 	"zinc": Vector2i(10, 200),
@@ -205,7 +209,6 @@ const ORE_DEPTH: Dictionary[StringName, Vector2i] = {
 
 	# "fossil": Vector2i(100, 900),
 }
-
 const ORE_THRESHOLD: Dictionary[StringName, float] = {
 	"coal": 0.65,
 	"zinc": 0.68,
@@ -222,12 +225,10 @@ const ORE_THRESHOLD: Dictionary[StringName, float] = {
 	"uranium": 0.87,
 	# "fossil": 0.86,
 }
-
 const CHAR_TO_ATLAS: Dictionary[StringName, Vector2i] = {
 	"#": UNDESTRUCTIBLE,
 	".": Vector2i(-1, -1),
 }
-
 const SAFE_ROOM_GRID: Array[String] = [
 	"###########",
 	"#..........",
@@ -246,15 +247,15 @@ const SAFE_ROOM_GRID: Array[String] = [
 var _damaged_blocks: Dictionary[Vector2i, float] = {}
 # dictionaries, not arrays: these are membership sets, and "in" walks an array
 var _broken_blocks: Dictionary[Vector2i, bool] = {}
-
 var _damaged_ores: Dictionary[Vector2i, float] = {}
 var _broken_ores: Dictionary[Vector2i, bool] = {}
-
 var _structure_tiles: Dictionary[Vector2i, Vector2i] = {}
+
 
 func _ready() -> void:
 	G.terrain = self
 	_tile_w = tile_set.tile_size.x
+
 
 func _process(_delta: float) -> void:
 	var wanted: Dictionary[int, bool] = {}
@@ -272,6 +273,7 @@ func _process(_delta: float) -> void:
 	for col in wanted:
 		if not _loaded_chunks.has(col):
 			_load_chunk(col)
+
 
 func reset_world(new_start_x: float) -> void:
 	for col in _loaded_chunks.keys().duplicate():
@@ -295,6 +297,7 @@ func reset_world(new_start_x: float) -> void:
 	for col in range(view_chunks):
 		_load_chunk(col)
 
+
 func _pick_block(x: int, y: int) -> Block:
 	var depth: float = x + _boundary_noise.get_noise_2d(x, y) * blend_width * 0.5
 	var scatter: float = (_scatter_noise.get_noise_2d(x, y) + 1.0) * 0.5
@@ -308,6 +311,7 @@ func _pick_block(x: int, y: int) -> Block:
 			else:
 				return block + 1 as Block
 	return Block.MAGMA
+
 
 func _pick_ore(x: int, y: int) -> StringName:
 	for ore in ORE_DEPTH:
@@ -323,6 +327,7 @@ func _pick_ore(x: int, y: int) -> StringName:
 	@warning_ignore("int_as_enum_without_match", "int_as_enum_without_cast")
 	return ""
 
+
 func _stamp_structure(origin: Vector2i, grid: Array[String]) -> void:
 	for row_i in grid.size():
 		var row: String = grid[row_i]
@@ -332,6 +337,7 @@ func _stamp_structure(origin: Vector2i, grid: Array[String]) -> void:
 				continue
 			var pos: Vector2i = Vector2i(origin.x + col_i, origin.y + row_i)
 			_structure_tiles[pos] = CHAR_TO_ATLAS[ch]
+
 
 func _load_chunk(chunk_col: int) -> void:
 	var x0: int = chunk_col * chunk_width
@@ -370,6 +376,7 @@ func _load_chunk(chunk_col: int) -> void:
 										break
 	_loaded_chunks[chunk_col] = true
 
+
 func _unload_chunk(chunk_col: int) -> void:
 	var x0: int = chunk_col * chunk_width
 	var x1: int = x0 + chunk_width
@@ -388,7 +395,10 @@ func _unload_chunk(chunk_col: int) -> void:
 			_structure_tiles.erase(pos)
 	_loaded_chunks.erase(chunk_col)
 
+
 signal block_broken
+
+
 func hit(cell: Vector2i, damage: float) -> bool:
 	var ore_atlas: Vector2i = ore_layer.get_cell_atlas_coords(cell)
 	if not ore_atlas == Vector2i(-1, -1):
@@ -447,7 +457,10 @@ func hit(cell: Vector2i, damage: float) -> bool:
 		return true # damaged, just not cracked enough to change the tile
 	return false
 
+
 var _tile_textures: Dictionary[TileMapLayer, Dictionary] = {}
+
+
 func _get_tile_texture(layer: TileMapLayer, atlas_coords: Vector2i) -> AtlasTexture:
 	if layer not in _tile_textures:
 		_tile_textures[layer] = {}
@@ -462,17 +475,23 @@ func _get_tile_texture(layer: TileMapLayer, atlas_coords: Vector2i) -> AtlasText
 	cache[atlas_coords] = atlas_tex
 	return atlas_tex
 
+
 static func get_zone_length(block: Block) -> int:
 	var i: = int(block)
 	if i == 0:
 		return ZONE_ENDS[block]
 	return ZONE_ENDS[block] - ZONE_ENDS[i - 1]
 
+
 func world_to_tile(pos: Vector2) -> Vector2i:
 	return local_to_map(to_local(pos))
 
+
 signal ore_mined
+
 const PROP: PackedScene = preload("res://prefabs/light_03.tscn")
+
+
 func _spawn_ore_prop(cell: Vector2i, ore: StringName) -> void:
 	ore_mined.emit()
 	var prop: Prop = PROP.instantiate()

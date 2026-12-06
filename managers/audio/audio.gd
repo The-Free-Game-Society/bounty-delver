@@ -3,15 +3,18 @@ extends Node
 @export var music: Dictionary[StringName, Music] = {}
 @export var crossfade_duration: float = 1.5
 @export var sound: Dictionary[StringName, Sound] = {}
+
 var _current_player: AudioStreamPlayer = null
 var _fade_tween: Tween = null
 var _fading_player: AudioStreamPlayer = null
+
 
 func _ready() -> void:
 	for key in music:
 		var m: Music = music[key]
 		if m and not m.play_requested.is_connected(_on_music_play_requested):
 			m.play_requested.connect(_on_music_play_requested)
+
 
 # killing the tween drops its pending stop callback, leaving the old player audible at -80 db
 func _kill_fade() -> void:
@@ -20,6 +23,7 @@ func _kill_fade() -> void:
 	if _fading_player and _fading_player.playing:
 		_fading_player.stop()
 	_fading_player = null
+
 
 func stop_music(fade: bool = true) -> void:
 	if not _current_player or not _current_player.playing:
@@ -36,6 +40,7 @@ func stop_music(fade: bool = true) -> void:
 		_current_player.stop()
 
 	_current_player = null
+
 
 func _on_music_play_requested(new_player: AudioStreamPlayer, orig_db: float) -> void:
 	if new_player == _current_player and new_player.playing:

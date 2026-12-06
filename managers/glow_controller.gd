@@ -11,10 +11,12 @@ var _darken_factor: float = 1.0
 var _canvas_max_layer: int = 0
 var _base_brightness: float = 1.0
 
+
 func _ready() -> void:
 	get_tree().node_added.connect(_on_node_added)
 	get_tree().scene_changed.connect(_setup)
 	_setup.call_deferred()
+
 
 func _on_node_added(node: Node) -> void:
 	if node is WorldEnvironment:
@@ -35,6 +37,7 @@ func _on_node_added(node: Node) -> void:
 		ancestor = ancestor.get_parent()
 
 	_apply_item(node as CanvasItem, exempt, layer)
+
 
 func _setup() -> void:
 	var world_environments: Array[Node] = get_tree().root.find_children("*", "WorldEnvironment", true, false)
@@ -97,6 +100,7 @@ func _setup() -> void:
 
 	_apply_tree(get_tree().root, false, 0)
 
+
 func _apply_tree(node: Node, inherited_exempt: bool, inherited_layer: int) -> void:
 	var exempt: bool = inherited_exempt or node.is_in_group(GLOW_EXEMPT_GROUP)
 	var layer: int = inherited_layer
@@ -106,6 +110,7 @@ func _apply_tree(node: Node, inherited_exempt: bool, inherited_layer: int) -> vo
 		_apply_item(node as CanvasItem, exempt, layer)
 	for child in node.get_children(true):
 		_apply_tree(child, exempt, layer)
+
 
 func _apply_item(item: CanvasItem, exempt: bool, layer: int) -> void:
 	var original: Color

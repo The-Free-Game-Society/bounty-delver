@@ -5,7 +5,6 @@ extends CharacterBody2D
 @export var attractable: bool = true
 @export var pushable: bool = true
 @export var bouncy: bool = true
-
 @export_category("Common settings")
 @export var damping: float = 100
 @export var sprite: Sprite2D = null
@@ -13,6 +12,7 @@ extends CharacterBody2D
 @export var button: UIButton = null
 @export var visible_notifier: VisibleOnScreenNotifier2D = null
 @export var only_on_screen: bool = true
+
 var shape: RectangleShape2D = null
 var _velocity: Vector2 = Vector2.ZERO
 var base_velocity: Vector2 = Vector2.ZERO
@@ -20,20 +20,23 @@ var base_velocity: Vector2 = Vector2.ZERO
 @export_category("Pushable settings")
 @export var push_mass: float = 1
 @export var push_cap: float = 1000
-
 @export_category("Attractable settings")
 @export var id: StringName = ""
+
 @export var target: Node2D = null:
 	set(v):
 		if visible_notifier.screen_exited.is_connected(queue_free):
 			visible_notifier.screen_exited.disconnect(queue_free)
 		target = v
+
 @export var mouse: bool = true
 @export var randomize_velocity: bool = true
 @export var base_speed: float = 300.0
 @export var base_turn_speed: float = 3.0
 @export var pickup_distance: float = 11
+
 var _accumulated_error: float = 0.0
+
 
 func _ready() -> void:
 	if mouse:
@@ -50,6 +53,7 @@ func _ready() -> void:
 		_velocity = Vector2.RIGHT.rotated(randf_range(0, TAU)) * base_speed
 	if only_on_screen and visible_notifier:
 		visible_notifier.screen_exited.connect(queue_free)
+
 
 func _physics_process(delta: float) -> void:
 	if pushable:
@@ -103,9 +107,11 @@ func _physics_process(delta: float) -> void:
 	velocity = _velocity + base_velocity
 	move_and_slide()
 
+
 func make_ghost() -> void:
 	collision_layer = 0
 	collision_mask = 0
+
 
 func apply_push(pusher_velocity: Vector2, collision_normal: Vector2) -> void:
 	if pusher_velocity.length() == 0:
@@ -117,7 +123,10 @@ func apply_push(pusher_velocity: Vector2, collision_normal: Vector2) -> void:
 	var impulse: Vector2 = push_dir * push_strength / push_mass
 	_velocity = (_velocity + impulse).limit_length(push_cap)
 
+
 var repel_timer: float = 0
+
+
 func target_mouse() -> void:
 	target = G.mouse
 	button.hide()
@@ -125,6 +134,7 @@ func target_mouse() -> void:
 	var away: Vector2 = (global_position - target.global_position).normalized()
 	apply_push(away * 5000, -away)
 	repel_timer = 0.1
+
 
 func picked_up(i) -> void:
 	G.add_resource(i)

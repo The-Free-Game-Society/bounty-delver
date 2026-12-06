@@ -2,6 +2,7 @@ extends CollisionShape2D
 
 @export var color: Color = Color.SLATE_GRAY
 
+
 func _draw() -> void:
 	if shape:
 		if shape is CapsuleShape2D:

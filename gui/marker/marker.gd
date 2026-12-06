@@ -19,6 +19,7 @@ extends Control
 @export var marker: Control = null
 @export var parent_container: Control = null
 
+
 func _ready() -> void:
 	_update_marker()
 	if not Engine.is_editor_hint():
@@ -28,16 +29,20 @@ func _ready() -> void:
 		G.terrain.block_broken.connect(_update_value)
 		Editor.entered.connect(_on_mode_entered)
 
-func _on_mode_entered(mode: Editor.Mode) -> void:
-	if mode == Editor.Mode.RUNNING:
-		_update_value()
-
-func _update_value() -> void:
-	value = G.terrain.world_to_tile(Editor.current_grid.global_position + Vector2(250, 0)).x
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_RESIZED:
 		_update_marker()
+
+
+func _on_mode_entered(mode: Editor.Mode) -> void:
+	if mode == Editor.Mode.RUNNING:
+		_update_value()
+
+
+func _update_value() -> void:
+	value = G.terrain.world_to_tile(Editor.current_grid.global_position + Vector2(250, 0)).x
+
 
 func _update_marker() -> void:
 	if not is_instance_valid(marker):

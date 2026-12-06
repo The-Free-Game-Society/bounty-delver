@@ -3,29 +3,25 @@ extends Area2D
 
 @export var bullet_prefab: String = ""
 @export var effect_prefab: String = ""
-@onready var _parent: Node2D = get_parent()
-
 @export var max_uses: int = 0
-var _uses: int = 0
 @export var cooldown: float = 1
-var _elapsed: float = 0
-
 @export var amount: int = 1
 @export var spread: float = 0
-
 @export var check_for_groups: bool = true
 @export var target_groups: Array[StringName]
-
 @export var can_use: bool = false
-var new_rotation: float
-
 @export var auto_aim: bool = false
 @export var melee: bool = false
 @export var damage: float = 0
-
 @export var dir_based: StringName = ""
 
+var _uses: int = 0
+var _elapsed: float = 0
+var new_rotation: float
 var suitable_hitboxes: Array[Hitbox] = []
+
+@onready var _parent: Node2D = get_parent()
+
 
 func _ready() -> void:
 	monitorable = false
@@ -35,6 +31,7 @@ func _ready() -> void:
 	if check_for_groups:
 		area_entered.connect(_on_area_entered)
 		area_exited.connect(_on_area_exited)
+
 
 func _physics_process(delta: float) -> void:
 	_elapsed += delta
@@ -51,13 +48,18 @@ func _physics_process(delta: float) -> void:
 	else:
 		new_rotation = global_rotation
 
+
 func _on_area_entered(area: Area2D) -> void:
-	if area is Hitbox and not _parent.is_ancestor_of(area) and G.is_in_any_group(area, target_groups):
+	if (area is Hitbox
+			and not _parent.is_ancestor_of(area)
+			and G.is_in_any_group(area, target_groups)):
 		suitable_hitboxes.push_back(area as Hitbox)
+
 
 func _on_area_exited(area: Area2D) -> void:
 	if area is Hitbox and area in suitable_hitboxes:
 		suitable_hitboxes.erase(area)
+
 
 func _use():
 	if check_for_groups and suitable_hitboxes.is_empty():
@@ -86,6 +88,7 @@ func _use():
 		_uses += 1
 		if _uses >= max_uses:
 			_parent.queue_free()
+
 
 func toggle(toggle_on: bool = not can_use) -> void:
 	can_use = toggle_on

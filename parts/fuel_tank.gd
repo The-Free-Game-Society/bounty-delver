@@ -2,9 +2,11 @@ extends Part
 
 @export var fuel: float = 500
 
+
 func _setup() -> void:
 	super()
 	grid.max_fuel += fuel
+
 
 func remove() -> bool:
 	if not super():

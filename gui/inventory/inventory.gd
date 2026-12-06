@@ -1,8 +1,6 @@
 class_name Inventory
 extends Control
 
-@export var grid_container: GridContainer = null
-
 const ITEM_SCENE: PackedScene = preload("res://gui/inventory/inventory_item.tscn")
 const ITEMS_TEXTURES: Dictionary[StringName, Texture2D] = {
 	"part": preload("res://art/zombie.png"),
@@ -67,8 +65,28 @@ const PARTS: Dictionary[StringName, PackedScene] = {
 	"inverter": preload("res://parts/inverter.tscn"),
 	"latch": preload("res://parts/latch.tscn"),
 }
+
+@export var grid_container: GridContainer = null
+@export var rows: int = 2
+@export var do_wrap: bool = false
+@export var button_left: UIButton = null
+@export var button_right: UIButton = null
+
 var items_amounts: Dictionary[StringName, int] = {}
+
+var page: int = 0:
+	set(v):
+		v = _wrap_or_clamp(v, _max_page())
+		if v != page:
+			page = v
+			_apply_page()
+
+var last_part_rotation: float = 0
+var last_selected_item: InventoryItem = null
+
+
 #var max_items_amounts: Dictionary[StringName, int] = {}
+
 
 func _ready() -> void:
 	G.inventory = self
@@ -81,56 +99,6 @@ func _ready() -> void:
 	button_right.pressed.connect(scroll_page.bind(1))
 	_setup.call_deferred()
 
-func _setup() -> void:
-	_apply_page()
-
-@export var rows: int = 2
-@export var do_wrap: bool = false
-
-@export var button_left: UIButton = null
-@export var button_right: UIButton = null
-
-var page: int = 0:
-	set(v):
-		v = _wrap_or_clamp(v, _max_page())
-		if v != page:
-			page = v
-			_apply_page()
-
-func scroll_page(amount: int) -> void:
-	page += amount
-
-func _wrap_or_clamp(v: int, max_v: int) -> int:
-	max_v = maxi(max_v, 0)
-	if do_wrap:
-		return wrapi(v, 0, max_v + 1)
-	return clampi(v, 0, max_v)
-
-func _page_size() -> int:
-	return grid_container.columns * rows
-
-func _max_page() -> int:
-	return maxi(ceili(float(grid_container.get_child_count()) / _page_size()) - 1, 0)
-
-func can_page_left() -> bool:
-	return page > 0 or (do_wrap and _max_page() > 0)
-
-func can_page_right() -> bool:
-	return page < _max_page() or (do_wrap and _max_page() > 0)
-
-func _apply_page() -> void:
-	var start: int = page * _page_size()
-	var end: int = start + _page_size()
-	for i in grid_container.get_child_count():
-		grid_container.get_child(i).visible = i >= start and i < end
-	if button_left:
-		button_left.do_disable = not can_page_left()
-	if button_right:
-		button_right.do_disable = not can_page_right()
-
-var last_part_rotation: float = 0
-func _on_part_placed(part_rotation: float) -> void:
-	last_part_rotation = part_rotation
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_released("select"):
@@ -151,6 +119,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		new_part.global_rotation = new_part.target_rotation
 	_update_item(last_selected_item)
 
+
 func _input(event: InputEvent) -> void:
 	if not get_rect().has_point(get_global_mouse_position()):
 		return
@@ -162,11 +131,59 @@ func _input(event: InputEvent) -> void:
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			scroll_page(-1)
 
+
+func _setup() -> void:
+	_apply_page()
+
+
+func scroll_page(amount: int) -> void:
+	page += amount
+
+
+func _wrap_or_clamp(v: int, max_v: int) -> int:
+	max_v = maxi(max_v, 0)
+	if do_wrap:
+		return wrapi(v, 0, max_v + 1)
+	return clampi(v, 0, max_v)
+
+
+func _page_size() -> int:
+	return grid_container.columns * rows
+
+
+func _max_page() -> int:
+	return maxi(ceili(float(grid_container.get_child_count()) / _page_size()) - 1, 0)
+
+
+func can_page_left() -> bool:
+	return page > 0 or (do_wrap and _max_page() > 0)
+
+
+func can_page_right() -> bool:
+	return page < _max_page() or (do_wrap and _max_page() > 0)
+
+
+func _apply_page() -> void:
+	var start: int = page * _page_size()
+	var end: int = start + _page_size()
+	for i in grid_container.get_child_count():
+		grid_container.get_child(i).visible = i >= start and i < end
+	if button_left:
+		button_left.do_disable = not can_page_left()
+	if button_right:
+		button_right.do_disable = not can_page_right()
+
+
+func _on_part_placed(part_rotation: float) -> void:
+	last_part_rotation = part_rotation
+
+
 func _remove() -> void:
 	if Editor.current_grid:
 		var temp: Part = Editor.current_grid.currently_grabbed
 		if temp:
 			temp.remove()
+
 
 func set_item(id: StringName, amount: int = 0) -> void:
 	if id in items_amounts:
@@ -182,6 +199,7 @@ func set_item(id: StringName, amount: int = 0) -> void:
 		grid_container.add_child(new_item)
 		_set_up_item(new_item, id, amount)
 
+
 func add_item(id: StringName, amount: int = 1) -> void:
 	if id in items_amounts:
 		var old_item: InventoryItem = grid_container.get_node_or_null(NodePath(id))
@@ -196,6 +214,7 @@ func add_item(id: StringName, amount: int = 1) -> void:
 		grid_container.add_child(new_item)
 		_set_up_item(new_item, id, amount)
 
+
 func _set_up_item(item: InventoryItem, id: StringName, amount: int = 1) -> void:
 	item.id = id
 	item.set_icon(ITEMS_TEXTURES[id])
@@ -206,6 +225,7 @@ func _set_up_item(item: InventoryItem, id: StringName, amount: int = 1) -> void:
 	item.set_amount(amount)
 	item.tooltip_text = ITEMS_TOOLTIPS[id]
 	_apply_page()
+
 
 func _update_item(i: InventoryItem) -> void:
 	items_amounts[i.id] -= 1
@@ -219,7 +239,7 @@ func _update_item(i: InventoryItem) -> void:
 	else:
 		i.set_amount(items_amounts[i.id])
 
-var last_selected_item: InventoryItem = null
+
 func _on_item_selected(item: InventoryItem) -> void:
 	if Editor.current_mode != Editor.Mode.PLACING_PARTS:
 		return
