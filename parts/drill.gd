@@ -15,7 +15,7 @@ func _ready() -> void:
 	_orig_damage = breaker.damage
 	_orig_cd = breaker.cooldown
 	_orig_fuel = fuel_coeff
-	breaker.request_use.connect(_try_use_breaker)
+	breaker.request_used.connect(_try_use_breaker)
 	drilling_bit.material = drilling_bit.material.duplicate()
 	drilling_bit.material.set_shader_parameter("scroll_speed", 0)
 

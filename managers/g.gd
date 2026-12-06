@@ -99,14 +99,14 @@ func add_resource(id: StringName) -> void:
 	round_sell_values[id] = roundi(round_resources[id] * BASE_PRICE[id])
 
 signal buy_success
-signal buy_fail
+signal buy_failed
 func try_spend_money(amount: int = 0) -> bool:
 	if money >= amount:
 		money -= amount
 		buy_success.emit()
 		return true
 	else:
-		buy_fail.emit()
+		buy_failed.emit()
 		return false
 
 func _ready() -> void:

@@ -7,7 +7,7 @@ func _ready() -> void:
 	Editor.show_in(parent_container, [Editor.Mode.PLACING_PARTS, Editor.Mode.CONNECTING_GROUPS, Editor.Mode.UPGRADING])
 	Editor.exited.connect(_on_mode_exited)
 	G.buy_success.connect(_update_success)
-	G.buy_fail.connect(_update_fail)
+	G.buy_failed.connect(_update_fail)
 	_update_success()
 
 func _on_mode_exited(mode: Editor.Mode) -> void:

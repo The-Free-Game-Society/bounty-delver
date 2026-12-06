@@ -10,7 +10,7 @@ extends Area2D
 @export var effect_prefab: String = ""
 var _elapsed: float = 0
 var _tilemaps: Array[Terrain] = []
-signal request_use
+signal request_used
 
 func _ready() -> void:
 	monitorable = true
@@ -26,7 +26,7 @@ func _physics_process(delta: float) -> void:
 		_elapsed = cooldown
 	if can_use and _elapsed >= cooldown and not _tilemaps.is_empty():
 		if needs_approval:
-			request_use.emit()
+			request_used.emit()
 		else:
 			use()
 

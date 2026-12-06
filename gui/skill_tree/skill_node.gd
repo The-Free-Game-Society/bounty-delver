@@ -14,10 +14,10 @@ const MAXED: Texture2D = preload("res://gui/skill_tree/maxed_node.png")
 var level: int = 0
 @export var max_level: int = 1
 enum UpgradeType {
-	Number,
-	Percentage,
+	NUMBER,
+	PERCENTAGE,
 }
-@export var upgrade_type: UpgradeType = UpgradeType.Number
+@export var upgrade_type: UpgradeType = UpgradeType.NUMBER
 @export var upgrade_variable: String = ""
 @export var rate: int = 0
 
@@ -117,7 +117,7 @@ func format_upgrade_value(value: int, plus: bool = false) -> String:
 	if plus and value > 0:
 		s = "+" + s
 	match upgrade_type:
-		UpgradeType.Percentage:
+		UpgradeType.PERCENTAGE:
 			return "[color=" + "5ab552" + "]" + s + "%" + "[/color]"
 		_:
 			return "[color=" + "5ab552" + "]" + s + "[/color]"

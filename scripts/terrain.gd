@@ -1,7 +1,7 @@
 class_name Terrain
 extends TileMapLayer
 
-@onready var cracks_layer: TileMapLayer = $cracks
+@onready var cracks_layer: TileMapLayer = $Cracks
 const CRACK_THRESHOLDS: Array[float] = [0.2, 0.4, 0.6, 0.8]
 const CRACKS: Dictionary[float, Vector2i] = {
 	0.8: Vector2i(0, 1),
@@ -104,7 +104,7 @@ const BLOCK_HEALTH: Dictionary[Block, float] = {
 	Block.MAGMA: 9999,
 }
 
-@onready var ore_layer: TileMapLayer = $ores
+@onready var ore_layer: TileMapLayer = $Ores
 const ORE_ATLAS: Dictionary[StringName, Vector2i] = {
 	"coal": Vector2i(12, 0),
 	"iron": Vector2i(0, 0),
@@ -163,7 +163,7 @@ const ZONE_ENDS: Dictionary[Block, int] = {
 	Block.DEEPSLATE6: 1300,
 	Block.DEEPSLATE7: 1400,
 }
-@export var BLEND_WIDTH: int = 37
+@export var blend_width: int = 37
 @export var _boundary_noise: FastNoiseLite = FastNoiseLite.new()
 @export var _scatter_noise: FastNoiseLite = FastNoiseLite.new()
 
@@ -296,14 +296,14 @@ func reset_world(new_start_x: float) -> void:
 		_load_chunk(col)
 
 func _pick_block(x: int, y: int) -> Block:
-	var depth: float = x + _boundary_noise.get_noise_2d(x, y) * BLEND_WIDTH * 0.5
+	var depth: float = x + _boundary_noise.get_noise_2d(x, y) * blend_width * 0.5
 	var scatter: float = (_scatter_noise.get_noise_2d(x, y) + 1.0) * 0.5
 	for block in ZONE_ENDS:
 		var zone_end: int = ZONE_ENDS[block] + safe_spot.end.x
 		if depth < zone_end:
 			return block
-		elif depth < zone_end + BLEND_WIDTH:
-			if scatter < lerpf(0.9, 0.1, (depth - zone_end) / BLEND_WIDTH):
+		elif depth < zone_end + blend_width:
+			if scatter < lerpf(0.9, 0.1, (depth - zone_end) / blend_width):
 				return block
 			else:
 				return block + 1 as Block
