@@ -431,11 +431,11 @@ _scatter_noise = SubResource("FastNoiseLite_a6jrf")
 _ore_noise = SubResource("FastNoiseLite_seu75")
 metadata/_edit_lock_ = true
 
-[node name="ores" type="TileMapLayer" parent="level/Terrain" unique_id=175021744]
+[node name="Ores" type="TileMapLayer" parent="level/Terrain" unique_id=175021744]
 tile_set = SubResource("TileSet_1u8w0")
 metadata/_edit_lock_ = true
 
-[node name="cracks" type="TileMapLayer" parent="level/Terrain" unique_id=343228515]
+[node name="Cracks" type="TileMapLayer" parent="level/Terrain" unique_id=343228515]
 tile_set = SubResource("TileSet_getpj")
 metadata/_edit_lock_ = true
 
