@@ -4,3 +4,4 @@
 
 [node name="GameData" type="Node" unique_id=1328664768]
 script = ExtResource("1_35o14")
+_ore_data_directory = "res://data/ores"

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Ore" load_steps=3 format=3]
+
+[ext_resource type="Script" uid="uid://olwbyw83hf8h" path="res://terrain/ore.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://art/zinc.png" id="2_texture"]
+
+[resource]
+script = ExtResource("1_script")
+name = "zinc"
+health = 25
+base_price = 40
+noise_offset = Vector2i(0, 91)
+threshold = 0.68
+depth = Vector2i(10, 200)
+atlas_coords = Vector2i(0, 6)
+resource_texture = ExtResource("2_texture")
+metadata/_custom_type_script = "uid://olwbyw83hf8h"
