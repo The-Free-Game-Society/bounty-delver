@@ -20,4 +20,4 @@ func _update_success() -> void:
 	text = G.compact(temp)
 
 func _update_fail() -> void:
-	Tweens.create_backing(self, "text", G.text_shake, 0, 0, 1,1, 0.35)
+	Tweens.create_backing(self, "text", G.text_shake, 0, 0, 1, 1, 0.35)

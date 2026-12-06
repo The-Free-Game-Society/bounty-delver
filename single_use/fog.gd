@@ -4,7 +4,7 @@ extends Node2D
 @onready var outside: Polygon2D = $Polygon2D
 @export var lerp_coeff: float = 5
 func _process(delta: float) -> void:
-	global_position.x = lerp(global_position.x, Editor.current_grid.global_position.x, lerp_coeff*delta)
+	global_position.x = lerp(global_position.x, Editor.current_grid.global_position.x, lerp_coeff * delta)
 
 func _ready() -> void:
 	inside.global_position = Vector2(-25, 0)

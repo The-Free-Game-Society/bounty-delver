@@ -17,5 +17,5 @@ func _physics_process(_delta: float) -> void:
 	var val: float = target.get(current_value_var)
 	max_value = max_val
 	value = val
-	label.text = G.compact(int(val))+"/"+G.compact(int(max_val))
+	label.text = G.compact(int(val)) + "/" + G.compact(int(max_val))
 	parent_container.tooltip_text = label.text

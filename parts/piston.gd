@@ -50,11 +50,11 @@ func _extend() -> void:
 			var occupant: Part = grid.placed_parts.get(dest)
 			if occupant and not parts_to_push.has(occupant):
 				return
-	
+
 	for part in parts_to_push:
 		for cell in part.occupied_cells:
 			grid.placed_parts.erase(cell)
-	
+
 	for part in parts_to_push:
 		var new_cells: Array[Vector2i] = []
 		for cell in part.occupied_cells:
@@ -81,18 +81,18 @@ func _extend() -> void:
 func _retract() -> void:
 	var dir: Vector2i = _get_world_push_dir()
 	var retract_dir: Vector2i = -dir
-	
+
 	for part in _pushed_parts:
 		for cell in part.occupied_cells:
 			var dest: Vector2i = cell + retract_dir * PUSH_DIST
 			var occupant: Part = grid.placed_parts.get(dest)
 			if occupant and not _pushed_parts.has(occupant):
 				return
-	
+
 	for part in _pushed_parts:
 		for cell in part.occupied_cells:
 			grid.placed_parts.erase(cell)
-	
+
 	for part in _pushed_parts:
 		var new_cells: Array[Vector2i] = []
 		for cell in part.occupied_cells:
@@ -102,7 +102,7 @@ func _retract() -> void:
 		part.occupied_cells = new_cells
 		#part.target_position += Vector2(retract_dir) * grid.block_size * push_distance
 		part.global_position += Vector2(retract_dir) * grid.block_size * PUSH_DIST
-	
+
 	#for cell in _extended_cells:
 		#grid.placed_parts.erase(cell)
 	#_extended_cells.clear()

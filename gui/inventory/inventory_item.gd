@@ -12,7 +12,7 @@ func _ready() -> void:
 	super()
 	pressed.connect(_on_selected)
 
-func _on_selected() -> void: 
+func _on_selected() -> void:
 	selected.emit(self)
 
 func set_icon(new_icon: Texture2D) -> void:

@@ -62,7 +62,7 @@ func _on_area_exited(area: Area2D) -> void:
 func _use():
 	if check_for_groups and suitable_hitboxes.is_empty():
 		return
-	
+
 	if auto_aim and not suitable_hitboxes.is_empty():
 		var min_dist: float = INF
 		var min_hitbox: Hitbox = null
@@ -71,7 +71,7 @@ func _use():
 			if dist < min_dist:
 				min_dist = dist
 				min_hitbox = i
-				new_rotation = (i.global_position-global_position).angle()
+				new_rotation = (i.global_position - global_position).angle()
 		if melee and min_hitbox:
 			min_hitbox.hit(damage)
 	if effect_prefab:
@@ -79,7 +79,7 @@ func _use():
 	if bullet_prefab:
 		for i in range(amount):
 			var new_bullet: Bullet = G.spawn(bullet_prefab, global_position, new_rotation)
-			new_bullet.velocity *= Vector2.RIGHT.rotated(new_rotation+randf_range(-spread/2, spread/2))
+			new_bullet.velocity *= Vector2.RIGHT.rotated(new_rotation + randf_range(-spread / 2, spread / 2))
 			new_bullet.target_groups = target_groups
 			new_bullet.source = _parent
 	if max_uses:
@@ -87,5 +87,5 @@ func _use():
 		if _uses >= max_uses:
 			_parent.queue_free()
 
-func toggle(toggle_on: bool = !can_use) -> void:
+func toggle(toggle_on: bool = not can_use) -> void:
 	can_use = toggle_on

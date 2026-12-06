@@ -9,7 +9,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 func create_simple(node: Node, property: StringName, final_val: Variant, duration: float, trans: int = 10, easing: int = 1, delay: float = 0) -> Tween:
-	if not node:# or not node.get(property):
+	if not node: # or not node.get(property):
 		return
 	if node in _active_nodes:
 		var old_tween: Tween = _active_nodes[node]
@@ -32,7 +32,7 @@ func create_simple(node: Node, property: StringName, final_val: Variant, duratio
 	return new_tween
 
 func create_backing(node: Node, property: StringName, final_val: Variant, duration1: float, duration2: float, trans: int = 10, easing: int = 1, del: float = 0) -> Tween:
-	if not node:# or not node.get(property):
+	if not node: # or not node.get(property):
 		return
 	if node in _active_nodes:
 		var old_tween: Tween = _active_nodes[node]

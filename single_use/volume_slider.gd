@@ -13,7 +13,7 @@ func _on_value_changed(new_value: float) -> void:
 	set_bus_volume(new_value)
 
 func set_bus_volume(linear_value: float) -> void:
-	AudioServer.set_bus_volume_db(_bus_idx, linear_to_db(linear_value/100))
+	AudioServer.set_bus_volume_db(_bus_idx, linear_to_db(linear_value / 100))
 	AudioServer.set_bus_mute(_bus_idx, linear_value == 0.0)
 
 func _on_mouse_entered() -> void:

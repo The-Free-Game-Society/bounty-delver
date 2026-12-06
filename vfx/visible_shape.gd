@@ -9,7 +9,7 @@ func _draw() -> void:
 		elif shape is CircleShape2D:
 			draw_circle(position, shape.radius, color, true, -1, true)
 		elif shape is RectangleShape2D:
-			draw_rect(Rect2(-shape.size/2, shape.size), color, true, -1, true)
+			draw_rect(Rect2(-shape.size / 2, shape.size), color, true, -1, true)
 		elif shape is ConvexPolygonShape2D:
 			draw_colored_polygon(shape.points, color)
 		elif shape is ConcavePolygonShape2D:

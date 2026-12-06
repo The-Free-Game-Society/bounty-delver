@@ -29,7 +29,7 @@ func _try_use_breaker() -> void:
 	if _drain_fuel():
 		breaker.use()
 
-func toggle(toggle_on: bool = !toggled) -> void:
+func toggle(toggle_on: bool = not toggled) -> void:
 	super(toggle_on)
 	if toggle_on:
 		_set_scroll_speed(2 + 2 * (1 - (cooldown_percentage / 100.0)))

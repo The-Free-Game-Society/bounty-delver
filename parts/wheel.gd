@@ -35,7 +35,7 @@ var _spin_dir: int = 1
 var touching_map: bool = false
 var is_spinning: bool = false:
 	set(v):
-		if v!=is_spinning:
+		if v != is_spinning:
 			if v:
 				if _drain_fuel(true, get_physics_process_delta_time()):
 					_apply_drive()

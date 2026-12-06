@@ -46,7 +46,7 @@ func _enter_mode(was_editing: bool) -> void:
 		if editor_mode.is_editing:
 			current_grid.parts_updated.connect(update_gui)
 			current_grid.toggle_parts(true)
-			G.terrain.reset_world(current_grid.global_position.x-25)
+			G.terrain.reset_world(current_grid.global_position.x - 25)
 			started_building.emit()
 		else:
 			current_grid.parts_updated.disconnect(update_gui)
@@ -154,9 +154,9 @@ func set_current_grid(g: Grid) -> void:
 
 func update() -> void:
 	if current_grid and cells_hint:
-		cells_hint.scale = current_grid.block_size_v/CELL_TEXTURE_SIZE
-		cells_hint.global_position = current_grid.global_position+(current_grid.block_size_v*Vector2(current_grid.rect.size)/2+current_grid.block_size_v*Vector2(current_grid.rect.position)-current_grid.block_size_v/2)
-		cells_hint.region_rect = Rect2(Vector2.ZERO, current_grid.block_size_v*Vector2(current_grid.rect.size)*(CELL_TEXTURE_SIZE/current_grid.block_size))
+		cells_hint.scale = current_grid.block_size_v / CELL_TEXTURE_SIZE
+		cells_hint.global_position = current_grid.global_position + (current_grid.block_size_v * Vector2(current_grid.rect.size) / 2 + current_grid.block_size_v * Vector2(current_grid.rect.position) - current_grid.block_size_v / 2)
+		cells_hint.region_rect = Rect2(Vector2.ZERO, current_grid.block_size_v * Vector2(current_grid.rect.size) * (CELL_TEXTURE_SIZE / current_grid.block_size))
 
 var _gui_modes: Dictionary[CanvasItem, Array] = {}
 var _gui_conditions: Dictionary[CanvasItem, Callable] = {}

@@ -24,27 +24,27 @@ enum Block {
 	SOIL,
 	SOIL2,
 	SOIL3,
-	
+
 	CLAY,
 	CLAY2,
-	
+
 	STONE,
 	STONE2,
 	STONE3,
 	STONE4,
-	
+
 	DEEPROCK,
 	DEEPROCK2,
-	
+
 	DEEPSLATE,
 	DEEPSLATE2,
 	DEEPSLATE3,
 	DEEPSLATE4,
-	
+
 	DEEPSLATE5,
 	DEEPSLATE6,
 	DEEPSLATE7,
-	
+
 	MAGMA,
 }
 
@@ -52,18 +52,18 @@ const BLOCK_ATLAS: Dictionary[Block, Vector2i] = {
 	Block.SOIL: Vector2i(0, 0),
 	Block.SOIL2: Vector2i(1, 0),
 	Block.SOIL3: Vector2i(2, 0),
-	
+
 	Block.CLAY: Vector2i(3, 0),
 	Block.CLAY2: Vector2i(4, 0),
-	
+
 	Block.STONE: Vector2i(0, 1),
 	Block.STONE2: Vector2i(1, 1),
 	Block.STONE3: Vector2i(2, 1),
 	Block.STONE4: Vector2i(3, 1),
-	
+
 	Block.DEEPROCK: Vector2i(4, 1),
 	Block.DEEPROCK2: Vector2i(0, 2),
-	
+
 	Block.DEEPSLATE: Vector2i(1, 2),
 	Block.DEEPSLATE2: Vector2i(2, 2),
 	Block.DEEPSLATE3: Vector2i(3, 2),
@@ -71,28 +71,28 @@ const BLOCK_ATLAS: Dictionary[Block, Vector2i] = {
 	Block.DEEPSLATE5: Vector2i(0, 3),
 	Block.DEEPSLATE6: Vector2i(1, 3),
 	Block.DEEPSLATE7: Vector2i(2, 3),
-	
+
 	Block.MAGMA: Vector2i(3, 3),
 }
 
-const UNDESTRUCTIBLE: Vector2i = Vector2i(4,3)
+const UNDESTRUCTIBLE: Vector2i = Vector2i(4, 3)
 
 const BLOCK_HEALTH: Dictionary[Block, float] = {
 	Block.SOIL: 25,
 	Block.SOIL2: 32,
 	Block.SOIL3: 40,
-	
+
 	Block.CLAY: 50,
 	Block.CLAY2: 65,
-	
+
 	Block.STONE: 85,
 	Block.STONE2: 105,
 	Block.STONE3: 125,
 	Block.STONE4: 150,
-	
+
 	Block.DEEPROCK: 170,
 	Block.DEEPROCK2: 200,
-	
+
 	Block.DEEPSLATE: 240,
 	Block.DEEPSLATE2: 275,
 	Block.DEEPSLATE3: 310,
@@ -100,7 +100,7 @@ const BLOCK_HEALTH: Dictionary[Block, float] = {
 	Block.DEEPSLATE5: 395,
 	Block.DEEPSLATE6: 445,
 	Block.DEEPSLATE7: 500,
-	
+
 	Block.MAGMA: 9999,
 }
 
@@ -119,7 +119,7 @@ const ORE_ATLAS: Dictionary[StringName, Vector2i] = {
 	"sapphire": Vector2i(0, 9),
 	"ruby": Vector2i(0, 10),
 	"amethyst": Vector2i(0, 11),
-	#"fossil": Vector2i(0, 12)
+	# "fossil": Vector2i(0, 12)
 }
 const ORE_HEALTH: Dictionary[StringName, float] = {
 	"coal": 20,
@@ -135,7 +135,7 @@ const ORE_HEALTH: Dictionary[StringName, float] = {
 	"sapphire": 85,
 	"emerald": 130,
 	"ruby": 120,
-	#"fossil": 90,
+	# "fossil": 90,
 }
 
 @export_category("Generation")
@@ -143,18 +143,18 @@ const ZONE_ENDS: Dictionary[Block, int] = {
 	Block.SOIL: 5,
 	Block.SOIL2: 25,
 	Block.SOIL3: 50,
-	
+
 	Block.CLAY: 100,
 	Block.CLAY2: 160,
-	
+
 	Block.STONE: 250,
 	Block.STONE2: 340,
 	Block.STONE3: 450,
 	Block.STONE4: 530,
-	
+
 	Block.DEEPROCK: 600,
 	Block.DEEPROCK2: 700,
-	
+
 	Block.DEEPSLATE: 800,
 	Block.DEEPSLATE2: 900,
 	Block.DEEPSLATE3: 1000,
@@ -182,28 +182,28 @@ var _ore_noise_offsets: Dictionary[StringName, Vector2i] = {
 	"sapphire": Vector2i(0, 130),
 	"ruby": Vector2i(0, 143),
 	"amethyst": Vector2i(0, 156),
-	#"fossil": Vector2i(0, 169),
+	# "fossil": Vector2i(0, 169),
 }
 const ORE_DEPTH: Dictionary[StringName, Vector2i] = {
 	"coal": Vector2i(0, 900),
 	"zinc": Vector2i(10, 200),
 	"copper": Vector2i(20, 280),
-	
+
 	"iron": Vector2i(180, 500),
 	"silver": Vector2i(250, 550),
-	
+
 	"sapphire": Vector2i(320, 650),
 	"amethyst": Vector2i(350, 700),
 	"gold": Vector2i(400, 750),
-	
+
 	"platinum": Vector2i(600, 900),
 	"ruby": Vector2i(650, 950),
-	
+
 	"titanium": Vector2i(750, 1400),
 	"emerald": Vector2i(850, 1400),
 	"uranium": Vector2i(1000, 1400),
-	
-	#"fossil": Vector2i(100, 900),
+
+	# "fossil": Vector2i(100, 900),
 }
 
 const ORE_THRESHOLD: Dictionary[StringName, float] = {
@@ -220,12 +220,12 @@ const ORE_THRESHOLD: Dictionary[StringName, float] = {
 	"ruby": 0.83,
 	"emerald": 0.84,
 	"uranium": 0.87,
-	#"fossil": 0.86,
+	# "fossil": 0.86,
 }
 
 const CHAR_TO_ATLAS: Dictionary[StringName, Vector2i] = {
-	'#': UNDESTRUCTIBLE,
-	'.': Vector2i(-1, -1),
+	"#": UNDESTRUCTIBLE,
+	".": Vector2i(-1, -1),
 }
 
 const SAFE_ROOM_GRID: Array[String] = [
@@ -265,7 +265,7 @@ func _process(_delta: float) -> void:
 		for col in range(center - view_chunks, center + view_chunks + 1):
 			if col >= 0:
 				wanted[col] = true
-	
+
 	for col in _loaded_chunks.keys():
 		if not wanted.has(col):
 			_unload_chunk(col)
@@ -276,22 +276,22 @@ func _process(_delta: float) -> void:
 func reset_world(new_start_x: float) -> void:
 	for col in _loaded_chunks.keys().duplicate():
 		_unload_chunk(col)
-	
+
 	_damaged_blocks.clear()
 	_damaged_ores.clear()
 	_broken_blocks.clear()
 	_broken_ores.clear()
 	_structure_tiles.clear()
-	
+
 	global_position.x = new_start_x
-	
+
 	_stamp_structure(safe_spot.position, SAFE_ROOM_GRID)
-	
+
 	var new_seed: int = randi()
 	_boundary_noise.seed = new_seed
 	_scatter_noise.seed = new_seed
 	_ore_noise.seed = new_seed
-	
+
 	for col in range(view_chunks):
 		_load_chunk(col)
 
@@ -306,7 +306,7 @@ func _pick_block(x: int, y: int) -> Block:
 			if scatter < lerpf(0.9, 0.1, (depth - zone_end) / BLEND_WIDTH):
 				return block
 			else:
-				return block+1 as Block
+				return block + 1 as Block
 	return Block.MAGMA
 
 func _pick_ore(x: int, y: int) -> StringName:
@@ -347,7 +347,7 @@ func _load_chunk(chunk_col: int) -> void:
 					set_cell(pos, 0, atlas)
 				continue
 			if not (pos in _broken_blocks):
-				if y <= 0 or y >= world_height-1:
+				if y <= 0 or y >= world_height - 1:
 					set_cell(pos, 0, UNDESTRUCTIBLE)
 				else:
 					set_cell(pos, 0, BLOCK_ATLAS[_pick_block(x, y)])
@@ -379,7 +379,7 @@ func _unload_chunk(chunk_col: int) -> void:
 			erase_cell(pos)
 			ore_layer.erase_cell(pos)
 			cracks_layer.erase_cell(pos)
-			
+
 			# impermanence
 			_damaged_blocks.erase(pos)
 			_damaged_ores.erase(pos)
@@ -409,7 +409,7 @@ func hit(cell: Vector2i, damage: float) -> bool:
 			_broken_ores[cell] = true
 			_spawn_ore_prop(cell, ore)
 			return true
-		
+
 		var health_ratio: float = health / max_health
 		for threshold in CRACK_THRESHOLDS:
 			if health_ratio <= threshold:
@@ -417,7 +417,7 @@ func hit(cell: Vector2i, damage: float) -> bool:
 				return true
 		cracks_layer.erase_cell(cell)
 		return true # damaged, just not cracked enough to change the tile
-	
+
 	var atlas_pos: Vector2i = get_cell_atlas_coords(cell)
 	if not atlas_pos == Vector2i(-1, -1):
 		var block_key: Variant = BLOCK_ATLAS.find_key(atlas_pos)
@@ -437,7 +437,7 @@ func hit(cell: Vector2i, damage: float) -> bool:
 			_broken_blocks[cell] = true
 			block_broken.emit()
 			return true
-		
+
 		var health_ratio: float = health / max_health
 		for threshold in CRACK_THRESHOLDS:
 			if health_ratio <= threshold:
@@ -466,7 +466,7 @@ static func get_zone_length(block: Block) -> int:
 	var i: = int(block)
 	if i == 0:
 		return ZONE_ENDS[block]
-	return ZONE_ENDS[block] - ZONE_ENDS[i-1]
+	return ZONE_ENDS[block] - ZONE_ENDS[i - 1]
 
 func world_to_tile(pos: Vector2) -> Vector2i:
 	return local_to_map(to_local(pos))

@@ -25,7 +25,7 @@ enum HomingMode {
 	REPULSE,
 	SEEK_NODE,
 	SEEK_NEAREST,
-	ORBIT
+	ORBIT,
 }
 @export var homing_mode: HomingMode = HomingMode.NONE
 @export var gravity_strength: float = 200

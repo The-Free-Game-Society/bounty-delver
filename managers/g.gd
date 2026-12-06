@@ -39,7 +39,7 @@ const RESOURCE_TEXTURE: Dictionary[StringName, Texture2D] = {
 	"sapphire": preload("res://art/sapphire.png"),
 	"emerald": preload("res://art/emerald.png"),
 	"ruby": preload("res://art/ruby.png"),
-	#"fossil": preload("res://art/fossil.png"),
+	# "fossil": preload("res://art/fossil.png"),
 }
 const BASE_PRICE: Dictionary[StringName, int] = {
 	"coal": 30,
@@ -55,7 +55,7 @@ const BASE_PRICE: Dictionary[StringName, int] = {
 	"sapphire": 120,
 	"emerald": 175,
 	"ruby": 160,
-	#"fossil": 220,
+	# "fossil": 220,
 }
 
 #upgrades
@@ -79,7 +79,7 @@ var round_sell_values: Dictionary[StringName, int]
 signal tutorial_changed
 var tutorial: bool = true:
 	set(v):
-		if v!= tutorial:
+		if v != tutorial:
 			tutorial = v
 			tutorial_changed.emit()
 
@@ -87,7 +87,7 @@ signal picked_up
 var coal_restore_fuel: int = 100
 func add_resource(id: StringName) -> void:
 	picked_up.emit()
-	if coal_restore_fuel>0 and id=="coal":
+	if coal_restore_fuel > 0 and id == "coal":
 		Editor.current_grid.fuel = clampf(Editor.current_grid.fuel + coal_restore_fuel, 0, Editor.current_grid.max_fuel)
 		if not Editor.current_grid.toggled_in_round:
 			Editor.current_grid.toggle_parts_in_round(false)
@@ -101,8 +101,8 @@ func add_resource(id: StringName) -> void:
 signal buy_success
 signal buy_fail
 func try_spend_money(amount: int = 0) -> bool:
-	if money>=amount:
-		money-=amount
+	if money >= amount:
+		money -= amount
 		buy_success.emit()
 		return true
 	else:
@@ -130,7 +130,7 @@ func _setup() -> void:
 		#inventory.add_item("big_drill", 33)
 		#inventory.add_item("fuel_tank_t1", 33)
 		#inventory.add_item("fuel_tank_t2", 33)
-		
+
 		#inventory.add_item("cannon", 10)
 		#inventory.add_item("engine", 3)
 
@@ -250,13 +250,13 @@ func with_separators(number: int, separator: String = ",") -> String:
 	var digits: String = str(number)
 	var result: String = ""
 	var count: int = 0
-	
+
 	for i in range(digits.length() - 1, -1, -1):
 		if count > 0 and count % 3 == 0:
 			result = separator + result
 		result = digits[i] + result
 		count += 1
-	
+
 	return result
 
 const SPAWN_RECT: Rect2 = Rect2(

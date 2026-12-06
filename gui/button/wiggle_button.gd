@@ -24,11 +24,11 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not _hovered or not _panel:
 		return
-	_time += delta*time_coeff
+	_time += delta * time_coeff
 	if x_coeff:
-		_panel.position.x = _origin_x + sin(_time)*x_coeff
+		_panel.position.x = _origin_x + sin(_time) * x_coeff
 	if y_coeff:
-		_panel.position.y = _origin_y + sin(_time)*y_coeff
+		_panel.position.y = _origin_y + sin(_time) * y_coeff
 
 func _on_mouse_entered() -> void:
 	_hovered = true

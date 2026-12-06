@@ -19,7 +19,7 @@ func _process(delta: float) -> void:
 				_elapsed = 0
 		else:
 			_elapsed = 0
-		progress.value = (_elapsed/time)*100
+		progress.value = (_elapsed / time) * 100
 
 func _update() -> void:
 	_used = true

@@ -12,7 +12,7 @@ var _orig_fuel: float = 0
 
 func _ready() -> void:
 	super()
-	_orig_r = roundi((collider.shape.radius-25)/50)
+	_orig_r = roundi((collider.shape.radius - 25) / 50)
 	_orig_fuel = fuel_coeff
 	area.collision_layer = 0
 	if toggled:
@@ -46,12 +46,12 @@ func _attract() -> void:
 func _cleanup(prop: Prop) -> void:
 	_props.erase(prop)
 
-func toggle(toggle_on: bool = !toggled) -> void:
+func toggle(toggle_on: bool = not toggled) -> void:
 	super(toggle_on)
 	if toggle_on:
 		area.collision_mask = 8
 		_attract()
 	else:
 		area.collision_mask = 0
-	collider.shape.radius = 25+radius*50
+	collider.shape.radius = 25 + radius * 50
 	fuel_coeff = _orig_fuel * (fuel_percentage / 100.0)

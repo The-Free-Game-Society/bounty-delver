@@ -9,7 +9,7 @@ var last_dir: int = 1
 func _physics_process(_delta: float) -> void:
 	if is_animation_active() and current_animation.begins_with("flip"):
 		return
-	
+
 	if character.velocity.x > 0 and last_dir != 1:
 		last_dir = 1
 		_switch_to("flip-r")
@@ -18,7 +18,7 @@ func _physics_process(_delta: float) -> void:
 		last_dir = -1
 		_switch_to("flip-l")
 		return
-	
+
 	if character.velocity.length() > walk_threshold:
 		_switch_to("walk")
 	else:

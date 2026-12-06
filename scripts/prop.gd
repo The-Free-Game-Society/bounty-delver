@@ -66,7 +66,7 @@ func _physics_process(delta: float) -> void:
 	var length: float = _velocity.length_squared()
 	if length > 0:
 		var friction_force: float = damping * delta
-		if length <= friction_force*friction_force:
+		if length <= friction_force * friction_force:
 			_velocity = Vector2.ZERO
 		else:
 			_velocity -= _velocity.normalized() * friction_force

@@ -8,5 +8,5 @@ func _ready() -> void:
 
 func _pressed() -> void:
 	super()
-	settings_control.visible = !settings_control.visible
-	G.tree.paused = !G.tree.paused
+	settings_control.visible = not settings_control.visible
+	G.tree.paused = not G.tree.paused

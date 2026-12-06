@@ -6,7 +6,7 @@ extends Camera2D
 @export_range(0.01, 100.0) var zoom_max: float = 10.0
 @export var zoom_relative: bool = true
 @export var zoom_keyboard: bool = true
-@export_range(0.0, 10000.0) var pan_speed: float = 400.0
+@export_range(0.0, 10_000.0) var pan_speed: float = 400.0
 @export var pan_keyboard: bool = true
 
 @export_category("Anchor borders")
@@ -56,23 +56,23 @@ func _process(delta: float) -> void:
 			moved_first_time.emit()
 			fist_move = true
 		_target_pos += pan_dir * pan_speed * delta / zoom
-	
+
 	var vp_half: Vector2 = _viewport_size / _target_zoom / 2.0
 	if anchor:
 		var anchor_world: Vector2 = anchor.global_position - _anchor_offset
 		var pan_range: Vector2 = (_viewport_size / _base_zoom - _viewport_size / _target_zoom) / 2.0
 		pan_range = pan_range.max(Vector2.ZERO)
-		
+
 		if anchor_limit_width:
 			_target_pos.x = clamp(_target_pos.x, anchor_world.x - pan_range.x - left_border, anchor_world.x + pan_range.x + right_border)
 		if anchor_limit_height:
 			_target_pos.y = clamp(_target_pos.y, anchor_world.y - pan_range.y - top_border, anchor_world.y + pan_range.y + bottom_border)
-	
+
 	if global_limit_width:
 		_target_pos.x = clamp(_target_pos.x, limit_left + vp_half.x, limit_right - vp_half.x)
 	if global_limit_height:
 		_target_pos.y = clamp(_target_pos.y, limit_top + vp_half.y, limit_bottom - vp_half.y)
-	
+
 	zoom = _target_zoom
 	global_position = _target_pos
 
@@ -101,7 +101,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _handle_key(event: InputEventKey) -> void:
 	if event.echo:
 		return
-	
+
 	if zoom_keyboard and event.pressed:
 		match event.keycode:
 			KEY_EQUAL:

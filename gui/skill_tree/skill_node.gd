@@ -15,7 +15,7 @@ var level: int = 0
 @export var max_level: int = 1
 enum UpgradeType {
 	Number,
-	Percentage
+	Percentage,
 }
 @export var upgrade_type: UpgradeType = UpgradeType.Number
 @export var upgrade_variable: String = ""
@@ -35,7 +35,7 @@ func _ready() -> void:
 	button.mouse_entered.connect(_on_mouse_entered)
 	button.mouse_exited.connect(_on_mouse_exited)
 	button.pressed.connect(_on_pressed)
-	price.resize(max_level+1)
+	price.resize(max_level + 1)
 	tooltip.title = title
 	update()
 
@@ -52,7 +52,7 @@ func _on_pressed() -> void:
 	if level < max_level and not is_locked() and G.try_spend_money(get_price()):
 		level += 1
 		if upgrade_variable and upgrade_variable in G:
-			G.set(upgrade_variable, G.get(upgrade_variable)+rate)
+			G.set(upgrade_variable, G.get(upgrade_variable) + rate)
 		_skill_tree.upgrades_levels[name] = level
 		purchased.emit()
 
@@ -103,7 +103,7 @@ func build_description() -> String:
 	var future_value_text: String = format_upgrade_value(future_value)
 
 	text = text.replace("{rate}", rate_value_text)
-	
+
 	if show_rate:
 		if level == max_level:
 			text += "\nCurrent: " + current_value_text
@@ -115,7 +115,7 @@ func build_description() -> String:
 func format_upgrade_value(value: int, plus: bool = false) -> String:
 	var s: String = str(value)
 	if plus and value > 0:
-		s = "+"+s
+		s = "+" + s
 	match upgrade_type:
 		UpgradeType.Percentage:
 			return "[color=" + "5ab552" + "]" + s + "%" + "[/color]"

@@ -29,8 +29,8 @@ func _get_capsule_points(height: float, radius: float) -> PackedVector2Array:
 	for i in range(24):
 		var ofs: Vector2 = Vector2(
 			0.0,
-			(-height * 0.5 + radius) 
-			if (i > 6 and i <= 18) 
+			(-height * 0.5 + radius)
+			if (i > 6 and i <= 18)
 			else (height * 0.5 - radius)
 		)
 		points.push_back(

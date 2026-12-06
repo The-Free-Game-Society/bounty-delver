@@ -40,19 +40,19 @@ func stop_music(fade: bool = true) -> void:
 func _on_music_play_requested(new_player: AudioStreamPlayer, orig_db: float) -> void:
 	if new_player == _current_player and new_player.playing:
 		return
-	
+
 	_kill_fade()
- 	
+
 	var old_player: AudioStreamPlayer = _current_player
 	_current_player = new_player
- 	
+
 	_fade_tween = create_tween().set_parallel(true)
-	
+
 	if old_player and old_player.playing:
 		_fade_tween.tween_property(old_player, "volume_db", -80.0, crossfade_duration)
 		_fade_tween.tween_callback(old_player.stop).set_delay(crossfade_duration)
 		_fading_player = old_player
-	
+
 	new_player.volume_db = -80.0
 	print(new_player.pitch_scale)
 	new_player.play(randf_range(0, new_player.stream.get_length()))

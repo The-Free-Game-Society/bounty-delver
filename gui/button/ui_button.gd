@@ -35,7 +35,7 @@ func toggled(toggled_on: bool) -> void:
 
 func _pressed() -> void:
 	Audio.sound.click.play()
-	Tweens.create_backing(_panel, "scale", _orig_scale*scale_coeff, 0.3*0.33, 0.3)
+	Tweens.create_backing(_panel, "scale", _orig_scale * scale_coeff, 0.3 * 0.33, 0.3)
 
 func press() -> void:
 	if not disabled:

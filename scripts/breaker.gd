@@ -63,7 +63,7 @@ func get_local_grid(cell: Vector2i) -> Array[Vector2i]:
 	return cells
 
 func _rotate_vector2i(v: Vector2i, angle: float) -> Vector2i:
-	var steps = int(round(angle / (PI/2))) % 4
+	var steps = int(round(angle / (PI / 2))) % 4
 	steps = wrapi(steps, 0, 4)
 	match steps:
 		0: return v
@@ -72,5 +72,5 @@ func _rotate_vector2i(v: Vector2i, angle: float) -> Vector2i:
 		3: return Vector2i(v.y, -v.x)
 	return v
 
-func toggle(toggle_on: bool = !can_use) -> void:
+func toggle(toggle_on: bool = not can_use) -> void:
 	can_use = toggle_on

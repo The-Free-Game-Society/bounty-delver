@@ -33,7 +33,7 @@ func _on_mode_entered(mode: Editor.Mode) -> void:
 		_update_value()
 
 func _update_value() -> void:
-	value = G.terrain.world_to_tile(Editor.current_grid.global_position+Vector2(250,0)).x
+	value = G.terrain.world_to_tile(Editor.current_grid.global_position + Vector2(250, 0)).x
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_RESIZED:

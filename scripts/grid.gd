@@ -72,7 +72,7 @@ func toggle_parts(toggle_on: bool) -> void:
 			i.target_position = anchor_cell * block_size + i.offset + position
 			i.being_built = toggle_on
 	recalculate_mass()
-	
+
 	fuel = max_fuel
 	queue_redraw()
 
@@ -85,7 +85,7 @@ func toggle_parts_in_round(toggle_on: bool) -> void:
 				i.toggle(not toggle_on)
 
 func _get_selected_cell_position() -> Vector2i:
-	return Vector2i(get_local_mouse_position().snapped(block_size_v)/block_size)
+	return Vector2i(get_local_mouse_position().snapped(block_size_v) / block_size)
 
 func world_rect() -> Rect2:
 	return Rect2(
@@ -121,7 +121,7 @@ func _check_placement(block_grid: Array[Vector2i], part: Part) -> bool:
 			return false
 		if not _is_cell_free(cell_pos, part):
 			return false
-		if terrain.get_cell_tile_data(terrain.local_to_map(terrain.to_local(cell_pos*block_size+global_position))):
+		if terrain.get_cell_tile_data(terrain.local_to_map(terrain.to_local(cell_pos * block_size + global_position))):
 			return false
 	return true
 
@@ -162,7 +162,7 @@ func is_fully_connected() -> bool:
 
 func get_pushable_parts(source_part: Part, direction: Vector2i) -> Array[Part]:
 	var pushable: Array[Part] = []
-	var visited: Dictionary[Part, bool] = {source_part: true}
+	var visited: Dictionary[Part, bool] = { source_part: true }
 	var frontier: Array[Part] = [source_part]
 	while not frontier.is_empty():
 		var current: Part = frontier.pop_front()
@@ -193,8 +193,8 @@ func on_part_triggered() -> void:
 func _draw() -> void:
 	if draw_debug:
 		for i in placed_parts.keys():
-			draw_circle(i*block_size, 10, Color.RED)
-		
+			draw_circle(i * block_size, 10, Color.RED)
+
 		for part in _last_pushable_parts:
 			for cell in (part as Part).occupied_cells:
 				var rect_pos: Vector2 = Vector2(cell) * block_size - block_size_v * 0.5
@@ -228,5 +228,5 @@ func _physics_process(delta: float) -> void:
 			_grav_velocity += get_gravity() * delta
 		else:
 			_grav_velocity = Vector2.ZERO
-		velocity = base_velocity/(total_mass/2) + _grav_velocity
+		velocity = base_velocity / (total_mass / 2) + _grav_velocity
 		move_and_slide()
