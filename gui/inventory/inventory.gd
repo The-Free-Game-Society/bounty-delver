@@ -163,7 +163,7 @@ func _get_inv_item_in_grid_container(item: Item)-> InventoryItem:
 
 func _set_up_item(inv_item: InventoryItem, item: Item, amount: int = 1) -> void:
 	inv_item.init(item, amount)
-	item.selected.connect(_on_item_selected)
+	inv_item.selected.connect(_on_item_selected)
 	items_amounts[item] = amount
 	#max_items_amounts[id] = amount
 	_apply_page()
