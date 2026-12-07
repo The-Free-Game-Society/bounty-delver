@@ -1,8 +1,6 @@
 class_name Report
 extends VBoxContainer
 
-const ITEM_SCENE: PackedScene = preload("res://gui/report/report_item.tscn")
-
 @export var parent_container: Control = self
 @export var total_value_label: Label = null
 
@@ -24,7 +22,7 @@ func clear() -> void:
 
 
 func add_item(ore: Ore, amount: int, value: int) -> void:
-	var new_item: ReportItem = ITEM_SCENE.instantiate()
+	var new_item: ReportItem = SceneLibrary.report_item.instantiate()
 	new_item.icon = ore.resource_texture
 	new_item.amount = amount
 	new_item.title = ore.name

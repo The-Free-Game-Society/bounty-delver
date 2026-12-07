@@ -1,8 +1,6 @@
 class_name Inventory
 extends Control
 
-const ITEM_SCENE: PackedScene = preload("res://gui/inventory/inventory_item.tscn")
-
 @export var grid_container: GridContainer = null
 @export var rows: int = 2
 @export var do_wrap: bool = false
@@ -134,7 +132,7 @@ func set_item(item: Item, amount: int = 0) -> void:
 		#max_items_amounts[id] = amount
 		old_inv_item.set_amount(items_amounts[item])
 	else:
-		var new_inv_item: InventoryItem = ITEM_SCENE.instantiate()
+		var new_inv_item: InventoryItem = SceneLibrary.inventory_item.instantiate()
 		grid_container.add_child(new_inv_item)
 		_set_up_item(new_inv_item, item, amount)
 
@@ -149,7 +147,7 @@ func add_item(item: Item, amount: int = 1) -> void:
 		#max_items_amounts[id] += amount
 		old_inv_item.set_amount(items_amounts[item])
 	else:
-		var new_item: InventoryItem = ITEM_SCENE.instantiate()
+		var new_item: InventoryItem = SceneLibrary.inventory_item.instantiate()
 		grid_container.add_child(new_item)
 		_set_up_item(new_item, item, amount)
 

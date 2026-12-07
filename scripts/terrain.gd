@@ -400,12 +400,10 @@ func world_to_tile(pos: Vector2) -> Vector2i:
 
 signal ore_mined
 
-const PROP: PackedScene = preload("res://prefabs/light_03.tscn")
-
 
 func _spawn_ore_prop(cell: Vector2i, ore: Ore) -> void:
 	ore_mined.emit()
-	var prop: Prop = PROP.instantiate()
+	var prop: Prop = SceneLibrary.light.instantiate()
 	prop.ore = ore
 	prop.global_position = to_global(map_to_local(cell))
 	prop.pushable = false

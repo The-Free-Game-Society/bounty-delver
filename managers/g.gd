@@ -144,6 +144,7 @@ func _build_save() -> void:
 	var serialized_inventory: Dictionary[String, int]
 	for item: Item in inventory.items_amounts:
 		var amount := inventory.items_amounts[item]
+		# WARNING save game compatibility will break when item files are renamed/moved
 		serialized_inventory[item.resource_path] = amount
 	save["inventory"] = serialized_inventory
 	var parts_to_store: Array[Dictionary] = []
