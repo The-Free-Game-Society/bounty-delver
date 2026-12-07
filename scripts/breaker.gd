@@ -9,7 +9,7 @@ signal request_used
 @export var damage: float = 25
 @export var can_use: bool = false
 @export var needs_approval: bool = true
-@export var effect_prefab: String = ""
+@export var effect_prefab: PackedScene
 
 var _elapsed: float = 0
 var _tilemaps: Array[Terrain] = []

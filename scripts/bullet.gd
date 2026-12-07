@@ -22,7 +22,7 @@ enum HomingMode {
 @export var max_piercing: int = 1
 @export var only_on_screen: bool = true
 @export var damage: float = 1
-@export var effect_prefab: String = ""
+@export var effect_prefab: PackedScene
 @export var rotation_mode: RotationMode = RotationMode.STILL
 @export var spinning_coeff: float = 10
 @export var homing_mode: HomingMode = HomingMode.NONE

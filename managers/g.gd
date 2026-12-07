@@ -261,14 +261,6 @@ const SCREEN: Rect2 = Rect2(
 	Vector2.ZERO,
 	Vector2(960, 540)
 )
-const PREFABS: Dictionary[StringName, PackedScene] = {
-	"fast_bullet": preload("res://prefabs/fast_bullet.tscn"),
-	"cannonball": preload("res://prefabs/cannonball.tscn"),
-	"large_bullet": preload("res://prefabs/large_bullet.tscn"),
-	"pickaxing": preload("res://prefabs/pickaxing.tscn"),
-	"hammer": preload("res://prefabs/hammer.tscn"),
-	"blast": preload("res://prefabs/blast.tscn"),
-}
 
 
 func spawn1(
@@ -285,12 +277,12 @@ func spawn1(
 
 
 func spawn(
-	prefab: StringName,
+	prefab: PackedScene,
 	new_position: Vector2 = random_rect_point(),
 	new_rotation: float = 0,
 	parent: Node = level,
 ) -> Node2D:
-	return spawn1(PREFABS[prefab], new_position, new_rotation, parent)
+	return spawn1(prefab, new_position, new_rotation, parent)
 
 
 func is_in_any_group(node: Node, groups: Array[StringName]) -> bool:

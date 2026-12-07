@@ -1,8 +1,8 @@
 class_name Attack
 extends Area2D
 
-@export var bullet_prefab: String = ""
-@export var effect_prefab: String = ""
+@export var bullet_prefab: PackedScene
+@export var effect_prefab: PackedScene
 @export var max_uses: int = 0
 @export var cooldown: float = 1
 @export var amount: int = 1

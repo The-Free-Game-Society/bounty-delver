@@ -10,12 +10,21 @@ radius = 25.0
 [node name="Cannonball" type="Area2D" unique_id=1068383395]
 script = ExtResource("1_03rj5")
 velocity = Vector2(400, 400)
+target_groups = null
+single_frame = null
+max_piercing = null
+only_on_screen = null
 damage = 55.0
+effect_prefab = null
 rotation_mode = 2
+spinning_coeff = null
 homing_mode = 4
 gravity_strength = 1000.0
+target_point = null
 turn_speed = 1000.0
 max_steering = 10000.0
+orbit_radius = null
+orbit_speed = null
 metadata/_custom_type_script = "uid://5hn65hmslujl"
 
 [node name="Coin" type="Sprite2D" parent="." unique_id=1555183375]
