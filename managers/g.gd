@@ -104,10 +104,6 @@ func _setup() -> void:
 		for slot in GameData.preset_inventory.slots:
 			inventory.add_item(slot.item, slot.amount)
 
-		#inventory.add_item("wheel", 2)
-		#inventory.add_item("drill", 2)
-		#inventory.add_item("structure", 5)
-
 
 const SAVE_PATH: String = "user://save.data"
 

@@ -2,7 +2,29 @@
 
 [ext_resource type="Script" uid="uid://vucd5tphduw7" path="res://gui/inventory/preset_inventory.gd" id="1_kp7vi"]
 [ext_resource type="Script" uid="uid://beq2j2h4warau" path="res://gui/inventory/preset_inventory_item.gd" id="2_nydmi"]
+[ext_resource type="Resource" path="res://data/items/drill.tres" id="3_dqry7"]
+[ext_resource type="Resource" path="res://data/items/structure.tres" id="4_wleyo"]
+[ext_resource type="Resource" path="res://data/items/wheel.tres" id="5_bldfl"]
+
+[sub_resource type="Resource" id="Resource_g3xma"]
+script = ExtResource("2_nydmi")
+item = ExtResource("3_dqry7")
+amount = 2
+metadata/_custom_type_script = "uid://beq2j2h4warau"
+
+[sub_resource type="Resource" id="Resource_dar7f"]
+script = ExtResource("2_nydmi")
+item = ExtResource("4_wleyo")
+amount = 5
+metadata/_custom_type_script = "uid://beq2j2h4warau"
+
+[sub_resource type="Resource" id="Resource_xidny"]
+script = ExtResource("2_nydmi")
+item = ExtResource("5_bldfl")
+amount = 2
+metadata/_custom_type_script = "uid://beq2j2h4warau"
 
 [resource]
 script = ExtResource("1_kp7vi")
+slots = Array[ExtResource("2_nydmi")]([SubResource("Resource_g3xma"), SubResource("Resource_dar7f"), SubResource("Resource_xidny")])
 metadata/_custom_type_script = "uid://vucd5tphduw7"
