@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" load_steps=4 format=3]
+
+[ext_resource type="Script" uid="uid://dnhern80xhewp" path="res://gui/inventory/item.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://art/big_drill.png" id="2_texture"]
+[ext_resource type="PackedScene" path="res://parts/big_drill.tscn" id="3_scene"]
+
+[resource]
+script = ExtResource("1_script")
+name = "big_drill"
+texture = ExtResource("2_texture")
+tooltip = "Excavator — 3×3, slow & devastating"
+scene = ExtResource("3_scene")
+metadata/_custom_type_script = "uid://dnhern80xhewp"
