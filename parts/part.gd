@@ -20,6 +20,7 @@ const USE_LED_COLOR_1: Color = Color("00ff3c")
 const USE_LED_COLOR_2: Color = Color("004d0a")
 
 var _hint_shown: bool = false
+var item: Item
 
 signal being_built_changed
 

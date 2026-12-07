@@ -47,6 +47,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Editor.current_grid.currently_grabbed:
 		return
 	var new_part: Part = last_selected_inv_item.scene.instantiate()
+	new_part.item = last_selected_inv_item.item
 	new_part.auto_place = true
 	Editor.current_grid.add_child(new_part, true)
 	new_part.global_position = new_part.get_global_mouse_position()
@@ -192,6 +193,7 @@ func _on_item_selected(inv_item: InventoryItem) -> void:
 	var item := inv_item.item
 	inv_item.toggled(true)
 	var new_part: Part = item.scene.instantiate()
+	new_part.item = item
 	Editor.current_grid.add_child(new_part, true)
 	new_part.global_position = new_part.get_global_mouse_position()
 	new_part.removing.connect(add_item.bind(item))

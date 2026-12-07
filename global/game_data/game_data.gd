@@ -25,10 +25,6 @@ func get_ore_from_atlas_coords(atlas_coords: Vector2i)-> Ore:
 	return null
 
 
-func get_item_resource(file_name: StringName)-> Item:
-	return load(_item_data_directory.path_join(file_name + ".tres"))
-
-
 # This function will likely be obsolete once the custom resources are enforced everywhere
 #func _build_ids():
 	#for i in ores.size():
