@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://bk6ei38p4v26m"]
 
 [ext_resource type="Script" uid="uid://djh6n01uaf1j3" path="res://global/game_data/game_data.gd" id="1_35o14"]
+[ext_resource type="Resource" uid="uid://1t3hnhbu8w02" path="res://data/inventories/default_inventory.tres" id="2_fawgk"]
 
 [node name="GameData" type="Node" unique_id=1328664768]
 script = ExtResource("1_35o14")
+preset_inventory = ExtResource("2_fawgk")
 _ore_data_directory = "res://data/ores"
+_item_data_directory = "res://data/items"

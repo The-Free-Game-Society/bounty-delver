@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="PresetInventory" format=3 uid="uid://1t3hnhbu8w02"]
+
+[ext_resource type="Script" uid="uid://vucd5tphduw7" path="res://gui/inventory/preset_inventory.gd" id="1_kp7vi"]
+[ext_resource type="Script" uid="uid://beq2j2h4warau" path="res://gui/inventory/preset_inventory_item.gd" id="2_nydmi"]
+
+[resource]
+script = ExtResource("1_kp7vi")
+metadata/_custom_type_script = "uid://vucd5tphduw7"

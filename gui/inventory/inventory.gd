@@ -2,69 +2,6 @@ class_name Inventory
 extends Control
 
 const ITEM_SCENE: PackedScene = preload("res://gui/inventory/inventory_item.tscn")
-const ITEMS_TEXTURES: Dictionary[StringName, Texture2D] = {
-	"part": preload("res://art/zombie.png"),
-	"engine": preload("res://art/engine.png"),
-	"riveted_hull": preload("res://art/riveted_hull.png"),
-	"cannon": preload("res://art/cannon.png"),
-	"structure": preload("res://art/structure.png"),
-	"drill": preload("res://art/drill.png"),
-	"magnet": preload("res://art/magnet.png"),
-	"tracked_treads": preload("res://art/tracked_treads.png"),
-	"wheel": preload("res://art/wheel.png"),
-	"construction": preload("res://art/construction.png"),
-	"piston": preload("res://art/piston2.png"),
-	"sticky_wheel": preload("res://art/sticky_wheel.png"),
-	"big_drill": preload("res://art/big_drill.png"),
-	"wide_drill": preload("res://art/drill_t2.png"),
-	"fuel_tank_t1": preload("res://art/fuel_tank.png"),
-	"fuel_tank_t2": preload("res://art/fuel_tank2.png"),
-	"bumper": preload("res://art/button.png"),
-	"inverter": preload("res://art/cage.png"),
-	"latch": preload("res://art/latch.png"),
-}
-const ITEMS_TOOLTIPS: Dictionary[StringName, String] = {
-	"part": "PLACEHOLDER",
-	"engine": "Engine",
-	"riveted_hull": "Riveted Hull",
-	"cannon": "Cannon",
-	"structure": "Structural Block — light filler",
-	"drill": "Hand Drill — 1×1, fast",
-	"magnet": "Magnet — auto-collects nearby ore",
-	"tracked_treads": "tracked treads",
-	"wheel": "Wheel — basic locomotion",
-	"construction": "Reinforced Frame — bigger, lighter",
-	"piston": "Piston — pushes vehicle & parts",
-	"sticky_wheel": "Sticky Wheel — grips walls & ceilings",
-	"big_drill": "Excavator — 3×3, slow & devastating",
-	"wide_drill": "Wide Drill — 1×3, covers more ground",
-	"fuel_tank_t1": "+800 fuel capacity",
-	"fuel_tank_t2": "+2000 fuel capacity",
-	"bumper": "",
-	"inverter": "",
-	"latch": "",
-}
-const PARTS: Dictionary[StringName, PackedScene] = {
-	"part": preload("res://parts/part.tscn"),
-	"engine": preload("res://parts/engine.tscn"),
-	"riveted_hull": preload("res://parts/riveted_hull.tscn"),
-	"cannon": preload("res://parts/cannon.tscn"),
-	"structure": preload("res://parts/structure.tscn"),
-	"drill": preload("res://parts/drill.tscn"),
-	"magnet": preload("res://parts/magnet.tscn"),
-	"tracked_treads": preload("res://parts/tracked_treads.tscn"),
-	"wheel": preload("res://parts/wheel.tscn"),
-	"construction": preload("res://parts/construction.tscn"),
-	"piston": preload("res://parts/piston.tscn"),
-	"sticky_wheel": preload("res://parts/sticky_wheel.tscn"),
-	"wide_drill": preload("res://parts/wide_drill.tscn"),
-	"big_drill": preload("res://parts/big_drill.tscn"),
-	"fuel_tank_t1": preload("res://parts/fuel_tank_t1.tscn"),
-	"fuel_tank_t2": preload("res://parts/fuel_tank_t2.tscn"),
-	"bumper": preload("res://parts/bumper.tscn"),
-	"inverter": preload("res://parts/inverter.tscn"),
-	"latch": preload("res://parts/latch.tscn"),
-}
 
 @export var grid_container: GridContainer = null
 @export var rows: int = 2
@@ -72,7 +9,7 @@ const PARTS: Dictionary[StringName, PackedScene] = {
 @export var button_left: UIButton = null
 @export var button_right: UIButton = null
 
-var items_amounts: Dictionary[StringName, int] = {}
+var items_amounts: Dictionary[Item, int] = {}
 
 var page: int = 0:
 	set(v):
@@ -82,7 +19,7 @@ var page: int = 0:
 			_apply_page()
 
 var last_part_rotation: float = 0
-var last_selected_item: InventoryItem = null
+var last_selected_inv_item: InventoryItem = null
 
 
 #var max_items_amounts: Dictionary[StringName, int] = {}
@@ -103,21 +40,21 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_released("select"):
 		return
-	if not last_selected_item:
+	if not last_selected_inv_item:
 		return
 	if Editor.current_mode != Editor.Mode.PLACING_PARTS:
 		return
 	if Editor.current_grid.currently_grabbed:
 		return
-	var new_part: Part = PARTS[last_selected_item.id].instantiate()
+	var new_part: Part = last_selected_inv_item.scene.instantiate()
 	new_part.auto_place = true
 	Editor.current_grid.add_child(new_part, true)
 	new_part.global_position = new_part.get_global_mouse_position()
-	new_part.removing.connect(add_item.bind(last_selected_item.id))
+	new_part.removing.connect(add_item.bind(last_selected_inv_item.id))
 	if new_part.is_rotatable:
 		new_part.target_rotation = wrapf(last_part_rotation, 0, TAU)
 		new_part.global_rotation = new_part.target_rotation
-	_update_item(last_selected_item)
+	_update_item(last_selected_inv_item)
 
 
 func _input(event: InputEvent) -> void:
@@ -185,72 +122,79 @@ func _remove() -> void:
 			temp.remove()
 
 
-func set_item(id: StringName, amount: int = 0) -> void:
-	if id in items_amounts:
-		var old_item: InventoryItem = grid_container.get_node_or_null(NodePath(id))
-		if not old_item:
+func set_item(item: Item, amount: int = 0) -> void:
+	if item in items_amounts:
+		var old_inv_item: InventoryItem = _get_inv_item_in_grid_container(item)
+
+		if not old_inv_item:
 			push_warning("trying to update nonexistent inv item!")
 			return
-		items_amounts[id] = amount
+		items_amounts[item] = amount
 		#max_items_amounts[id] = amount
-		old_item.set_amount(items_amounts[id])
+		old_inv_item.set_amount(items_amounts[item])
 	else:
-		var new_item: InventoryItem = ITEM_SCENE.instantiate()
-		grid_container.add_child(new_item)
-		_set_up_item(new_item, id, amount)
+		var new_inv_item: InventoryItem = ITEM_SCENE.instantiate()
+		grid_container.add_child(new_inv_item)
+		_set_up_item(new_inv_item, item, amount)
 
 
-func add_item(id: StringName, amount: int = 1) -> void:
-	if id in items_amounts:
-		var old_item: InventoryItem = grid_container.get_node_or_null(NodePath(id))
-		if not old_item:
+func add_item(item: Item, amount: int = 1) -> void:
+	if item in items_amounts:
+		var old_inv_item: InventoryItem = _get_inv_item_in_grid_container(item)
+		if not old_inv_item:
 			push_warning("trying to update nonexistent inv item!")
 			return
-		items_amounts[id] += amount
+		items_amounts[item] += amount
 		#max_items_amounts[id] += amount
-		old_item.set_amount(items_amounts[id])
+		old_inv_item.set_amount(items_amounts[item])
 	else:
 		var new_item: InventoryItem = ITEM_SCENE.instantiate()
 		grid_container.add_child(new_item)
-		_set_up_item(new_item, id, amount)
+		_set_up_item(new_item, item, amount)
 
 
-func _set_up_item(item: InventoryItem, id: StringName, amount: int = 1) -> void:
-	item.id = id
-	item.set_icon(ITEMS_TEXTURES[id])
-	item.name = id
+# TODO this isn't clean yet, but I don't want to break anything in the first pass
+func _get_inv_item_in_grid_container(item: Item)-> InventoryItem:
+	for inv_item: InventoryItem in grid_container.get_children():
+		if inv_item.item == item:
+			return inv_item
+	return null
+
+
+func _set_up_item(inv_item: InventoryItem, item: Item, amount: int = 1) -> void:
+	inv_item.init(item, amount)
 	item.selected.connect(_on_item_selected)
-	items_amounts[id] = amount
+	items_amounts[item] = amount
 	#max_items_amounts[id] = amount
-	item.set_amount(amount)
-	item.tooltip_text = ITEMS_TOOLTIPS[id]
 	_apply_page()
 
 
-func _update_item(i: InventoryItem) -> void:
-	items_amounts[i.id] -= 1
-	if items_amounts[i.id] <= 0:
-		items_amounts.erase(i.id)
-		if last_selected_item == i:
-			last_selected_item = null
-		i.name = i.id + "_removed" # semi-hack: frees the name for a part returned in the same frame
-		i.queue_free()
+func _update_item(inv_item: InventoryItem) -> void:
+	var item := inv_item.item
+	items_amounts[item] -= 1
+	if items_amounts[item] <= 0:
+		items_amounts.erase(item)
+		if last_selected_inv_item == inv_item:
+			last_selected_inv_item = null
+		grid_container.remove_child(inv_item)
+		inv_item.queue_free()
 		_apply_page()
 	else:
-		i.set_amount(items_amounts[i.id])
+		inv_item.set_amount(items_amounts[item])
 
 
-func _on_item_selected(item: InventoryItem) -> void:
+func _on_item_selected(inv_item: InventoryItem) -> void:
 	if Editor.current_mode != Editor.Mode.PLACING_PARTS:
 		return
-	if last_selected_item:
-		last_selected_item.toggled(false)
-	last_selected_item = item
-	item.toggled(true)
-	var new_part: Part = PARTS[item.id].instantiate()
+	if last_selected_inv_item:
+		last_selected_inv_item.toggled(false)
+	last_selected_inv_item = inv_item
+	var item := inv_item.item
+	inv_item.toggled(true)
+	var new_part: Part = item.scene.instantiate()
 	Editor.current_grid.add_child(new_part, true)
 	new_part.global_position = new_part.get_global_mouse_position()
-	new_part.removing.connect(add_item.bind(item.id))
-	_update_item(item)
+	new_part.removing.connect(add_item.bind(item))
+	_update_item(inv_item)
 	new_part.reparent(G.utils)
 	new_part.reset_physics_interpolation()

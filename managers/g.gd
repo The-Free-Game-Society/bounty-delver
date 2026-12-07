@@ -101,20 +101,12 @@ func _setup() -> void:
 		_apply_save()
 		buy_success.emit()
 	else:
-		inventory.add_item("wheel", 2)
-		inventory.add_item("drill", 2)
-		inventory.add_item("structure", 5)
-		#inventory.add_item("magnet", 11)
-		#inventory.add_item("construction", 33)
-		#inventory.add_item("piston", 33)
-		#inventory.add_item("sticky_wheel", 33)
-		#inventory.add_item("wide_drill", 33)
-		#inventory.add_item("big_drill", 33)
-		#inventory.add_item("fuel_tank_t1", 33)
-		#inventory.add_item("fuel_tank_t2", 33)
+		for slot in GameData.preset_inventory.slots:
+			inventory.add_item(slot.item, slot.amount)
 
-		#inventory.add_item("cannon", 10)
-		#inventory.add_item("engine", 3)
+		#inventory.add_item("wheel", 2)
+		#inventory.add_item("drill", 2)
+		#inventory.add_item("structure", 5)
 
 
 const SAVE_PATH: String = "user://save.data"
@@ -183,8 +175,8 @@ func _apply_save() -> void:
 			#if upg.upgrade_variable:
 				#set(upg.upgrade_variable, get(upg.upgrade_variable)+upg.level*upg.rate)
 	var saved_inv: Dictionary[StringName, int] = save.get("inventory", {})
-	for i in saved_inv:
-		inventory.set_item(i, saved_inv[i])
+	for item_id in saved_inv:
+		inventory.set_item(GameData.get_item_resource(item_id), saved_inv[item_id])
 	var saved_contraption: Array = save.get("contraption", [])
 	for i in saved_contraption:
 		var new_id: StringName = i["id"]

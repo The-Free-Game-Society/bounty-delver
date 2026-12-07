@@ -3,9 +3,8 @@ extends DragButton
 
 signal selected(item: InventoryItem)
 
-@export var id: StringName = ""
-@export var amount: int = 1
-
+var item: Item
+var amount: int = 1
 var _has_icon: bool = false
 
 @onready var _icon: TextureRect = $TextureRect
@@ -15,6 +14,13 @@ var _has_icon: bool = false
 func _ready() -> void:
 	super()
 	pressed.connect(_on_selected)
+
+
+func init(p_item: Item, p_amount: int):
+	item = p_item
+	set_amount(p_amount)
+	set_icon(item.texture)
+	tooltip_text = item.tooltip
 
 
 func _on_selected() -> void:
