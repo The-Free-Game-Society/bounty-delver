@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="Ore" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="Ore" format=3 uid="uid://b3ypnno7gu2es"]
 
-[ext_resource type="Script" uid="uid://olwbyw83hf8h" path="res://terrain/ore.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://art/sapphire.png" id="2_texture"]
+[ext_resource type="Script" uid="uid://olwbyw83hf8h" path="res://level/ore.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://c6nl1taowat3m" path="res://assets/art/sapphire.png" id="2_texture"]
 
 [resource]
 script = ExtResource("1_script")
@@ -9,7 +9,7 @@ name = "sapphire"
 health = 85
 base_price = 120
 noise_offset = Vector2i(0, 130)
-threshold = 0.80
+threshold = 0.8
 depth = Vector2i(320, 650)
 atlas_coords = Vector2i(0, 9)
 resource_texture = ExtResource("2_texture")

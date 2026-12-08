@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://ltjyqy1po3mf"]
+
+[ext_resource type="Script" uid="uid://5hn65hmslujl" path="res://components/bullet.gd" id="1_03rj5"]
+[ext_resource type="Texture2D" uid="uid://c6lmc2kxgcquv" path="res://assets/art/coin.png" id="2_oi8h2"]
+[ext_resource type="Script" uid="uid://dcwikf81d5k1j" path="res://components/breaker.gd" id="3_oi8h2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_oi8h2"]
+radius = 25.0
+
+[node name="Cannonball" type="Area2D" unique_id=1068383395]
+script = ExtResource("1_03rj5")
+velocity = Vector2(400, 400)
+target_groups = null
+single_frame = null
+max_piercing = null
+only_on_screen = null
+damage = 55.0
+rotation_mode = 2
+spinning_coeff = null
+homing_mode = 4
+gravity_strength = 1000.0
+target_point = null
+turn_speed = 1000.0
+max_steering = 10000.0
+orbit_radius = null
+orbit_speed = null
+metadata/_custom_type_script = "uid://5hn65hmslujl"
+
+[node name="Coin" type="Sprite2D" parent="." unique_id=1555183375]
+scale = Vector2(3, 3)
+texture = ExtResource("2_oi8h2")
+
+[node name="Break" type="Area2D" parent="." unique_id=151818259]
+script = ExtResource("3_oi8h2")
+size = Vector2i(2, 2)
+cooldown = 0.1
+can_use = true
+needs_approval = false
+effect_prefab = "pickaxing"
+metadata/_custom_type_script = "uid://dcwikf81d5k1j"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Break" unique_id=1743634182]
+shape = SubResource("CircleShape2D_oi8h2")

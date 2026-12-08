@@ -1,13 +1,15 @@
-[gd_resource type="Resource" script_class="Item" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://djpbwabk14ggx"]
 
-[ext_resource type="Script" uid="uid://dnhern80xhewp" path="res://gui/inventory/item.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://art/wheel.png" id="2_texture"]
-[ext_resource type="PackedScene" path="res://parts/wheel.tscn" id="3_scene"]
+[ext_resource type="Script" uid="uid://dnhern80xhewp" path="res://editor/inventory/item.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dqtpet3nw8in1" path="res://assets/art/wheel.png" id="2_texture"]
+
+[sub_resource type="Resource" id="Resource_kyghe"]
+metadata/__load_path__ = "res://parts/wheel.tscn"
 
 [resource]
 script = ExtResource("1_script")
 name = "wheel"
 texture = ExtResource("2_texture")
 tooltip = "Wheel — basic locomotion"
-scene = ExtResource("3_scene")
+scene = SubResource("Resource_kyghe")
 metadata/_custom_type_script = "uid://dnhern80xhewp"

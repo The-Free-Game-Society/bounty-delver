@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cje4osrmejv7u"]
+
+[ext_resource type="Script" uid="uid://6lp6i8vsyswq" path="res://global/editor/editor.gd" id="1_editor"]
+[ext_resource type="Script" uid="uid://osoir8gxp5im" path="res://global/editor/place_mode.gd" id="2_place"]
+[ext_resource type="Script" uid="uid://bvjrjqlu5tcbl" path="res://global/editor/group_mode.gd" id="3_group"]
+[ext_resource type="Script" uid="uid://dgqq04y5f6xx8" path="res://global/editor/run_mode.gd" id="4_run"]
+[ext_resource type="Script" uid="uid://dcrbv7swwreln" path="res://global/editor/report_mode.gd" id="5_report"]
+[ext_resource type="Script" uid="uid://cdlq6eu0klf3j" path="res://global/editor/upgrade_mode.gd" id="6_upgrade"]
+
+[node name="Editor" type="Node2D" unique_id=1391446711 node_paths=PackedStringArray("_modes")]
+script = ExtResource("1_editor")
+_modes = {
+0: NodePath("PlaceMode"),
+1: NodePath("GroupMode"),
+2: NodePath("RunMode"),
+3: NodePath("ReportMode"),
+4: NodePath("UpgradeMode")
+}
+
+[node name="PlaceMode" type="Node" parent="." unique_id=1473512415]
+script = ExtResource("2_place")
+
+[node name="GroupMode" type="Node" parent="." unique_id=145740848]
+script = ExtResource("3_group")
+
+[node name="RunMode" type="Node" parent="." unique_id=1331767281]
+script = ExtResource("4_run")
+
+[node name="ReportMode" type="Node" parent="." unique_id=474428501]
+script = ExtResource("5_report")
+
+[node name="UpgradeMode" type="Node" parent="." unique_id=96271799]
+script = ExtResource("6_upgrade")

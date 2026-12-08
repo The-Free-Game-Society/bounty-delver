@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="PresetInventory" format=3 uid="uid://cg1sdgcqn2lvs"]
 
-[ext_resource type="Script" uid="uid://vucd5tphduw7" path="res://gui/inventory/preset_inventory.gd" id="1_lg672"]
-[ext_resource type="Script" uid="uid://beq2j2h4warau" path="res://gui/inventory/preset_inventory_item.gd" id="2_1o8cy"]
+[ext_resource type="Script" uid="uid://vucd5tphduw7" path="res://editor/inventory/preset_inventory.gd" id="1_lg672"]
+[ext_resource type="Script" uid="uid://beq2j2h4warau" path="res://editor/inventory/preset_inventory_item.gd" id="2_1o8cy"]
 
 [resource]
 script = ExtResource("1_lg672")

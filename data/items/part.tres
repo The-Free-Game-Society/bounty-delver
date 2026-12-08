@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://cn2ccjsjlcw6v"]
 
-[ext_resource type="PackedScene" uid="uid://cjf8yn4unskma" path="res://parts/part.tscn" id="1_6u63u"]
-[ext_resource type="Script" uid="uid://dnhern80xhewp" path="res://gui/inventory/item.gd" id="1_aejm6"]
-[ext_resource type="Texture2D" uid="uid://cntvfe787wmnm" path="res://art/zombie.png" id="3_cbukw"]
+[ext_resource type="PackedScene" uid="uid://cjf8yn4unskma" path="res://vehicle/parts/part.tscn" id="1_6u63u"]
+[ext_resource type="Script" uid="uid://dnhern80xhewp" path="res://editor/inventory/item.gd" id="1_aejm6"]
+[ext_resource type="Texture2D" uid="uid://cntvfe787wmnm" path="res://assets/art/zombie.png" id="3_cbukw"]
 
 [resource]
 script = ExtResource("1_aejm6")

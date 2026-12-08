@@ -1,0 +1,10 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://dtysw7p8voq4m"]
+
+[ext_resource type="Texture2D" uid="uid://dnxnvmc3p833u" path="res://assets/art/textures/nine_patch2.1-export.png" id="1_luedd"]
+
+[resource]
+texture = ExtResource("1_luedd")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 4.0
+texture_margin_bottom = 6.0

@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://b4huuynx0thko"]
+
+[ext_resource type="Script" uid="uid://bt86qqqn5g8lt" path="res://vehicle/parts/bumper.gd" id="1_802jk"]
+[ext_resource type="Script" uid="uid://dj5mk22en6t1a" path="res://vfx/visible_shape.gd" id="4_4kxkr"]
+[ext_resource type="Texture2D" uid="uid://bhkev12px8qs5" path="res://assets/art/button_thing.png" id="4_802jk"]
+[ext_resource type="Texture2D" uid="uid://2tu1a178ykxi" path="res://assets/art/button_base.png" id="5_xhfd5"]
+[ext_resource type="Script" uid="uid://cisgm3setwiaq" path="res://components/buttons/drag_button.gd" id="6_4y604"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ahx1"]
+size = Vector2(10, 40)
+
+[node name="Bumper" type="CollisionShape2D" unique_id=2141115405 node_paths=PackedStringArray("raycast", "thing", "hint", "button")]
+script = ExtResource("1_802jk")
+raycast = NodePath("Area2D")
+thing = NodePath("Node2D/Button")
+id = &"bumper"
+hint = NodePath("Area2D/CollisionShape2D")
+button = NodePath("DragButton")
+metadata/_custom_type_script = "uid://bvs7pumidcoam"
+
+[node name="Node2D" type="Node2D" parent="." unique_id=2018816390]
+
+[node name="Button" type="Sprite2D" parent="Node2D" unique_id=1972780420]
+position = Vector2(3.5, 0)
+scale = Vector2(1.15, 1)
+texture = ExtResource("4_802jk")
+
+[node name="ButtonBase" type="Sprite2D" parent="Node2D" unique_id=682217086]
+position = Vector2(1, 0)
+scale = Vector2(1.3, 1)
+texture = ExtResource("5_xhfd5")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=245233638]
+collision_layer = 0
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1124665733]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(25, 0)
+shape = SubResource("RectangleShape2D_5ahx1")
+script = ExtResource("4_4kxkr")
+color = Color(2.2140146e-06, 0.5701436, 0.5246094, 0.6862745)
+
+[node name="DragButton" type="BaseButton" parent="." unique_id=63422612 node_paths=PackedStringArray("_panel")]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 2
+auto_translate_mode = 0
+editor_description = ""
+visible = true
+modulate = Color(1, 1, 1, 1)
+self_modulate = Color(1, 1, 1, 1)
+show_behind_parent = false
+top_level = false
+clip_children = 0
+oversampling_with_scale = 0
+light_mask = 1
+visibility_layer = 1
+z_index = 0
+z_as_relative = true
+y_sort_enabled = false
+texture_filter = 0
+texture_repeat = 0
+material = null
+use_parent_material = false
+custom_minimum_size = Vector2(0, 0)
+custom_maximum_size = Vector2(-1, -1)
+propagate_maximum_size = false
+clip_contents = false
+layout_mode = 3
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 40.0
+offset_bottom = 40.0
+grow_horizontal = 1
+grow_vertical = 1
+rotation = 0.0
+scale = Vector2(1, 1)
+pivot_offset = Vector2(0, 0)
+pivot_offset_ratio = Vector2(0, 0)
+size_flags_horizontal = 1
+size_flags_vertical = 1
+size_flags_stretch_ratio = 1.0
+offset_transform_enabled = false
+offset_transform_position = Vector2(0, 0)
+offset_transform_position_ratio = Vector2(0, 0)
+offset_transform_scale = Vector2(1, 1)
+offset_transform_rotation = 0.0
+offset_transform_pivot = Vector2(0, 0)
+offset_transform_pivot_ratio = Vector2(0.5, 0.5)
+offset_transform_visual_only = true
+localize_numeral_system = true
+layout_direction = 0
+translation_context = &""
+tooltip_text = ""
+tooltip_auto_translate_mode = 0
+focus_neighbor_left = NodePath("")
+focus_neighbor_top = NodePath("")
+focus_neighbor_right = NodePath("")
+focus_neighbor_bottom = NodePath("")
+focus_next = NodePath("")
+focus_previous = NodePath("")
+focus_mode = 2
+focus_behavior_recursive = 0
+mouse_filter = 0
+mouse_behavior_recursive = 0
+mouse_force_pass_scroll_events = true
+mouse_default_cursor_shape = 0
+accessibility_name = ""
+accessibility_description = ""
+accessibility_live = 0
+accessibility_controls_nodes = Array[NodePath]([])
+accessibility_described_by_nodes = Array[NodePath]([])
+accessibility_labeled_by_nodes = Array[NodePath]([])
+accessibility_flow_to_nodes = Array[NodePath]([])
+theme = null
+theme_type_variation = &""
+disabled = false
+toggle_mode = false
+button_pressed = false
+action_mode = 1
+button_mask = 1
+keep_pressed_outside = false
+button_group = null
+shortcut = null
+shortcut_feedback = true
+shortcut_in_tooltip = true
+script = ExtResource("6_4y604")
+_panel = NodePath("../Node2D")
+metadata/_custom_type_script = "uid://cisgm3setwiaq"

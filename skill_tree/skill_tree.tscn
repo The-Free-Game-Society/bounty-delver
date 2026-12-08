@@ -1,0 +1,786 @@
+[gd_scene format=3 uid="uid://c5rpjv065ytok"]
+
+[ext_resource type="Script" uid="uid://c8dyo0esvxu0d" path="res://components/camera.gd" id="1_lthwu"]
+[ext_resource type="Script" uid="uid://bhsi1wcqnn4yb" path="res://skill_tree/skill_tree.gd" id="2_3jyg1"]
+[ext_resource type="PackedScene" uid="uid://bmg76wp1byhta" path="res://skill_tree/skill_node.tscn" id="3_prode"]
+[ext_resource type="PackedScene" uid="uid://joiitfol5gl2" path="res://skill_tree/tooltip.tscn" id="4_uscqm"]
+[ext_resource type="Shader" uid="uid://e8e8i2tfcy45" path="res://vfx/shaders/iconize.gdshader" id="5_46lua"]
+[ext_resource type="Texture2D" uid="uid://brxeclc324shf" path="res://assets/art/drill.png" id="6_x1dmu"]
+[ext_resource type="Texture2D" uid="uid://d38kyevll64e0" path="res://assets/art/big_drill.png" id="7_jodx5"]
+[ext_resource type="Texture2D" uid="uid://fjwymfix5o03" path="res://assets/art/textures/plus.png" id="8_r6ath"]
+[ext_resource type="Texture2D" uid="uid://l645lxvbxehr" path="res://assets/art/magnet.png" id="9_y5n2e"]
+[ext_resource type="Texture2D" uid="uid://bacgb0afmxfvg" path="res://assets/art/fuel.png" id="10_fgf58"]
+[ext_resource type="Texture2D" uid="uid://c6lmc2kxgcquv" path="res://assets/art/coin.png" id="11_py8jp"]
+[ext_resource type="Texture2D" uid="uid://di0qlcx22qycu" path="res://assets/art/structure.png" id="12_pv68w"]
+[ext_resource type="Texture2D" uid="uid://b6206pu8bqo0t" path="res://assets/art/construction.png" id="13_ajqdg"]
+[ext_resource type="Texture2D" uid="uid://dqtpet3nw8in1" path="res://assets/art/wheel.png" id="14_qdnag"]
+[ext_resource type="Texture2D" uid="uid://b3dua5cp72qjl" path="res://assets/art/sticky_wheel.png" id="15_7swp3"]
+[ext_resource type="Texture2D" uid="uid://cmxs34f2p0mxo" path="res://assets/art/piston2.png" id="16_pkesh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0cbny"]
+shader = ExtResource("5_46lua")
+shader_parameter/threshold = 0.7410000351975
+shader_parameter/softness = 0.0010000000475
+shader_parameter/invert = false
+shader_parameter/alpha_boost = 0.5
+shader_parameter/use_source_alpha = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_abqjc"]
+shader = ExtResource("5_46lua")
+shader_parameter/threshold = 0.64400003059
+shader_parameter/softness = 0.0010000000475
+shader_parameter/invert = false
+shader_parameter/alpha_boost = 0.5
+shader_parameter/use_source_alpha = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blkrb"]
+shader = ExtResource("5_46lua")
+shader_parameter/threshold = 0.6730000319675
+shader_parameter/softness = 0.0010000000475
+shader_parameter/invert = false
+shader_parameter/alpha_boost = 0.5
+shader_parameter/use_source_alpha = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uypp3"]
+shader = ExtResource("5_46lua")
+shader_parameter/threshold = 0.7570000359575
+shader_parameter/softness = 0.0010000000475
+shader_parameter/invert = false
+shader_parameter/alpha_boost = 0.5
+shader_parameter/use_source_alpha = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f6a44"]
+shader = ExtResource("5_46lua")
+shader_parameter/threshold = 0.6400000304
+shader_parameter/softness = 0.0010000000475
+shader_parameter/invert = false
+shader_parameter/alpha_boost = 0.5
+shader_parameter/use_source_alpha = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4w656"]
+shader = ExtResource("5_46lua")
+shader_parameter/threshold = 0.1810000085975
+shader_parameter/softness = 0.0010000000475
+shader_parameter/invert = true
+shader_parameter/alpha_boost = 0.5
+shader_parameter/use_source_alpha = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6iyjs"]
+shader = ExtResource("5_46lua")
+shader_parameter/threshold = 0.690000032775
+shader_parameter/softness = 0.0010000000475
+shader_parameter/invert = true
+shader_parameter/alpha_boost = 0.5
+shader_parameter/use_source_alpha = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hrvbo"]
+shader = ExtResource("5_46lua")
+shader_parameter/threshold = 0.82400003914
+shader_parameter/softness = 0.0010000000475
+shader_parameter/invert = false
+shader_parameter/alpha_boost = 0.5
+shader_parameter/use_source_alpha = true
+
+[node name="skill_tree" type="CanvasLayer" unique_id=1332183830]
+layer = 2
+follow_viewport_enabled = true
+
+[node name="camera" type="Camera2D" parent="." unique_id=2098234365 node_paths=PackedStringArray("anchor")]
+position = Vector2(-360, 250)
+enabled = false
+zoom = Vector2(0.488, 0.488)
+process_callback = 0
+limit_enabled = false
+editor_draw_limits = true
+script = ExtResource("1_lthwu")
+zoom_min = 0.2
+zoom_max = 1.0
+anchor = NodePath("../SkillTree")
+left_border = 500.0
+top_border = 500.0
+right_border = 500.0
+bottom_border = 700.0
+
+[node name="SkillTree" type="Node2D" parent="." unique_id=679442858]
+scale = Vector2(3, 3)
+script = ExtResource("2_3jyg1")
+edge_color = Color(0.80784315, 0.78039217, 0.69411767, 1)
+
+[node name="FuelCapacity" parent="SkillTree" unique_id=918434186 node_paths=PackedStringArray("tooltip") instance=ExtResource("3_prode")]
+position = Vector2(-240, 0)
+tooltip = NodePath("Tooltip")
+max_level = 4
+upgrade_variable = "fuel_capacity"
+rate = 1000
+title = "Iron Gut"
+description = "Reinforce the fuel reservoir.
+{rate} max fuel capacity"
+price = Array[int]([150, 300, 500, 750, 1000])
+
+[node name="Tooltip" parent="SkillTree/FuelCapacity" unique_id=1264111752 instance=ExtResource("4_uscqm")]
+visible = false
+anchors_preset = 7
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -57.0
+offset_top = 70.0
+offset_right = 57.0
+offset_bottom = 130.00003
+grow_vertical = 0
+
+[node name="Icon" type="Sprite2D" parent="SkillTree/FuelCapacity" unique_id=117711685]
+material = SubResource("ShaderMaterial_0cbny")
+position = Vector2(-5.9999995, 0.3333333)
+scale = Vector2(0.6599661, 0.6599661)
+texture = ExtResource("10_fgf58")
+
+[node name="Plus" type="Sprite2D" parent="SkillTree/FuelCapacity" unique_id=1097812160]
+position = Vector2(7.3333325, 1.1920929e-07)
+scale = Vector2(2.352828, 2.352828)
+texture = ExtResource("8_r6ath")
+
+[node name="FuelTank1" parent="SkillTree" unique_id=548713106 node_paths=PackedStringArray("dependent_from", "tooltip") instance=ExtResource("3_prode")]
+position = Vector2(-240, -80)
+dependent_from = NodePath("../FuelCapacity")
+tooltip = NodePath("Tooltip")
+max_level = 100
+upgrade_variable = "fuel_tank_t1_unlocked"
+rate = 1
+title = "Fuel Tank"
+description = "A modest extra fuel tank.
+Adds 800 fuel capacity.
+(each)"
+constant_price = 250
+
+[node name="Tooltip" parent="SkillTree/FuelTank1" unique_id=831206557 instance=ExtResource("4_uscqm")]
+visible = false
+anchors_preset = 7
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -57.0
+offset_top = -93.666664
+offset_right = 57.0
+offset_bottom = -33.666664
+grow_vertical = 0
+
+[node name="Icon" type="Sprite2D" parent="SkillTree/FuelTank1" unique_id=1297116370]
+material = SubResource("ShaderMaterial_0cbny")
+position = Vector2(4.7683716e-07, -2.9802322e-08)
+scale = Vector2(0.8288498, 0.8288498)
+texture = ExtResource("10_fgf58")
+
+[node name="FuelTank2" parent="SkillTree" unique_id=831206704 node_paths=PackedStringArray("dependent_from", "tooltip") instance=ExtResource("3_prode")]
+position = Vector2(-240, -160)
+dependent_from = NodePath("../FuelTank1")
+tooltip = NodePath("Tooltip")
+max_level = 100
+upgrade_variable = "fuel_tank_t2_unlocked"
+rate = 1
+title = "The Big Barrel"
+description = "A serious fuel tank.
+Adds 2000 fuel capacity.
+(each)"
+constant_price = 800
+
+[node name="Tooltip" parent="SkillTree/FuelTank2" unique_id=2088352602 instance=ExtResource("4_uscqm")]
+visible = false
+anchors_preset = 7
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -57.0
+offset_top = -93.666664
+offset_right = 57.0
+offset_bottom = -33.666664
+grow_vertical = 0
+
+[node name="Icon" type="Sprite2D" parent="SkillTree/FuelTank2" unique_id=1678436591]
+material = SubResource("ShaderMaterial_0cbny")
+position = Vector2(4.7683716e-07, -2.9802322e-08)
+scale = Vector2(0.8288498, 0.8288498)
+texture = ExtResource("10_fgf58")
+
+[node name="WheelFuel" parent="SkillTree" unique_id=1955013222 node_paths=PackedStringArray("dependent_from", "tooltip") instance=ExtResource("3_prode")]
+position = Vector2(-240, 70)
+dependent_from = NodePath("../FuelCapacity")
+tooltip = NodePath("Tooltip")
+max_level = 3
+upgrade_type = 1
+upgrade_variable = "wheel_fuel_percentage"
+rate = -20
+title = "Greased Axles"
+description = "Less friction, less fuel.
+Wheels consume {rate} less fuel."
+price = Array[int]([200, 400, 700])
+
+[node name="Tooltip" parent="SkillTree/WheelFuel" unique_id=271255483 instance=ExtResource("4_uscqm")]
+visible = false
+anchors_preset = 7
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -57.0
+offset_top = -93.666664
+offset_right = 57.0
+offset_bottom = -33.666664
+grow_vertical = 0
+
+[node name="Icon" type="Sprite2D" parent="SkillTree/WheelFuel" unique_id=536330006]
+material = SubResource("ShaderMaterial_abqjc")
+position = Vector2(-6.333333, 0.3333333)
+scale = Vector2(0.29901087, 0.29901087)
+texture = ExtResource("14_qdnag")
+
+[node name="Plus" type="Sprite2D" parent="SkillTree/WheelFuel" unique_id=746552538]
+position = Vector2(7.3333325, 1.1920929e-07)
+scale = Vector2(2.352828, 2.352828)
+texture = ExtResource("8_r6ath")
+
+[node name="WheelSpeed" parent="SkillTree" unique_id=33795000 node_paths=PackedStringArray("dependent_from", "tooltip") instance=ExtResource("3_prode")]
+position = Vector2(-240, 153.33334)
+dependent_from = NodePath("../WheelFuel")
+tooltip = NodePath("Tooltip")
+max_level = 5
+upgrade_type = 1
+upgrade_variable = "wheel_speed_percentage"
+rate = 15
+title = "Full Throttle"
+description = "Put the pedal down.
+All wheels {rate} faster"
+price = Array[int]([180, 320, 480, 650, 850])
+
+[node name="Tooltip" parent="SkillTree/WheelSpeed" unique_id=1725735989 instance=ExtResource("4_uscqm")]
+visible = false
+anchors_preset = 7
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -57.0
+offset_top = -93.666664
+offset_right = 57.0
+offset_bottom = -33.666664
+grow_vertical = 0
+
+[node name="Icon" type="Sprite2D" parent="SkillTree/WheelSpeed" unique_id=1402156731]
+material = SubResource("ShaderMaterial_abqjc")
+position = Vector2(-6.333333, 0.3333333)
+scale = Vector2(0.29901087, 0.29901087)
+texture = ExtResource("14_qdnag")
+
+[node name="Plus" type="Sprite2D" parent="SkillTree/WheelSpeed" unique_id=2092231315]
+position = Vector2(7.3333325, 1.1920929e-07)
+scale = Vector2(2.352828, 2.352828)
+texture = ExtResource("8_r6ath")
+
+[node name="Wheel" parent="SkillTree" unique_id=1516633170 node_paths=PackedStringArray("dependent_from", "tooltip") instance=ExtResource("3_prode")]
+position = Vector2(-326.6667, 70)
+dependent_from = NodePath("../WheelFuel")
+tooltip = NodePath("Tooltip")
+max_level = 100
+upgrade_variable = "wheel_unlocked"
+rate = 1
+title = "Extra Wheels"
+description = "Buy more wheels.
+More wheels = more speed"
+constant_price = 50
+
+[node name="Tooltip" parent="SkillTree/Wheel" unique_id=1909837529 instance=ExtResource("4_uscqm")]
+visible = false
+anchors_preset = 7
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -57.0
+offset_top = -93.666664
+offset_right = 57.0
+offset_bottom = -33.666664
+grow_vertical = 0
+
+[node name="Icon" type="Sprite2D" parent="SkillTree/Wheel" unique_id=1587065073]
+material = SubResource("ShaderMaterial_abqjc")
+scale = Vector2(0.4063629, 0.4063629)
+texture = ExtResource("14_qdnag")
+
+[node name="StickyWheel" parent="SkillTree" unique_id=543885366 node_paths=PackedStringArray("dependent_from", "tooltip") instance=ExtResource("3_prode")]
+position = Vector2(-411.33334, -1)
+dependent_from = NodePath("../Wheel")
+tooltip = NodePath("Tooltip")
+max_level = 100
+upgrade_variable = "sticky_wheel_unlocked"
+rate = 1
+title = "Sticky Wheels"
+description = "Made from
+grippy rubber plungers.
+Sticks to walls and ceilings"
+constant_price = 400
+
+[node name="Tooltip" parent="SkillTree/StickyWheel" unique_id=367889602 instance=ExtResource("4_uscqm")]
+visible = false
+anchors_preset = 7
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -57.0
+offset_top = -93.666664
+offset_right = 57.0
+offset_bottom = -33.666664
+grow_vertical = 0
+
+[node name="Icon" type="Sprite2D" parent="SkillTree/StickyWheel" unique_id=818607511]
+material = SubResource("ShaderMaterial_blkrb")
+scale = Vector2(0.31136376, 0.31136376)
+texture = ExtResource("15_7swp3")
+
+[node name="Piston" parent="SkillTree" unique_id=647502871 node_paths=PackedStringArray("dependent_from", "tooltip") instance=ExtResource("3_prode")]
+position = Vector2(-405.6667, 141.66666)
+dependent_from = NodePath("../Wheel")
+tooltip = NodePath("Tooltip")
+max_level = 100
+upgrade_variable = "piston_unlocked"
+rate = 1
+title = "Piston"
+description = "A mechanical pusher"
+constant_price = 200
+
+[node name="Tooltip" parent="SkillTree/Piston" unique_id=1096730247 instance=ExtResource("4_uscqm")]
+visible = false
+anchors_preset = 7
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -57.0
+offset_top = -93.666664
+offset_right = 57.0
+offset_bottom = -33.666664
+grow_vertical = 0
+
+[node name="Icon" type="Sprite2D" parent="SkillTree/Piston" unique_id=343984365]
+material = SubResource("ShaderMaterial_uypp3")
+scale = Vector2(0.31136376, 0.31136376)
+texture = ExtResource("16_pkesh")
+
+[node name="Drill" parent="SkillTree" unique_id=313174232 node_paths=PackedStringArray("tooltip") instance=ExtResource("3_prode")]
+position = Vector2(-120, 190)
+tooltip = NodePath("Tooltip")
+max_level = 100
+upgrade_variable = "drill_unlocked"
+rate = 1
+title = "Hand Drill"
+description = "The essential tool
+Wanna buy more?"
+constant_price = 100
+
+[node name="Tooltip" parent="SkillTree/Drill" unique_id=891799705 instance=ExtResource("4_uscqm")]
+visible = false
+anchors_preset = 7
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -57.0
+offset_top = -93.666664
+offset_right = 57.0
+offset_bottom = -33.666664
+grow_vertical = 0
+
+[node name="Icon" type="Sprite2D" parent="SkillTree/Drill" unique_id=1499423446]
+material = SubResource("ShaderMaterial_f6a44")
+scale = Vector2(0.29736596, 0.29736596)
+texture = ExtResource("6_x1dmu")
+
+[node name="DrillPower" parent="SkillTree" unique_id=2111368446 node_paths=PackedStringArray("dependent_from", "tooltip") instance=ExtResource("3_prode")]
+position = Vector2(-120, 277)
+dependent_from = NodePath("../Drill")
+tooltip = NodePath("Tooltip")
+max_level = 5
+upgrade_type = 1
+upgrade_variable = "drill_power_percentage"
+rate = 20
+title = "Hardened Bits"
+description = "Tougher drill tips.
+{rate} damage per hit, all drills"
+price = Array[int]([150, 320, 550, 850, 1200])
+
+[node name="Tooltip" parent="SkillTree/DrillPower" unique_id=166145545 instance=ExtResource("4_uscqm")]
+visible = false
+anchors_preset = 7
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -57.0
+offset_top = 70.0
+offset_right = 57.0
+offset_bottom = 130.0
+grow_vertical = 0
+
+[node name="Icon" type="Sprite2D" parent="SkillTree/DrillPower" unique_id=873765441]
+material = SubResource("ShaderMaterial_f6a44")
+position = Vector2(-5.9999995, 0.3333333)
+scale = Vector2(0.2589027, 0.2589027)
+texture = ExtResource("6_x1dmu")
+
+[node name="Plus" type="Sprite2D" parent="SkillTree/DrillPower" unique_id=1261593116]
+position = Vector2(7.3333325, 1.1920929e-07)
+scale = Vector2(2.352828, 2.352828)
+texture = ExtResource("8_r6ath")
+
+[node name="DrillSpeed" parent="SkillTree" unique_id=106267317 node_paths=PackedStringArray("dependent_from", "tooltip") instance=ExtResource("3_prode")]
+position = Vector2(-23.333332, 277)
+dependent_from = NodePath("../DrillPower")
+tooltip = NodePath("Tooltip")
+max_level = 5
+upgrade_type = 1
+upgrade_variable = "drill_cooldown_percentage"
+rate = -15
+title = "Revved Up"
+description = "Faster drill cycling.
+Cooldown {rate} on all drills"
+price = Array[int]([130, 280, 480, 720, 1000])
+
+[node name="Tooltip" parent="SkillTree/DrillSpeed" unique_id=1698447619 instance=ExtResource("4_uscqm")]
+visible = false
+anchors_preset = 7
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -57.0
+offset_top = -93.666664
+offset_right = 57.0
+offset_bottom = -33.666664
+grow_vertical = 0
+
+[node name="Icon" type="Sprite2D" parent="SkillTree/DrillSpeed" unique_id=620409354]
+material = SubResource("ShaderMaterial_f6a44")
+position = Vector2(-5.9999995, 0.3333333)
+scale = Vector2(0.2589027, 0.2589027)
+texture = ExtResource("6_x1dmu")
+
+[node name="Plus" type="Sprite2D" parent="SkillTree/DrillSpeed" unique_id=1833594770]
+position = Vector2(7.3333325, 1.1920929e-07)
+scale = Vector2(2.352828, 2.352828)
+texture = ExtResource("8_r6ath")
+
+[node name="DrillFuel" parent="SkillTree" unique_id=2039661717 node_paths=PackedStringArray("dependent_from", "tooltip") instance=ExtResource("3_prode")]
+position = Vector2(-227, 277.33334)
+dependent_from = NodePath("../DrillPower")
+tooltip = NodePath("Tooltip")
+max_level = 4
+upgrade_type = 1
+upgrade_variable = "drill_fuel_percentage"
+rate = -15
+title = "Efficient Cutting"
+description = "Less waste, more depth.
+Drills use {rate} less fuel per hit"
+price = Array[int]([180, 380, 650, 950])
+
+[node name="Tooltip" parent="SkillTree/DrillFuel" unique_id=1278686879 instance=ExtResource("4_uscqm")]
+visible = false
+anchors_preset = 7
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -57.0
+offset_top = -93.666664
+offset_right = 57.0
+offset_bottom = -33.666664
+grow_vertical = 0
+
+[node name="Plus" type="Sprite2D" parent="SkillTree/DrillFuel" unique_id=1971334073]
+position = Vector2(7.3333325, 1.1920929e-07)
+scale = Vector2(2.352828, 2.352828)
+texture = ExtResource("8_r6ath")
+
+[node name="Icon" type="Sprite2D" parent="SkillTree/DrillFuel" unique_id=2006748309]
+material = SubResource("ShaderMaterial_f6a44")
+position = Vector2(-5.9999995, 0.3333333)
+scale = Vector2(0.2589027, 0.2589027)
+texture = ExtResource("6_x1dmu")
+
+[node name="WideDrill" parent="SkillTree" unique_id=1086789091 node_paths=PackedStringArray("dependent_from", "tooltip") instance=ExtResource("3_prode")]
+position = Vector2(-168.66667, 351)
+dependent_from = NodePath("../DrillPower")
+tooltip = NodePath("Tooltip")
+max_level = 100
+upgrade_variable = "wide_drill_unlocked"
+rate = 1
+title = "Wide Drill"
+description = "Cuts a 1×3 strip.
+Slower, but covers more ground"
+constant_price = 700
+
+[node name="Tooltip" parent="SkillTree/WideDrill" unique_id=1789310264 instance=ExtResource("4_uscqm")]
+visible = false
+anchors_preset = 7
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -57.0
+offset_top = -93.666664
+offset_right = 57.0
+offset_bottom = -33.666664
+grow_vertical = 0
+
+[node name="Icon" type="Sprite2D" parent="SkillTree/WideDrill" unique_id=1096878242]
+material = SubResource("ShaderMaterial_f6a44")
+scale = Vector2(0.29736596, 0.29736596)
+texture = ExtResource("6_x1dmu")
+
+[node name="BigDrill" parent="SkillTree" unique_id=1420195338 node_paths=PackedStringArray("dependent_from", "tooltip") instance=ExtResource("3_prode")]
+position = Vector2(-165.33334, 447.6667)
+dependent_from = NodePath("../WideDrill")
+tooltip = NodePath("Tooltip")
+max_level = 100
+upgrade_variable = "big_drill_unlocked"
+rate = 1
+title = "The Excavator"
+description = "3×3 devastation.
+Slow, heavy, unstoppable"
+constant_price = 2200
+
+[node name="Tooltip" parent="SkillTree/BigDrill" unique_id=1853163323 instance=ExtResource("4_uscqm")]
+visible = false
+anchors_preset = 7
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -57.0
+offset_top = -93.666664
+offset_right = 57.0
+offset_bottom = -33.666664
+grow_vertical = 0
+
+[node name="Icon" type="Sprite2D" parent="SkillTree/BigDrill" unique_id=521517455]
+material = SubResource("ShaderMaterial_f6a44")
+scale = Vector2(0.23004468, 0.23004468)
+texture = ExtResource("7_jodx5")
+
+[node name="Structure" parent="SkillTree" unique_id=461617383 node_paths=PackedStringArray("dependent_from", "tooltip") instance=ExtResource("3_prode")]
+position = Vector2(-67.333336, 352.3333)
+dependent_from = NodePath("../DrillPower")
+tooltip = NodePath("Tooltip")
+max_level = 100
+upgrade_variable = "structure_unlocked"
+rate = 1
+title = "Support Beams"
+description = "Simple structural blocks.
+Build bigger, build wider"
+constant_price = 60
+
+[node name="Tooltip" parent="SkillTree/Structure" unique_id=1193336873 instance=ExtResource("4_uscqm")]
+visible = false
+anchors_preset = 7
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -57.0
+offset_top = -93.666664
+offset_right = 57.0
+offset_bottom = -33.666664
+grow_vertical = 0
+
+[node name="Icon" type="Sprite2D" parent="SkillTree/Structure" unique_id=2021041029]
+material = SubResource("ShaderMaterial_f6a44")
+scale = Vector2(0.33808053, 0.33808053)
+texture = ExtResource("12_pv68w")
+
+[node name="Construction" parent="SkillTree" unique_id=655542344 node_paths=PackedStringArray("dependent_from", "tooltip") instance=ExtResource("3_prode")]
+position = Vector2(16.666668, 407)
+dependent_from = NodePath("../Structure")
+tooltip = NodePath("Tooltip")
+max_level = 100
+upgrade_variable = "construction_unlocked"
+rate = 1
+title = "Reinforced Frame"
+description = "A bigger, lighter structural block.
+Less weight, more coverage"
+constant_price = 200
+
+[node name="Tooltip" parent="SkillTree/Construction" unique_id=525035402 instance=ExtResource("4_uscqm")]
+visible = false
+anchors_preset = 7
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -57.0
+offset_top = -93.666664
+offset_right = 57.0
+offset_bottom = -33.666664
+grow_vertical = 0
+
+[node name="Icon" type="Sprite2D" parent="SkillTree/Construction" unique_id=1679427504]
+material = SubResource("ShaderMaterial_4w656")
+scale = Vector2(0.28019497, 0.28019497)
+texture = ExtResource("13_ajqdg")
+
+[node name="SellPrice" parent="SkillTree" unique_id=1696379443 node_paths=PackedStringArray("tooltip") instance=ExtResource("3_prode")]
+tooltip = NodePath("Tooltip")
+max_level = 5
+upgrade_type = 1
+upgrade_variable = "resource_sell_percentage"
+rate = 10
+title = "Haggler's Tongue"
+description = "Talk the price up.
+Ores sell for {rate} more"
+price = Array[int]([130, 280, 500, 800, 1150])
+
+[node name="Tooltip" parent="SkillTree/SellPrice" unique_id=435641194 instance=ExtResource("4_uscqm")]
+visible = false
+anchors_preset = 7
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -57.0
+offset_top = -93.666664
+offset_right = 57.0
+offset_bottom = -33.666664
+grow_vertical = 0
+
+[node name="Icon" type="Sprite2D" parent="SkillTree/SellPrice" unique_id=333091318]
+material = SubResource("ShaderMaterial_6iyjs")
+position = Vector2(-6.666666, 1.6666665)
+scale = Vector2(0.9162916, 0.9162916)
+texture = ExtResource("11_py8jp")
+
+[node name="Plus" type="Sprite2D" parent="SkillTree/SellPrice" unique_id=1307416218]
+position = Vector2(7.3333325, 1.1920929e-07)
+scale = Vector2(2.352828, 2.352828)
+texture = ExtResource("8_r6ath")
+
+[node name="CoalRefuel" parent="SkillTree" unique_id=42839183 node_paths=PackedStringArray("dependent_from", "tooltip") instance=ExtResource("3_prode")]
+position = Vector2(-64.66667, -70.66667)
+dependent_from = NodePath("../SellPrice")
+show_rate = false
+tooltip = NodePath("Tooltip")
+upgrade_variable = "coal_restore_fuel"
+rate = 50
+title = "Carbon Recycler"
+description = "Coal is fuel too, it turns out.
+Mining coal now restores 50 fuel"
+constant_price = 300
+
+[node name="Tooltip" parent="SkillTree/CoalRefuel" unique_id=1663145247 instance=ExtResource("4_uscqm")]
+visible = false
+anchors_preset = 7
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -57.0
+offset_top = -93.666664
+offset_right = 57.0
+offset_bottom = -33.666664
+grow_vertical = 0
+
+[node name="Icon" type="Sprite2D" parent="SkillTree/CoalRefuel" unique_id=1951912474]
+material = SubResource("ShaderMaterial_0cbny")
+position = Vector2(4.7683716e-07, -2.9802322e-08)
+scale = Vector2(0.8288498, 0.8288498)
+texture = ExtResource("10_fgf58")
+
+[node name="CoalRefuel2" parent="SkillTree" unique_id=1127479751 node_paths=PackedStringArray("dependent_from", "tooltip") instance=ExtResource("3_prode")]
+position = Vector2(61.333344, -73)
+dependent_from = NodePath("../CoalRefuel")
+tooltip = NodePath("Tooltip")
+max_level = 5
+upgrade_variable = "coal_restore_fuel"
+rate = 50
+title = "Coal Connoisseur"
+description = "Extract more energy from every lump.
+Mining coal restores {rate} fuel"
+price = Array[int]([250, 500, 800, 1100, 1400])
+
+[node name="Tooltip" parent="SkillTree/CoalRefuel2" unique_id=762037674 instance=ExtResource("4_uscqm")]
+visible = false
+anchors_preset = 7
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -57.0
+offset_top = -93.666664
+offset_right = 57.0
+offset_bottom = -33.666664
+grow_vertical = 0
+
+[node name="Icon" type="Sprite2D" parent="SkillTree/CoalRefuel2" unique_id=1373612802]
+material = SubResource("ShaderMaterial_0cbny")
+position = Vector2(4.7683716e-07, -2.9802322e-08)
+scale = Vector2(0.8288498, 0.8288498)
+texture = ExtResource("10_fgf58")
+
+[node name="Magnet" parent="SkillTree" unique_id=1727557156 node_paths=PackedStringArray("dependent_from", "tooltip") instance=ExtResource("3_prode")]
+position = Vector2(68, 75.333336)
+dependent_from = NodePath("../SellPrice")
+tooltip = NodePath("Tooltip")
+max_level = 100
+upgrade_variable = "magnet_unlocked"
+rate = 1
+title = "Automagnet"
+description = "Automation begins here.
+Automatically collects nearby ores"
+constant_price = 200
+
+[node name="Tooltip" parent="SkillTree/Magnet" unique_id=1928314395 instance=ExtResource("4_uscqm")]
+visible = false
+anchors_preset = 7
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -57.0
+offset_top = -93.666664
+offset_right = 57.0
+offset_bottom = -33.666664
+grow_vertical = 0
+
+[node name="Icon" type="Sprite2D" parent="SkillTree/Magnet" unique_id=1580922046]
+material = SubResource("ShaderMaterial_hrvbo")
+scale = Vector2(0.4698648, 0.4698648)
+texture = ExtResource("9_y5n2e")
+
+[node name="MagnetRadius" parent="SkillTree" unique_id=1911631303 node_paths=PackedStringArray("dependent_from", "tooltip") instance=ExtResource("3_prode")]
+position = Vector2(151, 27.666664)
+dependent_from = NodePath("../Magnet")
+tooltip = NodePath("Tooltip")
+max_level = 3
+upgrade_variable = "magnet_radius"
+rate = 1
+title = "Extended Reach"
+description = "A wider magnetic field.
+{rate} tile radius"
+price = Array[int]([220, 450, 750])
+
+[node name="Tooltip" parent="SkillTree/MagnetRadius" unique_id=131627306 instance=ExtResource("4_uscqm")]
+visible = false
+anchors_preset = 7
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -57.0
+offset_top = -93.666664
+offset_right = 57.0
+offset_bottom = -33.666664
+grow_vertical = 0
+
+[node name="Icon" type="Sprite2D" parent="SkillTree/MagnetRadius" unique_id=1264770808]
+material = SubResource("ShaderMaterial_hrvbo")
+position = Vector2(-6.333333, 0.3333333)
+scale = Vector2(0.29901087, 0.29901087)
+texture = ExtResource("9_y5n2e")
+
+[node name="Plus" type="Sprite2D" parent="SkillTree/MagnetRadius" unique_id=894966574]
+position = Vector2(7.3333325, 1.1920929e-07)
+scale = Vector2(2.352828, 2.352828)
+texture = ExtResource("8_r6ath")
+
+[node name="MagnetFuel" parent="SkillTree" unique_id=1078431657 node_paths=PackedStringArray("dependent_from", "tooltip") instance=ExtResource("3_prode")]
+position = Vector2(140, 140)
+dependent_from = NodePath("../Magnet")
+tooltip = NodePath("Tooltip")
+max_level = 3
+upgrade_type = 1
+upgrade_variable = "magnet_fuel_percentage"
+rate = -10
+title = "Focused Field"
+description = "More pull, less power draw.
+Magnet uses {rate} less fuel"
+price = Array[int]([180, 380, 650])
+
+[node name="Tooltip" parent="SkillTree/MagnetFuel" unique_id=1669708865 instance=ExtResource("4_uscqm")]
+visible = false
+anchors_preset = 7
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -57.0
+offset_top = -93.666664
+offset_right = 57.0
+offset_bottom = -33.666664
+grow_vertical = 0
+
+[node name="Icon" type="Sprite2D" parent="SkillTree/MagnetFuel" unique_id=954941521]
+material = SubResource("ShaderMaterial_hrvbo")
+position = Vector2(-6.333333, 0.3333333)
+scale = Vector2(0.29901087, 0.29901087)
+texture = ExtResource("9_y5n2e")
+
+[node name="Plus" type="Sprite2D" parent="SkillTree/MagnetFuel" unique_id=215881880]
+position = Vector2(7.3333325, 1.1920929e-07)
+scale = Vector2(2.352828, 2.352828)
+texture = ExtResource("8_r6ath")

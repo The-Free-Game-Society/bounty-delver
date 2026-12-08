@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="Ore" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="Ore" format=3 uid="uid://4bcr06nm40rl"]
 
-[ext_resource type="Script" uid="uid://olwbyw83hf8h" path="res://terrain/ore.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://art/ruby.png" id="2_texture"]
+[ext_resource type="Script" uid="uid://olwbyw83hf8h" path="res://level/ore.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bn1qob2tqf66u" path="res://assets/art/ruby.png" id="2_texture"]
 
 [resource]
 script = ExtResource("1_script")

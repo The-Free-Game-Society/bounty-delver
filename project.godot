@@ -24,14 +24,14 @@ driver/output_latency.web=100
 
 [autoload]
 
+SceneLibrary="*uid://cunfn0h4r02uu"
+GameData="*uid://bk6ei38p4v26m"
 Tweens="*uid://bbyipo6pkogyb"
 Timers="*uid://c40ejipqy5inr"
 G="*uid://yjyu8wwu0lo0"
 Audio="*uid://d1jkyrpvtqgvp"
-Editor="*res://managers/editor/editor.tscn"
+Editor="*res://global/editor/editor.tscn"
 GlowController="*uid://br5i4pjs82bu4"
-GameData="*uid://bk6ei38p4v26m"
-SceneLibrary="*uid://cunfn0h4r02uu"
 
 [display]
 
@@ -46,10 +46,10 @@ enabled=PackedStringArray("res://addons/gdstyle/plugin.cfg")
 [file_customization]
 
 folder_colors={
-"res://gui/": "blue",
-"res://prefabs/": "gray",
-"res://scripts/": "gray",
-"res://single_use/": "gray"
+"res://addons/": "gray",
+"res://assets/": "purple",
+"res://assets_external/": "purple",
+"res://data/": "yellow"
 }
 
 [global_group]

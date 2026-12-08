@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c3r8xwxhe28p0"]
+
+[ext_resource type="Script" uid="uid://5hn65hmslujl" path="res://components/bullet.gd" id="1_rbkrs"]
+[ext_resource type="Texture2D" uid="uid://c6lmc2kxgcquv" path="res://assets/art/coin.png" id="3_vxmdv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rbkrs"]
+
+[node name="Bullet" type="Area2D" unique_id=1068383395]
+script = ExtResource("1_rbkrs")
+velocity = Vector2(700, 700)
+damage = 8.0
+rotation_mode = 1
+metadata/_custom_type_script = "uid://5hn65hmslujl"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=357212126]
+shape = SubResource("CircleShape2D_rbkrs")
+
+[node name="Coin" type="Sprite2D" parent="." unique_id=1555183375]
+texture = ExtResource("3_vxmdv")

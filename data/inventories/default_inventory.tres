@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="PresetInventory" format=3 uid="uid://1t3hnhbu8w02"]
 
-[ext_resource type="Script" uid="uid://vucd5tphduw7" path="res://gui/inventory/preset_inventory.gd" id="1_kp7vi"]
-[ext_resource type="Script" uid="uid://beq2j2h4warau" path="res://gui/inventory/preset_inventory_item.gd" id="2_nydmi"]
-[ext_resource type="Resource" path="res://data/items/drill.tres" id="3_dqry7"]
-[ext_resource type="Resource" path="res://data/items/structure.tres" id="4_wleyo"]
-[ext_resource type="Resource" path="res://data/items/wheel.tres" id="5_bldfl"]
+[ext_resource type="Script" uid="uid://vucd5tphduw7" path="res://editor/inventory/preset_inventory.gd" id="1_kp7vi"]
+[ext_resource type="Script" uid="uid://beq2j2h4warau" path="res://editor/inventory/preset_inventory_item.gd" id="2_nydmi"]
+[ext_resource type="Resource" uid="uid://cvkavc00br6o0" path="res://data/items/drill.tres" id="3_dqry7"]
+[ext_resource type="Resource" uid="uid://cloru3crlci8h" path="res://data/items/structure.tres" id="4_wleyo"]
+[ext_resource type="Resource" uid="uid://djpbwabk14ggx" path="res://data/items/wheel.tres" id="5_bldfl"]
 
 [sub_resource type="Resource" id="Resource_g3xma"]
 script = ExtResource("2_nydmi")
