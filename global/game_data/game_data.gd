@@ -16,7 +16,6 @@ func _ready() -> void:
 	assert(_item_data_directory)
 	_load_resources_into_array(ores, _ore_data_directory)
 	_load_resources_into_array(items, _item_data_directory)
-#	_build_ids()
 	_build_lookup_dictionaries()
 
 
@@ -24,12 +23,6 @@ func get_ore_from_atlas_coords(atlas_coords: Vector2i)-> Ore:
 	if ore_atlas_lookup.has(atlas_coords):
 		return ore_atlas_lookup[atlas_coords]
 	return null
-
-
-# This function will likely be obsolete once the custom resources are enforced everywhere
-#func _build_ids():
-	#for i in ores.size():
-		#ores[i].id = i
 
 
 func _build_lookup_dictionaries():

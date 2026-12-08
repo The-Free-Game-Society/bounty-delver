@@ -11,6 +11,3 @@ extends Resource
 @export var can_restore_fuel: bool = false
 @export var atlas_coords: Vector2i
 @export var resource_texture: Texture2D
-
-# This variable will likely be obsolete once the Ore type is enforced everywhere
-# var id: int
