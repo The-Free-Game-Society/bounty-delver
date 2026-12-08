@@ -24,3 +24,4 @@ builds/
 promo/
 # (source art files like .ase and palettes, etc.)
 baked_textures/ 
+gdstyle.exe
