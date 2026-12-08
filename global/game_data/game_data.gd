@@ -1,7 +1,7 @@
 extends Node
 
 @export var preset_inventory: PresetInventory
-@export_category("Directories")
+@export_category("Data Directories")
 @export_dir var _ore_data_directory: String
 @export_dir var _item_data_directory: String
 
@@ -13,6 +13,7 @@ var items: Array[Item]
 func _ready() -> void:
 	# TODO obsolete once we include the Godot Doctor addon
 	assert(_ore_data_directory)
+	assert(_item_data_directory)
 	_load_resources_into_array(ores, _ore_data_directory)
 	_load_resources_into_array(items, _item_data_directory)
 #	_build_ids()
