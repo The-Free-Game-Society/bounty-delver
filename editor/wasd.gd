@@ -11,6 +11,6 @@ func _ready() -> void:
 func _hide() -> void:
 	if G.tutorial:
 		Audio.sound.click.play()
-	text += "[img]res://gui/textures/check_mark.png[/img]"
+	text += "[img]%s[/img]" % ResourceLibrary.check_mark_texture.resource_path
 	await Tweens.create_simple(parent_control, "modulate:a", 0, 0.7, 10, 1, 0.4).finished
 	parent_control.hide()

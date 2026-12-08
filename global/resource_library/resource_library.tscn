@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c6y3hg6gomvjq"]
+
+[ext_resource type="Script" uid="uid://de1fluky1pyge" path="res://global/resource_library/resource_library.gd" id="1_52kq0"]
+[ext_resource type="Texture2D" uid="uid://dkwflw3csjgw7" path="res://assets/art/textures/check_mark.png" id="2_3yb1j"]
+
+[node name="ResourceLibrary" type="Node" unique_id=1430111280]
+script = ExtResource("1_52kq0")
+check_mark_texture = ExtResource("2_3yb1j")

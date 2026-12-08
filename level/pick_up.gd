@@ -23,7 +23,7 @@ func _show() -> void:
 func _hide() -> void:
 	if not was_hidden:
 		was_hidden = true
-		text += "[img]res://gui/textures/check_mark.png[/img]"
+		text += "[img]%s[/img]" % ResourceLibrary.check_mark_texture.resource_path
 		await Tweens.create_simple(parent_control, "modulate:a", 0, 0.7, 10, 1, 0.4).finished
 		parent_control.hide()
 		G.tutorial = false

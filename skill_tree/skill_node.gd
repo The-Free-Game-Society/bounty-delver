@@ -8,10 +8,9 @@ enum UpgradeType {
 	PERCENTAGE,
 }
 
-const UNLOCKED: Texture2D = preload("res://gui/skill_tree/unlocked_node.png")
-const LOCKED: Texture2D = preload("res://gui/skill_tree/locked_node.png")
-const MAXED: Texture2D = preload("res://gui/skill_tree/maxed_node.png")
-
+@export var unlocked_texture: Texture2D
+@export var locked_texture: Texture2D
+@export var maxed_texture: Texture2D
 @export var dependent_from: SkillNode = null
 @export var show_rate: bool = true
 @export var tooltip: UpgradeTooltip = null
@@ -71,11 +70,11 @@ func update() -> void:
 
 func update_sprite() -> void:
 	if level == max_level:
-		sprite.texture = MAXED
+		sprite.texture = maxed_texture
 	elif G.money >= get_price() and not is_locked():
-		sprite.texture = UNLOCKED
+		sprite.texture = unlocked_texture
 	else:
-		sprite.texture = LOCKED
+		sprite.texture = locked_texture
 
 
 func update_tooltip() -> void:

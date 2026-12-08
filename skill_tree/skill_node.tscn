@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" uid="uid://8vsk5px5as3c" path="res://skill_tree/skill_node.gd" id="1_7t2p7"]
 [ext_resource type="Script" uid="uid://ctjm7hmpnawxj" path="res://components/buttons/ui_button.gd" id="2_xspst"]
+[ext_resource type="Texture2D" uid="uid://djhp2eyn64c2k" path="res://assets/art/skill_tree/locked_node.png" id="3_jpgpk"]
 [ext_resource type="Texture2D" uid="uid://i2lvgu8j2ljh" path="res://assets/art/skill_tree/unlocked_node.png" id="3_kwuvn"]
 [ext_resource type="Texture2D" uid="uid://b7n0mcjxdwnft" path="res://assets/art/skill_tree/node_cursor.png" id="4_sexi8"]
+[ext_resource type="Texture2D" uid="uid://dkusawq034ysx" path="res://assets/art/skill_tree/maxed_node.png" id="4_t5xxg"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sbbwc"]
 atlas = ExtResource("4_sexi8")
@@ -29,6 +31,9 @@ animations = [{
 
 [node name="SkillNode" type="Node2D" unique_id=1086789091]
 script = ExtResource("1_7t2p7")
+unlocked_texture = ExtResource("3_kwuvn")
+locked_texture = ExtResource("3_jpgpk")
+maxed_texture = ExtResource("4_t5xxg")
 metadata/_custom_type_script = "uid://8vsk5px5as3c"
 
 [node name="UIButton" type="BaseButton" parent="." unique_id=722996331 node_paths=PackedStringArray("_panel")]
