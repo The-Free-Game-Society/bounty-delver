@@ -1,14 +1,12 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://ch4rp5c8uc6wi"]
 
+[ext_resource type="PackedScene" uid="uid://s5sn5iijiceu" path="res://vehicle/parts/latch.tscn" id="1_dtf4b"]
 [ext_resource type="Script" uid="uid://dnhern80xhewp" path="res://editor/inventory/item.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://g0uhyk0rdl2r" path="res://assets/art/latch.png" id="2_texture"]
-
-[sub_resource type="Resource" id="Resource_k2edn"]
-metadata/__load_path__ = "res://parts/latch.tscn"
 
 [resource]
 script = ExtResource("1_script")
 name = "latch"
 texture = ExtResource("2_texture")
-scene = SubResource("Resource_k2edn")
+scene = ExtResource("1_dtf4b")
 metadata/_custom_type_script = "uid://dnhern80xhewp"

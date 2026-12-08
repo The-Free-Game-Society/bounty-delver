@@ -1,15 +1,13 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://70waquw6yaim"]
 
+[ext_resource type="PackedScene" uid="uid://c32cjakm4g1hf" path="res://vehicle/parts/riveted_hull.tscn" id="1_a177y"]
 [ext_resource type="Script" uid="uid://dnhern80xhewp" path="res://editor/inventory/item.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://d17wqq5d2bkdo" path="res://assets/art/riveted_hull.png" id="2_texture"]
-
-[sub_resource type="Resource" id="Resource_c6dxt"]
-metadata/__load_path__ = "res://parts/riveted_hull.tscn"
 
 [resource]
 script = ExtResource("1_script")
 name = "riveted_hull"
 texture = ExtResource("2_texture")
 tooltip = "Riveted Hull"
-scene = SubResource("Resource_c6dxt")
+scene = ExtResource("1_a177y")
 metadata/_custom_type_script = "uid://dnhern80xhewp"

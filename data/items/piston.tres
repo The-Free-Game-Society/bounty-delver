@@ -1,15 +1,13 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://c28no4ahb1tf4"]
 
+[ext_resource type="PackedScene" uid="uid://cgwywv4sw2qgc" path="res://vehicle/parts/piston.tscn" id="1_o3dym"]
 [ext_resource type="Script" uid="uid://dnhern80xhewp" path="res://editor/inventory/item.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://cmxs34f2p0mxo" path="res://assets/art/piston2.png" id="2_texture"]
-
-[sub_resource type="Resource" id="Resource_ru7id"]
-metadata/__load_path__ = "res://parts/piston.tscn"
 
 [resource]
 script = ExtResource("1_script")
 name = "piston"
 texture = ExtResource("2_texture")
 tooltip = "Piston — pushes vehicle & parts"
-scene = SubResource("Resource_ru7id")
+scene = ExtResource("1_o3dym")
 metadata/_custom_type_script = "uid://dnhern80xhewp"

@@ -1,15 +1,13 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://dhi1ge0oc6nwp"]
 
+[ext_resource type="PackedScene" uid="uid://cuaulphou6wb4" path="res://vehicle/parts/construction.tscn" id="1_l6wbg"]
 [ext_resource type="Script" uid="uid://dnhern80xhewp" path="res://editor/inventory/item.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://b6206pu8bqo0t" path="res://assets/art/construction.png" id="2_texture"]
-
-[sub_resource type="Resource" id="Resource_6m7eu"]
-metadata/__load_path__ = "res://parts/construction.tscn"
 
 [resource]
 script = ExtResource("1_script")
 name = "construction"
 texture = ExtResource("2_texture")
 tooltip = "Reinforced Frame — bigger, lighter"
-scene = SubResource("Resource_6m7eu")
+scene = ExtResource("1_l6wbg")
 metadata/_custom_type_script = "uid://dnhern80xhewp"

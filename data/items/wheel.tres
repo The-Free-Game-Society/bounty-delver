@@ -1,15 +1,13 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://djpbwabk14ggx"]
 
-[ext_resource type="Script" uid="uid://dnhern80xhewp" path="res://editor/inventory/item.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://pwmrr3gx3kb6" path="res://vehicle/parts/wheel.tscn" id="1_qgyiv"]
+[ext_resource type="Script" uid="uid://dnhern80xhewp" path="res://editor/inventory/item.gd" id="2_peiey"]
 [ext_resource type="Texture2D" uid="uid://dqtpet3nw8in1" path="res://assets/art/wheel.png" id="2_texture"]
 
-[sub_resource type="Resource" id="Resource_kyghe"]
-metadata/__load_path__ = "res://parts/wheel.tscn"
-
 [resource]
-script = ExtResource("1_script")
+script = ExtResource("2_peiey")
 name = "wheel"
 texture = ExtResource("2_texture")
 tooltip = "Wheel — basic locomotion"
-scene = SubResource("Resource_kyghe")
+scene = ExtResource("1_qgyiv")
 metadata/_custom_type_script = "uid://dnhern80xhewp"

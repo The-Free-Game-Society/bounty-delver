@@ -1,15 +1,13 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://c48lpq77wiygv"]
 
+[ext_resource type="PackedScene" uid="uid://brg76r8xpiqp" path="res://vehicle/parts/magnet.tscn" id="1_7mim6"]
 [ext_resource type="Script" uid="uid://dnhern80xhewp" path="res://editor/inventory/item.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://l645lxvbxehr" path="res://assets/art/magnet.png" id="2_texture"]
-
-[sub_resource type="Resource" id="Resource_jb0qp"]
-metadata/__load_path__ = "res://parts/magnet.tscn"
 
 [resource]
 script = ExtResource("1_script")
 name = "magnet"
 texture = ExtResource("2_texture")
 tooltip = "Magnet — auto-collects nearby ore"
-scene = SubResource("Resource_jb0qp")
+scene = ExtResource("1_7mim6")
 metadata/_custom_type_script = "uid://dnhern80xhewp"

@@ -1,15 +1,13 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://cdkqonxh8oldw"]
 
+[ext_resource type="PackedScene" uid="uid://diylt7gwsdupb" path="res://vehicle/parts/tracked_treads.tscn" id="1_na54j"]
 [ext_resource type="Script" uid="uid://dnhern80xhewp" path="res://editor/inventory/item.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://854oxrj3fil0" path="res://assets/art/tracked_treads.png" id="2_texture"]
-
-[sub_resource type="Resource" id="Resource_24rgj"]
-metadata/__load_path__ = "res://parts/tracked_treads.tscn"
 
 [resource]
 script = ExtResource("1_script")
 name = "tracked_treads"
 texture = ExtResource("2_texture")
 tooltip = "tracked treads"
-scene = SubResource("Resource_24rgj")
+scene = ExtResource("1_na54j")
 metadata/_custom_type_script = "uid://dnhern80xhewp"

@@ -1,15 +1,13 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://bkw2ob5y6vp1c"]
 
+[ext_resource type="PackedScene" uid="uid://b56vwlqi0o05p" path="res://vehicle/parts/fuel_tank_t2.tscn" id="1_nhps4"]
 [ext_resource type="Script" uid="uid://dnhern80xhewp" path="res://editor/inventory/item.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://daxmxctgnbipi" path="res://assets/art/fuel_tank2.png" id="2_texture"]
-
-[sub_resource type="Resource" id="Resource_7u342"]
-metadata/__load_path__ = "res://parts/fuel_tank_t2.tscn"
 
 [resource]
 script = ExtResource("1_script")
 name = "fuel_tank_t2"
 texture = ExtResource("2_texture")
 tooltip = "+2000 fuel capacity"
-scene = SubResource("Resource_7u342")
+scene = ExtResource("1_nhps4")
 metadata/_custom_type_script = "uid://dnhern80xhewp"

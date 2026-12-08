@@ -1,15 +1,13 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://cvkavc00br6o0"]
 
-[ext_resource type="Script" uid="uid://dnhern80xhewp" path="res://editor/inventory/item.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://bg75joijs7w7i" path="res://vehicle/parts/drill.tscn" id="1_at81c"]
 [ext_resource type="Texture2D" uid="uid://brxeclc324shf" path="res://assets/art/drill.png" id="2_texture"]
-
-[sub_resource type="Resource" id="Resource_oc88f"]
-metadata/__load_path__ = "res://parts/drill.tscn"
+[ext_resource type="Script" uid="uid://dnhern80xhewp" path="res://editor/inventory/item.gd" id="2_xhc5w"]
 
 [resource]
-script = ExtResource("1_script")
+script = ExtResource("2_xhc5w")
 name = "drill"
 texture = ExtResource("2_texture")
 tooltip = "Hand Drill — 1×1, fast"
-scene = SubResource("Resource_oc88f")
+scene = ExtResource("1_at81c")
 metadata/_custom_type_script = "uid://dnhern80xhewp"
