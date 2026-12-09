@@ -8,8 +8,8 @@ var was_hidden: bool = false
 
 func _ready() -> void:
 	parent_control.hide()
-	G.terrain.ore_mined.connect(_show)
-	G.picked_up.connect(_hide)
+	GlobalRefs.terrain.ore_mined.connect(_show)
+	GlobalRefs.level.picked_up_ore.connect(_hide)
 
 
 func _show() -> void:
@@ -26,4 +26,4 @@ func _hide() -> void:
 		text += "[img]%s[/img]" % ResourceLibrary.check_mark_texture.resource_path
 		await Tweens.create_simple(parent_control, "modulate:a", 0, 0.7, 10, 1, 0.4).finished
 		parent_control.hide()
-		G.tutorial = false
+		PersistentData.tutorial = false

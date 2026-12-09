@@ -7,7 +7,7 @@ func _process(_delta: float) -> void:
 
 
 func _ready() -> void:
-	G.mouse = self
+	GlobalRefs.mouse = self
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
 

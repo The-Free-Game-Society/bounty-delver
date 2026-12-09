@@ -8,4 +8,4 @@ func _init() -> void:
 func enter() -> void:
 	Audio.music.building.play()
 	Editor.show_level()
-	G.level_camera.zoom = Vector2(0.91, 0.91)
+	GlobalRefs.level_camera.zoom = Vector2(0.91, 0.91)

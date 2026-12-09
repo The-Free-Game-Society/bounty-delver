@@ -23,6 +23,7 @@ var editor_mode: EditorMode = null
 
 
 func _ready() -> void:
+	SignalBus.finished_run.connect(finish_run)
 	editor_mode = _modes[current_mode]
 	_setup.call_deferred()
 
@@ -54,7 +55,7 @@ func _enter_mode(was_editing: bool) -> void:
 		if editor_mode.is_editing:
 			current_grid.parts_updated.connect(update_gui)
 			current_grid.toggle_parts(true)
-			G.terrain.reset_world(current_grid.global_position.x - 25)
+			GlobalRefs.terrain.reset_world(current_grid.global_position.x - 25)
 			started_building.emit()
 		else:
 			current_grid.parts_updated.disconnect(update_gui)
@@ -81,6 +82,8 @@ func start_run() -> void:
 
 
 func finish_run() -> void:
+	# FIXME remove when SceneLoader gets implemented
+	await get_tree().process_frame
 	current_mode = Mode.REPORTING
 
 
@@ -105,17 +108,17 @@ func on_part_pressed(part: Part) -> void:
 
 
 func show_level() -> void:
-	G.skill_tree_camera.enabled = false
-	G.skill_tree_layer.hide()
-	G.level.show()
-	G.level_camera.enabled = true
+	GlobalRefs.skill_tree_camera.enabled = false
+	GlobalRefs.skill_tree_layer.hide()
+	GlobalRefs.level.show()
+	GlobalRefs.level_camera.enabled = true
 
 
 func show_skill_tree() -> void:
-	G.level_camera.enabled = false
-	G.level.hide()
-	G.skill_tree_layer.show()
-	G.skill_tree_camera.enabled = true
+	GlobalRefs.level_camera.enabled = false
+	GlobalRefs.level.hide()
+	GlobalRefs.skill_tree_layer.show()
+	GlobalRefs.skill_tree_camera.enabled = true
 
 
 @export var pick_grid_by_camera: bool = false
@@ -167,8 +170,8 @@ func _pick_current_grid() -> void:
 
 
 func _camera_view_rect() -> Rect2:
-	var size: Vector2 = get_viewport_rect().size / G.level_camera.zoom
-	return Rect2(G.level_camera.get_screen_center_position() - size * 0.5, size)
+	var size: Vector2 = get_viewport_rect().size / GlobalRefs.level_camera.zoom
+	return Rect2(GlobalRefs.level_camera.get_screen_center_position() - size * 0.5, size)
 
 
 func set_current_grid(g: Grid) -> void:

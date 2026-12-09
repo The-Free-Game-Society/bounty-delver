@@ -52,7 +52,7 @@ func _physics_process(delta: float) -> void:
 func _on_area_entered(area: Area2D) -> void:
 	if (area is Hitbox
 			and not _parent.is_ancestor_of(area)
-			and G.is_in_any_group(area, target_groups)):
+			and Utils.is_in_any_group(area, target_groups)):
 		suitable_hitboxes.push_back(area as Hitbox)
 
 
@@ -77,10 +77,10 @@ func _use():
 		if melee and min_hitbox:
 			min_hitbox.hit(damage)
 	if effect_prefab:
-		G.spawn(effect_prefab, global_position, new_rotation)
+		Utils.spawn(effect_prefab, global_position, new_rotation)
 	if bullet_prefab:
 		for i in range(amount):
-			var new_bullet: Bullet = G.spawn(bullet_prefab, global_position, new_rotation)
+			var new_bullet: Bullet = Utils.spawn(bullet_prefab, global_position, new_rotation)
 			new_bullet.velocity *= Vector2.RIGHT.rotated(new_rotation + randf_range(-spread / 2, spread / 2))
 			new_bullet.target_groups = target_groups
 			new_bullet.source = _parent

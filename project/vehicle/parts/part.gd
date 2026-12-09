@@ -152,7 +152,7 @@ func _on_button_pressed() -> void:
 		if not grabbed:
 			grabbed = true
 			grid.currently_grabbed = self
-			self.reparent(G.utils)
+			self.reparent(GlobalRefs.level_utils)
 			self.reset_physics_interpolation()
 			#_parent.move_child(self, -1)
 			before_dragging_position = target_position

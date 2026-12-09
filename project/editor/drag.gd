@@ -8,7 +8,7 @@ var was_hidden: bool = false
 
 func _ready() -> void:
 	parent_control.hide()
-	G.level_camera.moved_first_time.connect(_show)
+	SignalBus.level_camera_moved_first_time.connect(_show)
 	Editor.current_grid.grabbed.connect(_hide)
 
 

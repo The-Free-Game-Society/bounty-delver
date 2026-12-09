@@ -128,7 +128,7 @@ var repel_timer: float = 0
 
 
 func target_mouse() -> void:
-	target = G.mouse
+	target = GlobalRefs.mouse
 	button.hide()
 	make_ghost()
 	var away: Vector2 = (global_position - target.global_position).normalized()
@@ -139,4 +139,4 @@ func target_mouse() -> void:
 # TODO verify that this is correct now, formerly this function expected a parameter and was public
 # for some reason
 func _picked_up() -> void:
-	G.add_resource(ore)
+	GlobalRefs.level.add_resource(ore)

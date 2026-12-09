@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://1i7n8qfk5j0u"]
 
 [ext_resource type="Environment" uid="uid://dcsjp8iqlm7j8" path="res://new_environment.tres" id="1_seu75"]
+[ext_resource type="Script" uid="uid://bcam5v5ufj0wb" path="res://skill_tree/skill_tree_layer.gd" id="3_1vm84"]
 [ext_resource type="Texture2D" uid="uid://cai1omtm6osb0" path="res://assets/art/textures/cell.png" id="3_7mycd"]
 [ext_resource type="Texture2D" uid="uid://dush857f8l0is" path="res://assets/art/textures/trashcanOpen.png" id="3_272bh"]
+[ext_resource type="Script" uid="uid://bwsvepg18u78y" path="res://level/level.gd" id="3_rqtf5"]
 [ext_resource type="Script" uid="uid://c6n528m8up66g" path="res://editor/grid.gd" id="4_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://cqfeoe4olif4h" path="res://assets/art/textures/trashcan.png" id="4_4c57u"]
 [ext_resource type="Script" uid="uid://b6jkfk5lfqkf2" path="res://level/terrain.gd" id="4_074og"]
@@ -35,13 +37,13 @@
 [ext_resource type="Script" uid="uid://tchyytp081w7" path="res://editor/upgrades.gd" id="30_kq58d"]
 [ext_resource type="Script" uid="uid://bdvc8pwub0maf" path="res://editor/continue.gd" id="31_ok6jj"]
 [ext_resource type="Script" uid="uid://c6rpk45k0skmu" path="res://_unsorted/level.gd" id="33_b1qrp"]
-[ext_resource type="PackedScene" uid="uid://cs7ttkh5q18gf" path="res://editor/report/report_item.tscn" id="34_0rl1p"]
+[ext_resource type="PackedScene" uid="uid://cs7ttkh5q18gf" path="res://editor/report/report_window_item.tscn" id="34_0rl1p"]
 [ext_resource type="StyleBox" uid="uid://djyjs0n5lp1hf" path="res://_unsorted/nine_patch1.tres" id="34_4k2k6"]
-[ext_resource type="Script" uid="uid://bv45esq4vxupx" path="res://editor/report/report.gd" id="34_ok6jj"]
+[ext_resource type="Script" uid="uid://bv45esq4vxupx" path="res://editor/report/report_window.gd" id="34_ok6jj"]
 [ext_resource type="Texture2D" uid="uid://c6lmc2kxgcquv" path="res://assets/art/coin.png" id="35_0rl1p"]
+[ext_resource type="Script" uid="uid://ciovryu1hbiqy" path="res://editor/money_label.gd" id="38_rqtf5"]
 [ext_resource type="Texture2D" uid="uid://bacgb0afmxfvg" path="res://assets/art/fuel.png" id="39_4lmeg"]
 [ext_resource type="StyleBox" uid="uid://dx63qyj65jbbj" path="res://_unsorted/nine_patch2.tres" id="39_come4"]
-[ext_resource type="Script" uid="uid://c05pf2cgrdequ" path="res://editor/value_label.gd" id="39_d2t1y"]
 [ext_resource type="Script" uid="uid://dvf4mu6ja3kit" path="res://level/marker/marker.gd" id="40_d2t1y"]
 [ext_resource type="StyleBox" uid="uid://dtysw7p8voq4m" path="res://_unsorted/nine_patch2.1.tres" id="40_h8e4i"]
 [ext_resource type="Script" uid="uid://dvp813sjf200p" path="res://level/marker/blocks_progress.gd" id="41_gngh3"]
@@ -66,6 +68,7 @@
 [ext_resource type="Script" uid="uid://n83t8wosusyu" path="res://editor/audio.gd" id="60_b17eg"]
 [ext_resource type="Texture2D" uid="uid://vgseaqtwrenu" path="res://assets/art/textures/settings.png" id="60_sm6fg"]
 [ext_resource type="Script" uid="uid://bmw7bgp605roh" path="res://components/buttons/juicy_button.gd" id="61_juicy"]
+[ext_resource type="Script" uid="uid://vggofflnupkh" path="res://level/level_utils.gd" id="65_wu3dr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_facbu"]
 texture = ExtResource("16_82xsv")
@@ -379,9 +382,11 @@ environment = ExtResource("1_seu75")
 
 [node name="skill_tree" parent="." unique_id=1332183830 instance=ExtResource("17_0cp0l")]
 layer = -1
+script = ExtResource("3_1vm84")
 
 [node name="level" type="CanvasLayer" parent="." unique_id=1182709873]
 follow_viewport_enabled = true
+script = ExtResource("3_rqtf5")
 
 [node name="Parallax2D2" type="Parallax2D" parent="level" unique_id=1606428025]
 modulate = Color(0.85814106, 0.85814106, 0.85814106, 1)
@@ -423,13 +428,9 @@ z_index = -2
 scale = Vector2(3.125, 3.125)
 tile_set = SubResource("TileSet_82xsv")
 script = ExtResource("4_074og")
-safe_spot = null
-world_height = null
 chunk_loaders = [NodePath("../grid")]
-chunk_width = null
 view_chunks = 2
 wall_thickness = 2
-blend_width = null
 _boundary_noise = SubResource("FastNoiseLite_lswn8")
 _scatter_noise = SubResource("FastNoiseLite_a6jrf")
 _ore_noise = SubResource("FastNoiseLite_seu75")
@@ -1373,7 +1374,7 @@ size_flags_vertical = 4
 mouse_filter = 2
 theme_override_constants/separation = 1
 
-[node name="Money" type="RichTextLabel" parent="gui/PanelContainer/PriceContainer" unique_id=874414329 node_paths=PackedStringArray("parent_container")]
+[node name="Money" type="RichTextLabel" parent="gui/PanelContainer/PriceContainer" unique_id=874414329]
 layout_mode = 2
 size_flags_horizontal = 3
 bbcode_enabled = true
@@ -1381,9 +1382,7 @@ text = "12345"
 scroll_active = false
 autowrap_trim_flags = 0
 horizontal_alignment = 2
-script = ExtResource("39_d2t1y")
-parent_container = NodePath("../..")
-value_var = &"money"
+script = ExtResource("38_rqtf5")
 
 [node name="TextureRect" type="TextureRect" parent="gui/PanelContainer/PriceContainer" unique_id=93335106]
 layout_mode = 2
@@ -2810,6 +2809,7 @@ metadata/_edit_lock_ = true
 process_mode = 3
 layer = 3
 follow_viewport_enabled = true
+script = ExtResource("65_wu3dr")
 
 [node name="mouse" type="AnimatedSprite2D" parent="utils" unique_id=983337514]
 z_index = 3

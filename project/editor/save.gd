@@ -5,8 +5,8 @@ extends WiggleButton
 
 func _ready() -> void:
 	super()
-	pressed.connect(G.fast_save)
-	G.fast_saved.connect(_update)
+	pressed.connect(SaveManager.fast_save)
+	SignalBus.fast_saved.connect(_update)
 
 
 func _update() -> void:

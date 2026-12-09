@@ -11,4 +11,4 @@ func _ready() -> void:
 func _pressed() -> void:
 	super()
 	settings_control.visible = not settings_control.visible
-	G.tree.paused = not G.tree.paused
+	get_tree().paused = not get_tree().paused

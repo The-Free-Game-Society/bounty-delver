@@ -24,7 +24,7 @@ var last_selected_inv_item: InventoryItem = null
 
 
 func _ready() -> void:
-	G.inventory = self
+	PersistentData.inventory = self
 	Editor.show_in(self, [Editor.Mode.PLACING_PARTS, Editor.Mode.CONNECTING_GROUPS])
 	for i in grid_container.get_children():
 		if i is InventoryItem:
@@ -196,5 +196,5 @@ func _on_item_selected(inv_item: InventoryItem) -> void:
 	new_part.global_position = new_part.get_global_mouse_position()
 	new_part.removing.connect(add_item.bind(item))
 	_update_item(inv_item)
-	new_part.reparent(G.utils)
+	new_part.reparent(GlobalRefs.level_utils)
 	new_part.reset_physics_interpolation()

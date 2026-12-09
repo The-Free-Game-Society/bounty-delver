@@ -7,4 +7,3 @@ func _init() -> void:
 
 func enter() -> void:
 	Editor.show_level()
-	G.start_reporting()

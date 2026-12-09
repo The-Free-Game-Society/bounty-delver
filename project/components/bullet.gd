@@ -72,7 +72,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_area_entered(area: Area2D) -> void:
-	if area is Hitbox and G.is_in_any_group(area, target_groups):
+	if area is Hitbox and Utils.is_in_any_group(area, target_groups):
 		#if is_instance_valid(source) and not source.is_ancestor_of(area):
 		area.hit(damage)
 		if max_piercing:
@@ -88,4 +88,4 @@ func _on_body_entered(_body: Node2D) -> void:
 func _destroy() -> void:
 	queue_free()
 	if effect_prefab:
-		G.spawn(effect_prefab, global_position, global_rotation)
+		Utils.spawn(effect_prefab, global_position, global_rotation)

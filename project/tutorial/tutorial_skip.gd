@@ -10,7 +10,7 @@ var _used: bool = false
 
 func _ready() -> void:
 	super()
-	G.picked_up.connect(_update)
+	GlobalRefs.level.picked_up_ore.connect(_update)
 
 
 func _process(delta: float) -> void:
@@ -29,5 +29,5 @@ func _update() -> void:
 	_used = true
 	disable()
 	await Tweens.create_simple(tutorial_control, "modulate:a", 0, 0.7,).finished
-	G.tutorial = false
+	PersistentData.tutorial = false
 	tutorial_control.hide()

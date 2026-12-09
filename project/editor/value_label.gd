@@ -1,7 +1,8 @@
+@abstract
+class_name ValueLabel
 extends RichTextLabel
 
 @export var parent_container: Control = self
-@export var value_var: StringName = ""
 
 
 func _ready() -> void:
@@ -10,9 +11,13 @@ func _ready() -> void:
 		[Editor.Mode.PLACING_PARTS, Editor.Mode.CONNECTING_GROUPS, Editor.Mode.UPGRADING],
 	)
 	Editor.exited.connect(_on_mode_exited)
-	G.buy_success.connect(_update_success)
-	G.buy_failed.connect(_update_fail)
+	SignalBus.buy_succeeded.connect(_update_success)
+	SignalBus.buy_failed.connect(_update_fail)
 	_update_success()
+
+
+@abstract
+func _get_value()-> int
 
 
 func _on_mode_exited(mode: Editor.Mode) -> void:
@@ -21,10 +26,10 @@ func _on_mode_exited(mode: Editor.Mode) -> void:
 
 
 func _update_success() -> void:
-	var temp: int = G.get(value_var)
+	var temp: int = _get_value()
 	tooltip_text = str(temp)
-	text = G.compact(temp)
+	text = Utils.compact(temp)
 
 
 func _update_fail() -> void:
-	Tweens.create_backing(self, "text", G.text_shake, 0, 0, 1, 1, 0.35)
+	Tweens.create_backing(self, "text", Utils.text_shake, 0, 0, 1, 1, 0.35)

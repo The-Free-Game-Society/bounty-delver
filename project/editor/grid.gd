@@ -40,7 +40,7 @@ func _ready() -> void:
 
 
 func _setup() -> void:
-	terrain = G.terrain
+	terrain = GlobalRefs.terrain
 
 
 func _set_up_child(node: Node) -> void:

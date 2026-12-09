@@ -26,7 +26,7 @@ func _ready() -> void:
 		Editor.show_in(parent_container, [Editor.Mode.RUNNING])
 		max_value = 1400
 		_update_value()
-		G.terrain.block_broken.connect(_update_value)
+		GlobalRefs.terrain.block_broken.connect(_update_value)
 		Editor.entered.connect(_on_mode_entered)
 
 
@@ -41,7 +41,7 @@ func _on_mode_entered(mode: Editor.Mode) -> void:
 
 
 func _update_value() -> void:
-	value = G.terrain.world_to_tile(Editor.current_grid.global_position + Vector2(250, 0)).x
+	value = GlobalRefs.terrain.world_to_tile(Editor.current_grid.global_position + Vector2(250, 0)).x
 
 
 func _update_marker() -> void:

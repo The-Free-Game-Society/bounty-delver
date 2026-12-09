@@ -13,7 +13,7 @@ var upgrades_levels: Dictionary[StringName, int] = {}
 func _ready() -> void:
 	if not Engine.is_editor_hint():
 		Editor.started_building.connect(update)
-		G.skill_tree = self
+		GlobalRefs.skill_tree = self
 		for node in get_children():
 			if node is SkillNode:
 				node.purchased.connect(update)
@@ -43,3 +43,13 @@ func set_skill(skill_name: StringName, level: int) -> void:
 	if node:
 		node.level = level
 		node.update()
+
+
+func try_spend_money(amount: int = 0) -> bool:
+	if PersistentData.money >= amount:
+		PersistentData.money -= amount
+		SignalBus.buy_succeeded.emit()
+		return true
+	else:
+		SignalBus.buy_failed.emit()
+		return false

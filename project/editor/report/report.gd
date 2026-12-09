@@ -1,33 +1,20 @@
 class_name Report
-extends VBoxContainer
 
-@export var parent_container: Control = self
-@export var total_value_label: Label = null
-
-var total_value: int = 0
-
-
-func _ready() -> void:
-	G.report = self
-	Editor.show_in(parent_container, [Editor.Mode.REPORTING])
-	clear()
-
-
-func clear() -> void:
-	total_value = 0
-	total_value_label.text = G.compact(total_value)
-	total_value_label.tooltip_text = str(total_value)
-	for i in get_children():
-		i.queue_free()
+var items: Array[ReportItem]
 
 
 func add_item(ore: Ore, amount: int, value: int) -> void:
-	var new_item: ReportItem = SceneLibrary.report_item.instantiate()
-	new_item.icon = ore.resource_texture
-	new_item.amount = amount
-	new_item.title = ore.name
-	new_item.value = value
-	total_value += value
-	total_value_label.text = G.compact(total_value)
-	total_value_label.tooltip_text = str(total_value)
-	add_child(new_item)
+	items.append(ReportItem.new(ore, amount, value))
+
+
+class ReportItem:
+	var icon: Texture2D
+	var amount: int
+	var title: String
+	var value: int
+
+	func _init(ore: Ore, _amount: int, _value: int):
+		icon = ore.resource_texture
+		amount = _amount
+		title = ore.name
+		value = _value

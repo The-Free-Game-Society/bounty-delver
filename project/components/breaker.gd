@@ -58,7 +58,7 @@ func _hit() -> void:
 			if tilemap.hit(cell, damage):
 				check = true
 		if check and effect_prefab:
-			G.spawn(effect_prefab, global_position, global_rotation)
+			Utils.spawn(effect_prefab, global_position, global_rotation)
 			Audio.sound.pickaxing.play()
 
 

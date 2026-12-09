@@ -166,7 +166,7 @@ var _structure_tiles: Dictionary[Vector2i, Vector2i] = {}
 
 
 func _ready() -> void:
-	G.terrain = self
+	GlobalRefs.terrain = self
 	_tile_w = tile_set.tile_size.x
 
 
@@ -408,7 +408,7 @@ func _spawn_ore_prop(cell: Vector2i, ore: Ore) -> void:
 	prop.global_position = to_global(map_to_local(cell))
 	prop.pushable = false
 	prop.bouncy = false
-	G.level.add_child(prop)
+	GlobalRefs.level.add_child(prop)
 	#prop.sprite.texture = _get_tile_texture(ore_layer, ORE_ATLAS[ore])
 	prop.sprite.texture = ore.resource_texture
 	prop.sprite.scale = scale

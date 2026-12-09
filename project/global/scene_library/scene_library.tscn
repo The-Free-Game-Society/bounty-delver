@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://i06sxgf0knrr" path="res://global/scene_library/scene_library.gd" id="1_5ifr3"]
 [ext_resource type="PackedScene" uid="uid://o1scsc7np3ld" path="res://editor/inventory/inventory_item.tscn" id="2_w0yja"]
-[ext_resource type="PackedScene" uid="uid://cs7ttkh5q18gf" path="res://editor/report/report_item.tscn" id="3_gwffg"]
+[ext_resource type="PackedScene" uid="uid://cs7ttkh5q18gf" path="res://editor/report/report_window_item.tscn" id="3_gwffg"]
 [ext_resource type="PackedScene" uid="uid://37pafan5ym1n" path="res://_unsorted/prefabs/light_03.tscn" id="4_yw4gn"]
 
 [node name="SceneLibrary" type="Node" unique_id=688813611]

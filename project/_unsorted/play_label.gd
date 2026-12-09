@@ -6,4 +6,4 @@ func _ready() -> void:
 
 
 func _fail() -> void:
-	Tweens.create_backing(self, "text", G.text_shake, 0, 0, 1, 1, 0.35)
+	Tweens.create_backing(self, "text", Utils.text_shake, 0, 0, 1, 1, 0.35)

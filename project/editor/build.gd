@@ -4,4 +4,4 @@ extends JuicyButton
 func _ready() -> void:
 	super()
 	Editor.show_in(self, [Editor.Mode.RUNNING])
-	pressed.connect(Editor.finish_run)
+	pressed.connect(SignalBus.finished_run.emit)

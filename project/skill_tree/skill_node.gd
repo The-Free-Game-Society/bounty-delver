@@ -54,11 +54,12 @@ func _on_mouse_exited() -> void:
 
 
 func _on_pressed() -> void:
-	if level < max_level and not is_locked() and G.try_spend_money(get_price()):
+	if level < max_level and not is_locked() and _skill_tree.try_spend_money(get_price()):
 		level += 1
-		if upgrade_variable and upgrade_variable in G:
-			G.set(upgrade_variable, G.get(upgrade_variable) + rate)
-		_skill_tree.upgrades_levels[name] = level
+		# WARNING this won't work anymore
+		#if upgrade_variable and upgrade_variable in G:
+			#G.set(upgrade_variable, G.get(upgrade_variable) + rate)
+		#_skill_tree.upgrades_levels[name] = level
 		purchased.emit()
 
 
@@ -71,7 +72,7 @@ func update() -> void:
 func update_sprite() -> void:
 	if level == max_level:
 		sprite.texture = maxed_texture
-	elif G.money >= get_price() and not is_locked():
+	elif PersistentData.money >= get_price() and not is_locked():
 		sprite.texture = unlocked_texture
 	else:
 		sprite.texture = locked_texture
@@ -104,25 +105,28 @@ func build_description() -> String:
 	var text: String = description
 	if upgrade_variable.is_empty():
 		return text
-	if not upgrade_variable in G:
-		return text
+	# WARNING this won't work anymore
 
-	var current_value: int = G.get(upgrade_variable)
-	var future_value: int = current_value + rate
-
-	var current_value_text: String = format_upgrade_value(current_value)
-	var rate_value_text: String = format_upgrade_value(rate, true)
-	var future_value_text: String = format_upgrade_value(future_value)
-
-	text = text.replace("{rate}", rate_value_text)
-
-	if show_rate:
-		if level == max_level:
-			text += "\nCurrent: " + current_value_text
-		else:
-			text += "\n" + current_value_text + " → " + future_value_text
-
-	return text
+	#if not upgrade_variable in G:
+		#return text
+#
+	#var current_value: int = G.get(upgrade_variable)
+	#var future_value: int = current_value + rate
+#
+	#var current_value_text: String = format_upgrade_value(current_value)
+	#var rate_value_text: String = format_upgrade_value(rate, true)
+	#var future_value_text: String = format_upgrade_value(future_value)
+#
+	#text = text.replace("{rate}", rate_value_text)
+#
+	#if show_rate:
+		#if level == max_level:
+			#text += "\nCurrent: " + current_value_text
+		#else:
+			#text += "\n" + current_value_text + " → " + future_value_text
+#
+	#return text
+	return ""
 
 
 func format_upgrade_value(value: int, plus: bool = false) -> String:

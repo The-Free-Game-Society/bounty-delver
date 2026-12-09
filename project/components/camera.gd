@@ -1,8 +1,6 @@
 class_name MapCamera2D
 extends Camera2D
 
-signal moved_first_time
-
 @export_range(0.1, 10.0) var zoom_factor: float = 1.25
 @export_range(0.01, 100.0) var zoom_min: float = 0.1
 @export_range(0.01, 100.0) var zoom_max: float = 10.0
@@ -32,6 +30,11 @@ var fist_move: bool = false
 
 
 func _ready() -> void:
+	# HACK
+	if get_parent().name == "skill_tree":
+		GlobalRefs.skill_tree_camera = self
+	else:
+		GlobalRefs.level_camera = self
 	_viewport_size = get_viewport_rect().size
 	_base_zoom = zoom
 	_target_zoom = zoom
@@ -54,7 +57,7 @@ func _process(delta: float) -> void:
 		if Input.is_action_pressed("down") or Input.is_key_pressed(KEY_DOWN):
 			pan_dir.y += 1.0
 		if not fist_move and pan_dir != Vector2.ZERO:
-			moved_first_time.emit()
+			SignalBus.level_camera_moved_first_time.emit()
 			fist_move = true
 		_target_pos += pan_dir * pan_speed * delta / zoom
 
@@ -93,7 +96,7 @@ func _input(event: InputEvent) -> void:
 		if event.button_index == MOUSE_BUTTON_MIDDLE:
 			_is_dragging = event.pressed
 			if not fist_move:
-				moved_first_time.emit()
+				SignalBus.level_camera_moved_first_time.emit()
 				fist_move = true
 	elif event is InputEventMouseMotion and _is_dragging:
 		_target_pos -= (event as InputEventMouseMotion).relative / zoom
