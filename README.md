@@ -7,6 +7,7 @@ This Repository was forked from https://github.com/tohyney/bounty-delver by [@to
 ## Licensing Notice
 
 * All original source code in this repository is licensed under the **PolyForm Noncommercial License 1.0.0** (see `LICENSE`).
+* Pull Requests will require contributors to agree to the Tiny Contributor License Agreement (see `CLA`)
 * All original non-code assets created for this project (such as custom art, audio, 3D models, and documentation) are licensed under **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)** (https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
 ## Third-Party Assets & Credits
