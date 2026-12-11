@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="bounty-delver"
-run/main_scene="uid://1i7n8qfk5j0u"
+run/main_scene="uid://yfk4gvtrgl1v"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://promo/itch_io_page_1_assets/thumbnail.jpg"
 
@@ -34,7 +34,7 @@ Audio="*uid://d1jkyrpvtqgvp"
 Editor="*res://global/editor/editor.tscn"
 GlowController="*uid://br5i4pjs82bu4"
 PersistentData="*uid://2offa71gytan"
-Launcher="*uid://yjyu8wwu0lo0"
+SceneLoader="*uid://ckf8o2ojsurr2"
 
 [display]
 

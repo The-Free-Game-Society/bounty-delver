@@ -8,8 +8,12 @@ func _ready() -> void:
 
 
 func _setup() -> void:
+	PersistentData.inventory = Inventory.new()
 	if SaveManager.load_game():
 		SignalBus.buy_succeeded.emit()
 	else:
+		PersistentData.vehicle_grid = VehicleGrid.new()
 		for slot in GameData.preset_inventory.slots:
 			PersistentData.inventory.add_item(slot.item, slot.amount)
+
+	SceneLoader.change_scene(SceneLoader.level_scene)
