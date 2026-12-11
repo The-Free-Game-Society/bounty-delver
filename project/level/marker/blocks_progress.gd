@@ -6,6 +6,8 @@ extends HBoxContainer
 
 
 func _ready() -> void:
+	# HACK
+	return
 	_update()
 
 

@@ -19,6 +19,11 @@
 [ext_resource type="Texture2D" uid="uid://bc5hhj8foarmn" path="res://assets/art/textures/UI_Flat_Banner01a.png" id="18_v4yay"]
 [ext_resource type="Script" uid="uid://bh44hf82kip3q" path="res://level/level_mouse.gd" id="19_tv7ir"]
 [ext_resource type="Script" uid="uid://bxlhqywiq7e1a" path="res://level/fuel_progress_bar.gd" id="19_v4yay"]
+[ext_resource type="Script" uid="uid://dvf4mu6ja3kit" path="res://level/marker/marker.gd" id="20_o0wo3"]
+[ext_resource type="Script" uid="uid://dvp813sjf200p" path="res://level/marker/blocks_progress.gd" id="21_kdsbj"]
+[ext_resource type="Texture2D" uid="uid://vt1l0jrli1wc" path="res://assets/art/player.png" id="22_ml0fe"]
+[ext_resource type="Script" uid="uid://dt1xy5gamvq8" path="res://components/buttons/wiggle_button.gd" id="23_h74y2"]
+[ext_resource type="Texture2D" uid="uid://7ftsa81ym05o" path="res://assets/art/textures/triangle.png" id="24_7cdnq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u5n7q"]
 texture = ExtResource("4_sui6v")
@@ -215,6 +220,82 @@ texture = ExtResource("7_b7y0n")
 
 [sub_resource type="TileSet" id="TileSet_u1dsc"]
 sources/0 = SubResource("TileSetAtlasSource_q4dhf")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lsj08"]
+atlas = ExtResource("4_sui6v")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u5n7q"]
+atlas = ExtResource("4_sui6v")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qslh7"]
+atlas = ExtResource("4_sui6v")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kdj2k"]
+atlas = ExtResource("4_sui6v")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s1aav"]
+atlas = ExtResource("4_sui6v")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xdahv"]
+atlas = ExtResource("4_sui6v")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_krw8e"]
+atlas = ExtResource("4_sui6v")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ifo17"]
+atlas = ExtResource("4_sui6v")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q4dhf"]
+atlas = ExtResource("4_sui6v")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1dsc"]
+atlas = ExtResource("4_sui6v")
+region = Rect2(64, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8yb03"]
+atlas = ExtResource("4_sui6v")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1vdk1"]
+atlas = ExtResource("4_sui6v")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3dv6e"]
+atlas = ExtResource("4_sui6v")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w5qvu"]
+atlas = ExtResource("4_sui6v")
+region = Rect2(48, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4vkke"]
+atlas = ExtResource("4_sui6v")
+region = Rect2(64, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w18mj"]
+atlas = ExtResource("4_sui6v")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j1fdq"]
+atlas = ExtResource("4_sui6v")
+region = Rect2(16, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bm65w"]
+atlas = ExtResource("4_sui6v")
+region = Rect2(32, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5002v"]
+atlas = ExtResource("4_sui6v")
+region = Rect2(48, 48, 16, 16)
 
 [node name="Level" type="Node2D" unique_id=808492660]
 script = ExtResource("1_fm1jd")
@@ -487,3 +568,332 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
 text = "End Run"
 horizontal_alignment = 1
+
+[node name="MarkerMarginContainer" type="MarginContainer" parent="Gui" unique_id=1596309139]
+theme_override_constants/margin_top = -1
+theme_override_constants/margin_right = 1
+theme_override_constants/margin_bottom = 3
+
+[node name="Marker" type="Control" parent="Gui/MarkerMarginContainer" unique_id=1688912158 node_paths=PackedStringArray("marker")]
+layout_mode = 2
+script = ExtResource("20_o0wo3")
+value = 81.39
+marker = NodePath("Control")
+metadata/_edit_lock_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Gui/MarkerMarginContainer/Marker" unique_id=1551471882 node_paths=PackedStringArray("textures")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+script = ExtResource("21_kdsbj")
+textures = {
+0: NodePath(""),
+1: NodePath(""),
+2: NodePath(""),
+3: NodePath(""),
+4: NodePath(""),
+5: NodePath(""),
+6: NodePath(""),
+7: NodePath(""),
+8: NodePath(""),
+9: NodePath(""),
+10: NodePath(""),
+11: NodePath(""),
+12: NodePath(""),
+13: NodePath(""),
+14: NodePath(""),
+15: NodePath(""),
+16: NodePath(""),
+17: NodePath("")
+}
+metadata/_edit_lock_ = true
+
+[node name="soil" type="TextureRect" parent="Gui/MarkerMarginContainer/Marker/HBoxContainer" unique_id=1956001330]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 5.0
+texture = SubResource("AtlasTexture_lsj08")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="soil2" type="TextureRect" parent="Gui/MarkerMarginContainer/Marker/HBoxContainer" unique_id=40484468]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 20.0
+texture = SubResource("AtlasTexture_u5n7q")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="soil3" type="TextureRect" parent="Gui/MarkerMarginContainer/Marker/HBoxContainer" unique_id=1306322303]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 25.0
+texture = SubResource("AtlasTexture_qslh7")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="clay" type="TextureRect" parent="Gui/MarkerMarginContainer/Marker/HBoxContainer" unique_id=2052556170]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 50.0
+texture = SubResource("AtlasTexture_kdj2k")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="clay2" type="TextureRect" parent="Gui/MarkerMarginContainer/Marker/HBoxContainer" unique_id=1930653857]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 60.0
+texture = SubResource("AtlasTexture_s1aav")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="stone" type="TextureRect" parent="Gui/MarkerMarginContainer/Marker/HBoxContainer" unique_id=1156519387]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 90.0
+texture = SubResource("AtlasTexture_xdahv")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="stone2" type="TextureRect" parent="Gui/MarkerMarginContainer/Marker/HBoxContainer" unique_id=1463699847]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 90.0
+texture = SubResource("AtlasTexture_krw8e")
+expand_mode = 1
+
+[node name="stone3" type="TextureRect" parent="Gui/MarkerMarginContainer/Marker/HBoxContainer" unique_id=1238525813]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 110.0
+texture = SubResource("AtlasTexture_ifo17")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="stone4" type="TextureRect" parent="Gui/MarkerMarginContainer/Marker/HBoxContainer" unique_id=482330743]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 80.0
+texture = SubResource("AtlasTexture_q4dhf")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="deeprock" type="TextureRect" parent="Gui/MarkerMarginContainer/Marker/HBoxContainer" unique_id=1936627779]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 70.0
+texture = SubResource("AtlasTexture_u1dsc")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="deeprock2" type="TextureRect" parent="Gui/MarkerMarginContainer/Marker/HBoxContainer" unique_id=657426736]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 100.0
+texture = SubResource("AtlasTexture_8yb03")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="deepslate" type="TextureRect" parent="Gui/MarkerMarginContainer/Marker/HBoxContainer" unique_id=249103960]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 100.0
+texture = SubResource("AtlasTexture_1vdk1")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="deepslate2" type="TextureRect" parent="Gui/MarkerMarginContainer/Marker/HBoxContainer" unique_id=2109580341]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 100.0
+texture = SubResource("AtlasTexture_3dv6e")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="deepslate3" type="TextureRect" parent="Gui/MarkerMarginContainer/Marker/HBoxContainer" unique_id=1081417797]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 100.0
+texture = SubResource("AtlasTexture_w5qvu")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="deepslate4" type="TextureRect" parent="Gui/MarkerMarginContainer/Marker/HBoxContainer" unique_id=1515197536]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 100.0
+texture = SubResource("AtlasTexture_4vkke")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="deepslate5" type="TextureRect" parent="Gui/MarkerMarginContainer/Marker/HBoxContainer" unique_id=400102233]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 100.0
+texture = SubResource("AtlasTexture_w18mj")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="deepslate6" type="TextureRect" parent="Gui/MarkerMarginContainer/Marker/HBoxContainer" unique_id=1617642860]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 100.0
+texture = SubResource("AtlasTexture_j1fdq")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="deepslate7" type="TextureRect" parent="Gui/MarkerMarginContainer/Marker/HBoxContainer" unique_id=151994732]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 100.0
+texture = SubResource("AtlasTexture_bm65w")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="magma" type="TextureRect" parent="Gui/MarkerMarginContainer/Marker/HBoxContainer" unique_id=435550317]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 30.0
+texture = SubResource("AtlasTexture_5002v")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Control" type="Control" parent="Gui/MarkerMarginContainer/Marker" unique_id=518783092]
+anchors_preset = 0
+offset_left = -20.000061
+offset_top = -20.0
+offset_right = 20.000061
+offset_bottom = 20.0
+metadata/_edit_lock_ = true
+
+[node name="TextureRect" type="TextureRect" parent="Gui/MarkerMarginContainer/Marker/Control" unique_id=3943449]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -15.0
+offset_top = -27.065
+offset_right = 14.999878
+offset_bottom = 2.9349976
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("22_ml0fe")
+stretch_mode = 4
+metadata/_edit_lock_ = true
+
+[node name="WiggleButton" type="BaseButton" parent="Gui/MarkerMarginContainer/Marker/Control" unique_id=566372441 node_paths=PackedStringArray("_panel")]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 2
+auto_translate_mode = 0
+editor_description = ""
+visible = true
+modulate = Color(1, 1, 1, 1)
+self_modulate = Color(1, 1, 1, 1)
+show_behind_parent = false
+top_level = false
+clip_children = 0
+oversampling_with_scale = 0
+light_mask = 1
+visibility_layer = 1
+z_index = 0
+z_as_relative = true
+y_sort_enabled = false
+texture_filter = 0
+texture_repeat = 0
+material = null
+use_parent_material = false
+custom_minimum_size = Vector2(0, 0)
+custom_maximum_size = Vector2(-1, -1)
+propagate_maximum_size = false
+clip_contents = false
+layout_mode = 1
+anchors_preset = 15
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.004425049
+offset_top = 0.0
+offset_right = 0.004425049
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.0
+scale = Vector2(1, 1)
+pivot_offset = Vector2(0, 0)
+pivot_offset_ratio = Vector2(0, 0)
+size_flags_horizontal = 1
+size_flags_vertical = 1
+size_flags_stretch_ratio = 1.0
+offset_transform_enabled = false
+offset_transform_position = Vector2(0, 0)
+offset_transform_position_ratio = Vector2(0, 0)
+offset_transform_scale = Vector2(1, 1)
+offset_transform_rotation = 0.0
+offset_transform_pivot = Vector2(0, 0)
+offset_transform_pivot_ratio = Vector2(0.5, 0.5)
+offset_transform_visual_only = true
+localize_numeral_system = true
+layout_direction = 0
+translation_context = &""
+tooltip_text = "how deep you are"
+tooltip_auto_translate_mode = 0
+focus_neighbor_left = NodePath("")
+focus_neighbor_top = NodePath("")
+focus_neighbor_right = NodePath("")
+focus_neighbor_bottom = NodePath("")
+focus_next = NodePath("")
+focus_previous = NodePath("")
+focus_mode = 2
+focus_behavior_recursive = 0
+mouse_filter = 0
+mouse_behavior_recursive = 0
+mouse_force_pass_scroll_events = true
+mouse_default_cursor_shape = 0
+accessibility_name = ""
+accessibility_description = ""
+accessibility_live = 0
+accessibility_controls_nodes = Array[NodePath]([])
+accessibility_described_by_nodes = Array[NodePath]([])
+accessibility_labeled_by_nodes = Array[NodePath]([])
+accessibility_flow_to_nodes = Array[NodePath]([])
+theme = null
+theme_type_variation = &""
+disabled = false
+toggle_mode = false
+button_pressed = false
+action_mode = 1
+button_mask = 1
+keep_pressed_outside = false
+button_group = null
+shortcut = null
+shortcut_feedback = true
+shortcut_in_tooltip = true
+script = ExtResource("23_h74y2")
+x_coeff = 0.0
+y_coeff = 2.0
+_panel = NodePath("TextureRect")
+metadata/_custom_type_script = "uid://dt1xy5gamvq8"
+metadata/_edit_lock_ = true
+
+[node name="TextureRect" type="TextureRect" parent="Gui/MarkerMarginContainer/Marker/Control/WiggleButton" unique_id=513169548]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 42.0
+offset_right = 50.00001
+offset_bottom = 62.0
+rotation = 1.5707964
+texture = ExtResource("24_7cdnq")
+expand_mode = 1
+stretch_mode = 4
+flip_h = true
+metadata/_edit_lock_ = true

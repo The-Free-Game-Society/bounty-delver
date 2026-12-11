@@ -17,17 +17,14 @@ extends Control
 		_update_marker()
 
 @export var marker: Control = null
-@export var parent_container: Control = null
 
 
 func _ready() -> void:
 	_update_marker()
 	if not Engine.is_editor_hint():
-		Editor.show_in(parent_container, [Editor.Mode.RUNNING])
 		max_value = 1400
-		_update_value()
 		GlobalRefs.terrain.block_broken.connect(_update_value)
-		Editor.entered.connect(_on_mode_entered)
+		_update_value.call_deferred()
 
 
 func _notification(what: int) -> void:
@@ -35,13 +32,8 @@ func _notification(what: int) -> void:
 		_update_marker()
 
 
-func _on_mode_entered(mode: Editor.Mode) -> void:
-	if mode == Editor.Mode.RUNNING:
-		_update_value()
-
-
 func _update_value() -> void:
-	value = GlobalRefs.terrain.world_to_tile(Editor.current_grid.global_position + Vector2(250, 0)).x
+	value = GlobalRefs.terrain.world_to_tile(GlobalRefs.vehicle.global_position + Vector2(250, 0)).x
 
 
 func _update_marker() -> void:
