@@ -14,14 +14,14 @@ size = Vector2(40, 10)
 script = ExtResource("1_bbnsj")
 spinning_part = NodePath("Spinning")
 wheel_radius = 52.8
-arrow1 = NodePath("Area2D/CollisionShape2D/Triangle")
-arrow2 = NodePath("Area2D/CollisionShape2D/Triangle2")
-raycast = NodePath("Area2D")
+arrow1 = NodePath("FloorDetector/CollisionShape2D/Triangle")
+arrow2 = NodePath("FloorDetector/CollisionShape2D/Triangle2")
+raycast = NodePath("FloorDetector")
 id = &"wheel"
 mass = 1.5
 fuel_coeff = 10.0
 is_toggleable = true
-hint = NodePath("Area2D/CollisionShape2D")
+hint = NodePath("FloorDetector/CollisionShape2D")
 button = NodePath("DragButton")
 metadata/_custom_type_script = "uid://bvs7pumidcoam"
 
@@ -34,24 +34,25 @@ position = Vector2(0, 3.9999995)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("4_sw15c")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=245233638]
+[node name="FloorDetector" type="Area2D" parent="." unique_id=245233638]
 collision_layer = 0
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1124665733]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloorDetector" unique_id=1124665733]
 modulate = Color(1, 1, 1, 0)
-position = Vector2(0, 25)
+position = Vector2(0, 26)
 shape = SubResource("RectangleShape2D_5ahx1")
+debug_color = Color(0.9008358, 0.3077204, 0.124405734, 0.41960785)
 script = ExtResource("3_qo4dm")
 color = Color(2.2140146e-06, 0.5701436, 0.5246094, 0.6862745)
 
-[node name="Triangle" type="Sprite2D" parent="Area2D/CollisionShape2D" unique_id=1738133037]
+[node name="Triangle" type="Sprite2D" parent="FloorDetector/CollisionShape2D" unique_id=1738133037]
 self_modulate = Color(0, 0.5686275, 0.5254902, 0.6862745)
 position = Vector2(25, 0)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_u2wq5")
 
-[node name="Triangle2" type="Sprite2D" parent="Area2D/CollisionShape2D" unique_id=1128488052]
+[node name="Triangle2" type="Sprite2D" parent="FloorDetector/CollisionShape2D" unique_id=1128488052]
 visible = false
 self_modulate = Color(0, 0.5686275, 0.5254902, 0.6862745)
 position = Vector2(-25, 0)

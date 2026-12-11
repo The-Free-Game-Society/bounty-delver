@@ -5,3 +5,4 @@ extends Resource
 @export var texture: Texture2D
 @export var tooltip: String
 @export var scene: PackedScene
+@export var occupied_cells: Array[Vector2i] = []

@@ -4,9 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://o1scsc7np3ld" path="res://editor/inventory/inventory_item.tscn" id="2_w0yja"]
 [ext_resource type="PackedScene" uid="uid://cs7ttkh5q18gf" path="res://editor/report/report_window_item.tscn" id="3_gwffg"]
 [ext_resource type="PackedScene" uid="uid://37pafan5ym1n" path="res://_unsorted/prefabs/light_03.tscn" id="4_yw4gn"]
+[ext_resource type="PackedScene" uid="uid://dquutfu8ctjwu" path="res://vehicle/vehicle.tscn" id="5_g0c0w"]
 
 [node name="SceneLibrary" type="Node" unique_id=688813611]
 script = ExtResource("1_5ifr3")
 inventory_item = ExtResource("2_w0yja")
 report_item = ExtResource("3_gwffg")
 light = ExtResource("4_yw4gn")
+vehicle = ExtResource("5_g0c0w")

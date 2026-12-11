@@ -188,16 +188,7 @@ func _process(_delta: float) -> void:
 			_load_chunk(col)
 
 
-func reset_world(new_start_x: float) -> void:
-	for col in _loaded_chunks.keys().duplicate():
-		_unload_chunk(col)
-
-	_damaged_blocks.clear()
-	_damaged_ores.clear()
-	_broken_blocks.clear()
-	_broken_ores.clear()
-	_structure_tiles.clear()
-
+func start_world(new_start_x: float) -> void:
 	global_position.x = new_start_x
 
 	_stamp_structure(safe_spot.position, SAFE_ROOM_GRID)

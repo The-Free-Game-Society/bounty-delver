@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://ckf8o2ojsurr2"]
+
+[ext_resource type="Script" uid="uid://c2p6i4nwovx73" path="res://global/scene_loader/scene_loader.gd" id="1_r8sn7"]
+[ext_resource type="PackedScene" uid="uid://cdtorm72jm75f" path="res://level/level.tscn" id="2_6m2bl"]
+
+[node name="SceneLoader" type="Node" unique_id=1658507716]
+script = ExtResource("1_r8sn7")
+level_scene = ExtResource("2_6m2bl")

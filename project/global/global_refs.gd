@@ -9,3 +9,4 @@ static var skill_tree: SkillTree
 static var skill_tree_layer: CanvasLayer
 static var skill_tree_camera: MapCamera2D
 static var level_utils: Node
+static var vehicle: Vehicle

@@ -7,8 +7,6 @@ extends Part
 @export var arrow2: Sprite2D = null
 @export var raycast: Area2D = null
 
-var _spin_dir: int = 1
-
 @export var mirror: bool = false:
 	set(v):
 		if v != mirror:
@@ -34,6 +32,7 @@ var _spin_dir: int = 1
 				_apply_drive()
 			velocity = v
 
+var _spin_dir: int = 1
 var touching_map: bool = false
 
 var is_spinning: bool = false:
@@ -62,7 +61,7 @@ var prev_pos: Vector2 = Vector2.ZERO
 
 func _physics_process(delta: float) -> void:
 	if toggled and touching_map:
-		var angular_velocity = grid.velocity / wheel_radius
+		var angular_velocity = vehicle.velocity / wheel_radius
 		spinning_part.rotation = wrapf(
 			spinning_part.rotation + angular_velocity.length() * delta * _spin_dir,
 			0,
@@ -74,13 +73,13 @@ func _physics_process(delta: float) -> void:
 
 
 func _apply_drive() -> void:
-	_drive_velocity = velocity.rotated(target_rotation)
+	_drive_velocity = velocity.rotated(get_world_rotation())
 	_drive_velocity *= _spin_dir
-	grid.base_velocity += _drive_velocity
+	GlobalRefs.vehicle.base_velocity += _drive_velocity
 
 
 func _remove_drive() -> void:
-	grid.base_velocity -= _drive_velocity
+	vehicle.base_velocity -= _drive_velocity
 	_drive_velocity = Vector2.ZERO
 
 
@@ -99,3 +98,8 @@ func toggle(toggle_on: bool = not toggled) -> void:
 		return
 	super(toggle_on)
 	is_spinning = toggled and touching_map
+
+
+func _make_shape_fit()-> bool:
+	# don't shrink the shape or else vehicle will drop lower
+	return false

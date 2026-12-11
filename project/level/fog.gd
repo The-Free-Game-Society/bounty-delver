@@ -1,6 +1,7 @@
 extends Node2D
 
 @export var lerp_coeff: float = 5
+@export var offset: float = 200.0
 
 @onready var inside: NinePatchRect = $NinePatchRect
 @onready var outside: Polygon2D = $Polygon2D
@@ -9,7 +10,7 @@ extends Node2D
 func _process(delta: float) -> void:
 	global_position.x = lerp(
 		global_position.x,
-		Editor.current_grid.global_position.x,
+		GlobalRefs.vehicle.global_position.x - offset,
 		lerp_coeff * delta,
 	)
 

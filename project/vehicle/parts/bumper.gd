@@ -14,9 +14,7 @@ func _ready() -> void:
 
 
 func _on_map_touched(body: Node2D) -> void:
-	if being_built:
-		return
-	if body is Terrain or (body is Grid and not body == grid):
+	if body is Terrain or (body is Vehicle and not body == vehicle):
 		_contacts.push_back(body)
 		if not is_touching:
 			is_touching = true
@@ -24,8 +22,6 @@ func _on_map_touched(body: Node2D) -> void:
 
 
 func _on_map_untouched(body: Node2D) -> void:
-	if being_built:
-		return
 	if body in _contacts:
 		_contacts.erase(body)
 		if _contacts.is_empty():
